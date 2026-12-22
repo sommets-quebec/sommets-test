@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-B3ageucPtTWKYg9riq8dfQ5veSJhhV6DXF1DCZlijYU=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-+9HkZk/y++tAIuECjr5qKHcJcrWrVKs4SbwgBFuwK6c=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -367,7 +367,7 @@ body.mob #fLoc{display:none}
 #live .lv-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#live .lv-acts:empty{display:none}
 #live .lv-acts button{border:1px solid var(--line);background:none;border-radius:16px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
 #live .lv-x{position:absolute;top:6px;right:6px;border:0;background:none;font-size:16px;cursor:pointer;color:var(--mute);width:30px;height:30px}
-body.mob #live{top:calc(62px + env(safe-area-inset-top));width:calc(100% - 76px);left:8px;transform:none}
+body.mob #live{top:calc(82px + env(safe-area-inset-top));width:calc(100% - 76px);left:8px;transform:none}
 @media(prefers-reduced-motion:reduce){.lb.live i{animation:none}}
 /* ======== AVIS, HORS LIGNE ======== */
 @media(max-width:1380px){#top nav button{padding:8px 8px;font-size:14px}#top nav button[data-go="legal"]{display:none}#gs input{width:170px}}
@@ -1393,7 +1393,7 @@ function zip1(name,data){const enc=new TextEncoder(),n=enc.encode(name),d=enc.en
   hd(0x04034b50,false);L.set(d,o);o+=d.length;const cd=o;hd(0x02014b50,true);const ce=o;v.setUint32(o,0x06054b50,true);v.setUint16(o+8,1,true);v.setUint16(o+10,1,true);v.setUint32(o+12,ce-cd,true);v.setUint32(o+16,cd,true);return L}
 async function saveFile(name,text,altZip){const d=await dlNS();
   if(d){try{if(altZip&&!/\.(txt|json|csv|md)$/.test(name))await d.save({filename:name+'.zip',data:zip1(name,text)});else await d.save({filename:name,data:text})}catch(e){if(e&&e.code!=='declined')alert("Le fichier n'a pas pu être enregistré ici ("+(e.code||'erreur')+").")}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.setAttribute('aria-label',name);document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const LS={get(k,d){try{const v=localStorage.getItem(k);if(v==null)return d;const x=JSON.parse(v);return d!=null&&(x==null||typeof x!==typeof d||Array.isArray(x)!==Array.isArray(d))?d:x}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
