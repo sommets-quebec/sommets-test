@@ -1,14 +1,14 @@
 // Service worker : le site et les sommets déjà ouverts restent disponibles sans réseau.
-const V='test-sommets-app-v37',D='test-sommets-data-v1';
-const CORE=['./','index.html','urgence.html','manifest.json','icon-192.png','icon-512.png','firebase-config.js','data/tiles/manifest.json','data/trails.json','vendor/three/three.min.js','vendor/three/controls/OrbitControls.js','vendor/three/lines/LineSegmentsGeometry.js','vendor/three/lines/LineGeometry.js','vendor/three/lines/LineMaterial.js','vendor/three/lines/LineSegments2.js','vendor/three/lines/Line2.js'];
+const V='test-sommets-app-v38',D='test-sommets-data-v1';
+const CORE=['./','index.html',/*URGENCE*/'urgence.html',/*FIN URGENCE*/'manifest.json','icon-192.png','icon-512.png','firebase-config.js','data/tiles/manifest.json','data/trails.json','vendor/three/three.min.js','vendor/three/controls/OrbitControls.js','vendor/three/lines/LineSegmentsGeometry.js','vendor/three/lines/LineGeometry.js','vendor/three/lines/LineMaterial.js','vendor/three/lines/LineSegments2.js','vendor/three/lines/Line2.js'];
 // fiches corrigées en v28 et v29 : les anciennes copies gardées hors ligne sont effacées
 const OLD=/\/data\/(m|x|sat)\/(cygnes|acropole|massif|tremblant|gosford|sthilaire|grandfonds|hibou|dome|elie|grandmorne|shefford|valin|royal|roan|raoul|palissades|albert|andante|champlain|chauve|dominant|empeche|epaule|ernestlaforce|eternite|grosbras|jcartier|megantic|orford|richardson|stbruno|steanneperce|table|xalibu)(_r)?\.(json|jpg)$/;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('test-')&&k!==V&&k!==D).map(k=>caches.delete(k)))).then(()=>caches.open(D)).then(c=>c.keys().then(q=>Promise.all(q.filter(r=>OLD.test(r.url)).map(r=>c.delete(r))))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
-  if(u.origin===self.location.origin&&u.pathname.endsWith('/urgence.html')){ // page d'urgence : copie gardée tout de suite (réseau faible ou absent), mise à jour en arrière-plan
+/*URGENCE*/  if(u.origin===self.location.origin&&u.pathname.endsWith('/urgence.html')){ // page d'urgence : copie gardée tout de suite (réseau faible ou absent), mise à jour en arrière-plan
     e.respondWith(caches.open(V).then(async c=>{const hit=await c.match('urgence.html');const net=fetch(r).then(res=>{if(res.ok)return c.put('urgence.html',res.clone()).then(()=>res);return res});if(hit){e.waitUntil(net.catch(()=>{}));return hit}return net}));return}
-  const cdn=/(^|\.)cdnjs\.cloudflare\.com$|(^|\.)cdn\.jsdelivr\.net$|^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+/*FIN URGENCE*/  const cdn=/(^|\.)cdnjs\.cloudflare\.com$|(^|\.)cdn\.jsdelivr\.net$|^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   const data=u.origin===self.location.origin&&u.pathname.includes('/data/');
   if(data&&/\/data\/(trails|meta)\.json$/.test(u.pathname)){ // index des sentiers : réseau d'abord, pour voir les nouveaux sommets
     e.respondWith(caches.open(D).then(c=>fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>c.match(r))));return}
