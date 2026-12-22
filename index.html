@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-+9HkZk/y++tAIuECjr5qKHcJcrWrVKs4SbwgBFuwK6c=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-MAJoJ8VedYBNZGInAfeu13/RAerh/oHhTNZ33OwlX/Q=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -3528,13 +3528,27 @@ PG.voies=async()=>{
   tableSort(tb,rows,cols,[ME?'d':'y',ME?1:-1],draw);['vq','vt','vn','vh','vr','vd','vf'].forEach(i=>$('#'+i).oninput=draw);
   addEventListener('ckchange',()=>{if(location.hash==='#voies'&&$('#vf').value)draw()})};
 const CHIPS=[['rs','1','Passe au sommet'],['rl','1','Boucle'],['rd','Facile','Facile'],['rt','2-4','Demi-journée'],['rt','4-7','Journée'],['rq2','120','Moins de 2 h de route']];
-// ordre « Suggestions » : d'abord les randonnées qui mènent à un sommet, d'une durée raisonnable, près de Québec, sans aligner dix sentiers de la même montagne
-function suggest(T,top){const L=T.map(t=>{const h=hAR(t),r=Math.min(tminOf(t.m)/60,15);t.sg=(h<1.5?3:h>7?h-6:0)+r*.8+(top(t)?0:2.5)+(t.up<150?1.5:0)-(PARKOF[t.id]?1.5:0)+(/acc[eè]s|sans nom|piste|route|chemin|^.{1,2} /i.test(t.n)?4:0);return t}).sort((a,b)=>a.sg-b.sg),n={};for(const t of L){n[t.id]=(n[t.id]||0)+1;t.sg+=(n[t.id]-1)*1.6}}
+// ================= PROPOSITIONS VARIÉES =================
+// Les idées de sortie mêlent la pertinence, une part de hasard et la mémoire de ce qui a déjà été montré (gardée dans ce navigateur) : chaque tirage propose autre chose.
+const IDEES={};for(const k of ['rando','fds']){const o=LS.get('idees-'+k,null)||{},s={};
+  if(o.s&&typeof o.s==='object')for(const [id,n] of Object.entries(o.s))if(okKey(id)&&Number.isFinite(n))s[id]=n;
+  IDEES[k]={n:Number.isFinite(o.n)?o.n:0,s,t:null}}
+function tirage(k){const o=IDEES[k];o.n++;o.t=new Map();for(const id in o.s)if(o.n-o.s[id]>20)delete o.s[id];LS.set('idees-'+k,{n:o.n,s:o.s})}
+// la liste reste la même quand on revient d'une fiche, pour y retrouver la sortie qu'on regardait
+const memeTirage=(k,h)=>!!IDEES[k].t&&(route.av===h||/^m-/.test(route.av||''));
+// valeurs fixes pendant tout un tirage : h = hasard entre -1 et 1, v(d) = 1 si montré au tirage précédent, puis de moins en moins pendant d tirages
+function chance(k,id){const o=IDEES[k];let c=o.t.get(id);if(!c){const a=o.n-(o.s[id]??-1e9);c={h:Math.random()+Math.random()-1,v:d=>Math.max(0,Math.min(1,1-(a-1)/d))};o.t.set(id,c)}return c}
+function montre(k,ids){const o=IDEES[k];for(const id of ids){chance(k,id);o.s[id]=o.n}LS.set('idees-'+k,{n:o.n,s:o.s})}
+// ordre « Suggestions » : des randonnées qui mènent à un sommet, d'une durée raisonnable, variées d'une fois à l'autre ; la route ne compte qu'au-delà de 3 h
+function suggest(T,top){const av=snowy(todayLocal()),L=T.map(t=>{const h=hAR(t),r=Math.min(tminOf(t.m)/60,15),key=t.id+'/'+t.i,a=chance('rando',key),b=chance('rando',t.id);
+  t.sg=(h<1.5?3:h>7?h-6:0)+Math.max(0,r-3)*.4+(top(t)?0:2.5)+(t.up<150?1.5:0)-(PARKOF[t.id]?1:0)+(/acc[eè]s|sans nom|piste|route|chemin|^.{1,2} /i.test(t.n)?4:0)
+    +b.h*3.5+a.h*1.5+a.v(12)*6+b.v(6)*5+(CK.t[key]?6:0)+(CK.p[t.id]?3:0)+(av&&AVA.has(t.id)?20:0);return t}).sort((a,b)=>a.sg-b.sg),n={};   // terrain d'avalanches : jamais mis de l'avant en hiver
+  for(const t of L){n[t.id]=(n[t.id]||0)+1;t.sg+=(n[t.id]-1)*2.5}}
 PG.rando=async()=>{
   page(`<h1>Trouver une randonnée</h1><p class="sub">Toutes les randonnées nommées des ${M.length} sommets, avec filtres. Les temps suivent votre rythme.</p><p class="sub">Chargement…</p>`);
   const T=hikes(await trailsIdx());if(location.hash!=='#rando')return;
   const regs=CATS.filter(c=>c.g==='r');
-  page(`<h1>Trouver une randonnée</h1><p class="sub">${fmt(T.length)} randonnées nommées sur les ${M.length} sommets. Cliquez sur une ligne pour ouvrir la fiche (profil, carte 3D, GPX).</p><div class="qa"><button class="o" data-go="fds">${I('cal')}Où aller en fin de semaine</button></div>
+  page(`<h1>Trouver une randonnée</h1><p class="sub">${fmt(T.length)} randonnées nommées sur les ${M.length} sommets. Cliquez sur une ligne pour ouvrir la fiche (profil, carte 3D, GPX). <span>Les suggestions changent à chaque visite.</span></p><div class="qa"><button class="o" data-go="fds">${I('cal')}Où aller en fin de semaine</button></div>
    <div class="rch" role="group" aria-label="Filtres rapides">${CHIPS.map(([k,v,n])=>`<button data-chip="${k}|${v}" aria-pressed="false">${n}</button>`).join('')}</div>
    <div class="filters"><label>Chercher<input type="search" id="rq" placeholder="Sentier ou sommet"></label>
     <label>Région<select id="rr"><option value="">Toutes</option>${regs.map(c=>`<option value="${c.k}">${esc(c.n)}</option>`).join('')}</select></label>
@@ -3548,16 +3562,18 @@ PG.rando=async()=>{
     <label>Difficulté<select id="rd"><option value="">Toutes</option><option value="Facile">Facile</option><option value="Modérée">Modérée</option><option value="Difficile">Difficile</option><option value="Très difficile">Très difficile</option></select></label>
     <label>Afficher<select id="rf"><option value="">Toutes</option><option value="todo">À faire</option><option value="done">Faites</option><option value="not">Pas encore faites</option></select></label>
     <label>Mon rythme${paceSel()}</label></div>
-   <div class="rbar"><p class="sub" id="rc" role="status"></p><label>Trier <select id="ro"><option value="sug|1">Suggestions</option><option value="near|1">Plus près de Québec</option><option value="t|1">Plus courtes</option><option value="t|-1">Plus longues</option><option value="up|-1">Plus de montée</option><option value="hi|-1">Plus hautes</option><option value="" hidden>Colonne du tableau</option></select></label></div><div style="overflow-x:auto"><table class="tb" id="rtb"><thead><tr><th data-s="n">Randonnée</th><th data-s="m">Sommet</th><th data-s="km" class="num">Distance</th><th data-s="up" class="num">D+</th><th data-s="hi" class="num">Alt. max</th><th data-s="t" class="num">Durée totale</th><th data-s="d">Difficulté</th><th>Fait</th></tr></thead><tbody></tbody></table></div>`);
+   <div class="rbar"><p class="sub" id="rc" role="status"></p><button class="fdloc" id="ri">${I('swap')}Autres idées</button><label>Trier <select id="ro"><option value="sug|1">Suggestions</option><option value="near|1">Plus près de Québec</option><option value="t|1">Plus courtes</option><option value="t|-1">Plus longues</option><option value="up|-1">Plus de montée</option><option value="hi|-1">Plus hautes</option><option value="" hidden>Colonne du tableau</option></select></label></div><div style="overflow-x:auto"><table class="tb" id="rtb"><thead><tr><th data-s="n">Randonnée</th><th data-s="m">Sommet</th><th data-s="km" class="num">Distance</th><th data-s="up" class="num">D+</th><th data-s="hi" class="num">Alt. max</th><th data-s="t" class="num">Durée totale</th><th data-s="d">Difficulté</th><th>Fait</th></tr></thead><tbody></tbody></table></div>`);
   const cols={n:t=>t.n,m:t=>t.m.n,km:t=>t.km,up:t=>t.up,hi:t=>t.hi,t:hAR,d:t=>t.km+t.up/100,sug:t=>t.sg,near:t=>tminOf(t.m)};
-  const top=t=>(TOPS[t.id]||[]).includes(t.i);suggest(T,top);const rows=T.slice(),tb=$('#rtb');
+  const top=t=>(TOPS[t.id]||[]).includes(t.i);if(!memeTirage('rando','rando'))tirage('rando');suggest(T,top);const rows=T.slice(),tb=$('#rtb');let sug=true;
   const draw=()=>{const q=norm($('#rq').value),r=CATS.find(c=>c.k===$('#rr').value),km=+$('#rk').value,up=+$('#ru').value,hi=+$('#rh').value,d=$('#rd').value,f=$('#rf').value,[t0,t1]=($('#rt').value||'0-999').split('-').map(Number),rmax=+$('#rq2').value||1e9;
     for(const b of document.querySelectorAll('[data-chip]')){const [k,v]=b.dataset.chip.split('|');b.setAttribute('aria-pressed',$('#'+k).value===v)}const haut=$('#rs').value,bcl=$('#rl').value;
     $('#rkv').textContent=km>=30?'tout':km+' km';$('#ruv').textContent=fmt(up)+' m';$('#rhv').textContent=fmt(hi)+' m';
     const L=rows.filter(t=>{const key=t.id+'/'+t.i;return (!q||norm(t.n+' '+t.m.n).includes(q))&&(!haut||top(t))&&(!r||r.f(t.m))&&(km>=30||t.km<=km)&&t.up>=up&&t.hi>=hi&&(!d||diff(t)[0].startsWith(d)&&!(d==='Difficile'&&diff(t)[0].startsWith('Très')))&&(!f||(f==='todo'?CK.tw[key]:f==='done'?CK.t[key]:!CK.t[key]))&&(!bcl||t.b)&&(()=>{const h=tAR(t);return h>=t0&&h<t1})()&&tminOf(t.m)<=rmax});
     $('#rc').textContent=`${fmt(L.length)} résultat${L.length>1?'s':''}${L.length>400?' (400 premiers affichés)':''}`;
+    if(sug&&!q)montre('rando',L.slice(0,10).flatMap(t=>[t.id+'/'+t.i,t.id]));
     fillRows(tb.tBodies[0],L.slice(0,400),t=>{const [dl,dc]=diff(t);return `<tr class="cl" data-go="m-${t.id}/t-${t.i}"><td><b><a class="rowa" href="./#m-${t.id}/t-${t.i}">${esc(t.n)}</a></b></td><td>${esc(t.m.n)}</td><td class="num">${t.km.toLocaleString('fr-CA')} km</td><td class="num">+${fmt(t.up)} m</td><td class="num">${fmt(t.hi)} m</td><td class="num">${t.b?'<span class="bcl">boucle</span> ':''}${hm(tAR(t))}</td><td>${difPill(dl,dc,true)}</td><td>${ckBtn('t',t.id+'/'+t.i,'','','','1')}</td></tr>`})};
-  const tri=tableSort(tb,rows,cols,['sug',1],draw);$('#ro').onchange=e=>{const [k,d]=e.target.value.split('|');tri(k,+d)};tb.tHead.addEventListener('click',()=>{$('#ro').value=''});
+  const tri=tableSort(tb,rows,cols,['sug',1],draw);$('#ro').onchange=e=>{const [k,d]=e.target.value.split('|');sug=k==='sug';tri(k,+d)};tb.tHead.addEventListener('click',()=>{sug=false;$('#ro').value=''},true);
+  $('#ri').onclick=()=>{tirage('rando');suggest(T,top);sug=true;$('#ro').value='sug|1';tri('sug',1);const c=$('#rc'),x=c.textContent;c.textContent='';setTimeout(()=>{if(!c.textContent)c.textContent=x},80)};   // texte remis : annoncé par les lecteurs d'écran
   for(const b of document.querySelectorAll('[data-chip]'))b.onclick=()=>{const [k,v]=b.dataset.chip.split('|'),x=$('#'+k);x.value=x.value===v?'':v;draw()};
   ['rs','rl','rq','rr','rk','ru','rh','rd','rf','rt','rq2'].forEach(i=>$('#'+i).oninput=draw);bindPace(draw);
   addEventListener('ckchange',()=>{if(location.hash==='#rando'&&$('#rf').value)draw()});
@@ -3634,13 +3650,14 @@ async function fdsGet(L,J){const V=WXV(),now=Date.now(),o=new Date(now+tzOff(now
     LS.set('fdw',Object.fromEntries(Object.entries(FDW).filter(([,e])=>now-e.t<3*864e5).sort((x,y)=>y[1].t-x[1].t).slice(0,60)))}finally{clearTimeout(to)}}
 PG.fds=async()=>{fdErr='';const N=++fdN,J=fdsDays();
   const opt=CITIES.slice().sort((a,b)=>a[0].localeCompare(b[0],'fr')).map(([n,la,lo])=>`<option value="${la},${lo}">${esc(n)}</option>`).join('');
-  page(`<h1>Où aller en fin de semaine</h1><p class="sub">Des sommets près de vous, classés selon la météo au sommet et le temps de route. Vérifiez toujours que le sentier est ouvert.</p>
+  page(`<h1>Où aller en fin de semaine</h1><p class="sub">Des sommets à portée de route où la météo s'annonce bonne, avec une part de hasard : les idées changent à chaque visite. Vérifiez toujours que le sentier est ouvert.</p>
    <div class="filters open"><label>Départ<select id="fdc"><option value="">Choisir une ville…</option>${opt}</select></label>
     <label>Route maximum<select id="fdm">${[[1,'1 h'],[2,'2 h'],[3,'3 h'],[4,'4 h'],[6,'6 h']].map(([v,n])=>`<option value="${v}"${v===fdsO.max?' selected':''}>${n}</option>`).join('')}</select></label>
     <label>Durée de la marche<select id="fdd">${[['','Toutes'],['0-3','Moins de 3 h'],['3-9','3 h et plus']].map(([v,n])=>`<option value="${v}"${v===fdsO.dur?' selected':''}>${n}</option>`).join('')}</select></label>
-    <label>Mon rythme${paceSel()}</label><button class="fdloc" id="fdl">${I('loc')}Me localiser</button></div>
+    <label>Mon rythme${paceSel()}</label><button class="fdloc" id="fdl">${I('loc')}Me localiser</button><button class="fdloc" id="fdi">${I('swap')}Autres idées</button></div>
    <p class="sub" id="fds0" role="status"></p><div id="fdr"></div>`);
-  const T=await trailsIdx();if(location.hash!=='#fds'||N!==fdN)return;
+  const T=await trailsIdx();if(location.hash!=='#fds'||N!==fdN)return;if(!memeTirage('fds','fds'))tirage('fds');
+  $('#fdi').onclick=()=>{tirage('fds');fdsDraw(T,J)};
   $('#fdc').onchange=e=>{if(!e.target.value)return;const [la,lo]=e.target.value.split(',').map(Number);if(meWatch!=null){navigator.geolocation.clearWatch(meWatch);meWatch=null}fdErr='';setMe(la,lo,'ville');fdsDraw(T,J)};
   $('#fdm').onchange=e=>{fdsO.max=+e.target.value;LS.set('fds',fdsO);fdsDraw(T,J)};$('#fdd').onchange=e=>{fdsO.dur=e.target.value;LS.set('fds',fdsO);fdsDraw(T,J)};bindPace(()=>fdsDraw(T,J));
   $('#fdl').onclick=()=>{const b=$('#fdl');if(!navigator.geolocation){fdErr="Ce navigateur ne donne pas accès à la localisation.";fdsDraw(T,J);return}b.disabled=true;b.textContent='Recherche de votre position…';
@@ -3653,7 +3670,8 @@ async function fdsDraw(T,J,more){const N=++fdN,here=()=>location.hash==='#fds'&&
   const near=M.filter(m=>!(m.id in NOSUM)&&tminOf(m)<9999).map(m=>({m,r:roadH(m,S)})).filter(o=>o.r<=fdsO.max).sort((a,b)=>a.r-b.r),av=snowy(J[0]);
   const C=[];const lim=fdsLim(J[0],S);for(const o of near){const k=fdsHike(T,o.m,lim);if(k)C.push(Object.assign(o,k))}
   const A=av?C.filter(o=>AVA.has(o.m.id)):[],R=av?C.filter(o=>!AVA.has(o.m.id)):C;
-  let L=R;if(R.length>40){const p=R.filter((o,i)=>i<20||CK.w[o.m.id]).slice(0,30),q=R.filter(o=>!p.includes(o)),n=40-p.length;L=p.concat(q.filter((o,i)=>Math.floor(i*n/q.length)!==Math.floor((i-1)*n/q.length)))}
+  // au plus 40 sommets à la fois pour la météo : vos projets, puis un tirage ; sans réseau, ceux dont la prévision est déjà enregistrée
+  let L=R;if(R.length>40){const hl=navigator.onLine===false,w=o=>{const c=chance('fds',o.m.id);return (CK.w[o.m.id]?9:0)+(hl&&FDW[o.m.id]?20:0)+c.h-c.v(4)*2};L=R.slice().sort((a,b)=>w(b)-w(a)).slice(0,40)}
   const err=fdErr?`<p class="tripr bad">${fdErr}</p>`:'',avH=A.length?`<section class="ava"><h2>Chic-Chocs : lisez d'abord le bulletin d'avalanche</h2><p>Ces sommets sont en terrain d'avalanches. Nous ne les proposons pas en hiver : à vous de décider après avoir lu le bulletin officiel d'Avalanche Québec.</p><div class="acts"><a href="${avaUrl()}" target="_blank" rel="noopener">Bulletin d'avalanche officiel ↗</a></div><ul class="fdx">${A.slice(0,8).map(o=>`<li><a href="./#m-${o.m.id}">${esc(o.m.n)}</a> <span>${`≈ ${hm(o.r)} de route`}</span></li>`).join('')}</ul></section>`:'';
   if(!L.length){const p=near.length?null:M.filter(m=>ACCES[m.id]).map(m=>({m,r:roadH(m,S)})).sort((a,b)=>a.r-b.r)[0];
     $('#fdr').innerHTML=err+(A.length?'':`<div class="empty"><p>Aucun sommet du site ne correspond à ces choix.</p>${p?`<p><span>Le plus proche :</span> <a href="./#m-${p.m.id}">${esc(p.m.n)}</a>, <span>≈ ${hm(p.r)} de route</span></p>`:'<p>Augmentez la route maximum ou changez la durée de la marche.</p>'}</div>`)+avH;return}
@@ -3664,8 +3682,9 @@ async function fdsDraw(T,J,more){const N=++fdN,here=()=>location.hash==='#fds'&&
     if(!here())return;
     if(old===Infinity){$('#fdr').innerHTML=err+`<div class="empty"><p>Météo indisponible pour le moment. Vérifiez votre connexion Internet.</p><p><button class="lglink" id="fdre">Réessayer</button></p></div>`+avH;$('#fdre').onclick=()=>fdsDraw(T,J);return}}
   const ok=[],non=[];for(const o of L){const e=fresh(o.m);if(!e)continue;o.j=J.map(d=>e.d.find(x=>x.d===d)).map(x=>({x,s:fdsScore(x),f:wxFlags(x)}));const g=o.j.filter(q=>!q.f.some(y=>y[0]>1)&&q.s>=30).sort((a,b)=>b.s-a.s);
-    if(g.length){o.b=g[0];o.s=g[0].s-o.r*7+Math.min(14,o.t.up/60)+(CK.w[o.m.id]?12:0)-(CK.p[o.m.id]?25:0);ok.push(o)}else non.push(o)}
+    if(g.length){o.b=g[0];const c=chance('fds',o.m.id);o.s=g[0].s-o.r*3+Math.min(14,o.t.up/60)+(CK.w[o.m.id]?12:0)-(CK.p[o.m.id]?25:0)+c.h*16-c.v(4)*30;ok.push(o)}else non.push(o)}
   ok.sort((a,b)=>b.s-a.s);const vus=[],V=ok.filter(o=>{const k=norm(o.t.n);if(k&&vus.some(v=>v[0]===k&&kmAB(v[1],o.m)<3))return false;vus.push([k,o.m]);return true}),n=more||8,lead=Math.round((Date.parse(J[0])-Date.parse(todayLocal()))/864e5);
+  montre('fds',V.slice(0,8).map(o=>o.m.id));
   const deg=v=>(v<0?'−'+-v:v)+'°',us=V.slice(0,n).some(o=>['NH','VT','NY','ME'].includes(o.m.st));
   const card=o=>{const m=o.m,t=o.t,[dl,dc]=diff(t),a=m.alt||m.dem,w=[];
     for(const q of o.j)if(q.f.length)w.push(`<p class="tripr ${q.f.some(y=>y[0]>1)?'bad':'warn'}"><b>${cap1(fdDay(q.x.d,{weekday:'long'}))}</b> : ${q.f.map(y=>`<span>${y[1]}</span>`).join(' ; ')}</p>`);
@@ -3677,7 +3696,7 @@ async function fdsDraw(T,J,more){const N=++fdN,here=()=>location.hash==='#fds'&&
   $('#fdr').innerHTML=err+(old?`<p class="tripr warn">Prévision enregistrée le ${new Date(old).toLocaleString(I18N.on?'en-CA':'fr-CA',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})} : elle a pu changer.</p>`:lead>=3?`<p class="tripr">Prévision à ${lead} jours : elle peut encore changer. Revenez la veille pour décider.</p>`:'')
    +(V.length?`<div class="fdl">${V.slice(0,n).map(card).join('')}</div>${V.length>n?`<div class="qa"><button class="o" id="fdp">Voir les ${V.length-n} autres</button></div>`:''}`:`<div class="empty"><p>Aucune sortie à proposer : la météo est mauvaise partout dans ce rayon.</p><p>Augmentez la route maximum ou gardez la sortie pour une autre fin de semaine.</p></div>`)
    +(non.length?`<details class="fdn"><summary>Sommets écartés à cause de la météo (${non.length})</summary><ul class="fdx">${non.map(o=>`<li><a href="./#m-${o.m.id}">${esc(o.m.n)}</a> ${why(o)}</li>`).join('')}</ul></details>`:'')+avH
-   +`<p class="note"><span>Classement automatique, fait avec la météo prévue de 7 h à 18 h. Le trajet montré est le plus court connu. Le classement ignore l'état des sentiers, les fermetures et votre expérience : vérifiez la prévision officielle et le site du parc avant de partir.</span>${us?' <span>Sommets aux États-Unis : apportez votre passeport.</span>':''} <span>Temps de route approximatifs.</span> <span>Météo :</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>`;
+   +`<p class="note"><span>Une part de hasard fait varier les idées d'une visite à l'autre.</span> <span>Classement automatique, fait avec la météo prévue de 7 h à 18 h. Le trajet montré est le plus court connu. Le classement ignore l'état des sentiers, les fermetures et votre expérience : vérifiez la prévision officielle et le site du parc avant de partir.</span>${us?' <span>Sommets aux États-Unis : apportez votre passeport.</span>':''} <span>Temps de route approximatifs.</span> <span>Météo :</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>`;
   $('#fdsn').textContent=V.length?`${V.length} ${V.length>1?'sommets proposés':'sommet proposé'}.`:'';const p=$('#fdp');if(p)p.onclick=()=>fdsDraw(T,J,V.length)}
 
 // ================= MON ANNÉE EN MONTAGNE =================
@@ -3850,7 +3869,7 @@ function pgErr(h,e){if(!netErr(e))console.error(e);if(location.hash!=='#'+h)retu
 function route(){a11yRoute();
   if(location.hash!=='#accueil')homeFxStop();else setTimeout(()=>{$('#home').scrollTop=0},0);
   if(!route.done){route.done=1;if(!location.hash||location.hash==='#'){history.replaceState(null,'','#accueil')}}
-  const h=location.hash.slice(1);tw=null;stopFly();mobRoute(h);
+  const h=location.hash.slice(1);route.av=route.h;route.h=h;tw=null;stopFly();mobRoute(h);
   if(PG[h]){document.body.classList.remove('map');crumbs([[({liste:'Tableau des sommets',rando:'Randonnées',voies:'Escalade',glace:'État de la glace',carnet:'Mon carnet',legal:'Mentions légales',compte:'Mon compte',admin:'Administration',amis:'Amis',contact:'Nous joindre',fds:'Fin de semaine',annee:'Mon année'})[h]]]);rebuild=null;try{const q=PG[h]();if(q&&q.catch)q.catch(e=>pgErr(h,e))}catch(e){pgErr(h,e)}return}
   document.body.classList.remove('pg');
   if(h.startsWith('defi-')){const d=DEFIS.find(x=>'defi-'+x.k===h);if(d){enterMap();crumbs([['Défis','carnet'],[d.n]]);showDefi(d).catch(err);return}}
