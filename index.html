@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-tUztYx/9IszIPMKH3iC3dAd6+98LxVw/SQpaDHxCU3A=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-A0HnLYJoRlOQZJuj1/soQek9RM/Gz7La5xBR2i9/CFE=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -1796,7 +1796,7 @@ async function showExplore(){await mapReady();makePins();leaveMountain();curCat=
     <h2 class="s">Escalade</h2><button class="row" data-go="esc"><span class="n">Escalade au Québec : roche, glace et bloc</span><span class="a">3 553</span><span class="m">Toutes les voies d'OpenBeta, de Charlevoix (Gros-Bras, Hautes-Gorges) à l'Abitibi, dont 284 voies de glace et de mixte.</span></button>
     <h2 class="s">Défis</h2>${defisHtml(true)}
     ${tracksHtml()}
-    <p class="note">Pour tracer votre propre itinéraire ou voir les boucles suggérées, ouvrez un sommet puis « Tracer un itinéraire ».</p>
+    <p class="note">Pour tracer votre propre itinéraire ou voir les boucles suggérées, ouvrez un sommet puis « Itinéraire ».</p>
     <div class="acts" style="margin-top:14px"><button data-go="rando">Trouver une randonnée</button><button data-go="liste">Tableau des sommets</button><button data-go="accueil">Page d'accueil</button></div>
     ${isStandalone()?'':'<p class="note mob-only">Astuce : pour l\'avoir comme une application, ajoutez ce site à l\'écran d\'accueil (iPhone : Partager › « Sur l\'écran d\'accueil » ; Android : menu ⋮ › « Installer l\'application »).</p>'}
     <p class="note"><button class="lglink" data-go="legal">Mentions légales et conditions d'utilisation</button></p>
@@ -2169,7 +2169,7 @@ function openTrail(k,fresh){
   const start=it.main&&it.main.length?toLL(it.main[0]):null,end=it.main&&it.main.length?toLL(it.main[it.main.length-1]):null;
   const kcal=Math.round(70*0.6*t.km*2+0.65*t.up+0.15*t.dn);   // ≈ 70 kg, aller-retour : marche + travail contre la pente
   $('#ph').innerHTML=`<button class="back" id="tback">← ${esc(m.n)}</button><h1 class="t">${esc(t.n)}</h1><p class="sub">${t.c==='road'?'Route':'Sentier'} · ${esc(m.n)} · ${difPill(dl,dc)}</p>
-   <div class="tiles">${ckBtn('t',key,'Fait','Fait')}${ckBtn('tw',key,'À faire','À faire')}<button id="fly">${I('play')}<span>Survol 3D</span></button><button id="gpx" title="Fichier GPX pour montre Garmin ou application" aria-label="Envoyer à ma montre">${I('watch')}<span>Ma montre</span></button><button id="oplan" title="Inviter des amis à faire ce sentier" aria-label="Organiser une sortie de groupe">${I('group')}<span>En groupe</span></button></div>`;
+   <div class="tiles">${ckBtn('t',key,'Fait','Fait')}${ckBtn('tw',key,'À faire','À faire')}<button id="fly">${I('play')}<span>Survol 3D</span></button><button id="gpx" title="Fichier GPX pour montre Garmin ou application" aria-label="Envoyer à ma montre">${I('watch')}<span>Ma montre</span></button><button id="oplan" title="Inviter des amis à faire ce sentier" aria-label="En groupe : organiser une sortie">${I('group')}<span>En groupe</span></button></div>`;
   $('#pb').innerHTML=`<div class="tk">
     <div><b>${t.km.toLocaleString('fr-CA')} km</b><span>distance</span></div>
     <div><b>+${fmt(t.up)} m</b><span>dénivelé positif</span></div>
@@ -2382,7 +2382,7 @@ $('#lWin').onclick=()=>{SHOWWIN=!SHOWWIN;LS.set('win',SHOWWIN);applyX();if(cur&&
 function fillWinter(ko){const w=$('#wint');if(w)w.innerHTML=ko?'<h2 class="s">Hiver</h2><p class="sub">Pistes d\'hiver non chargées. Vérifiez votre connexion et rouvrez ce sommet.</p>':winterHtml()}
 function winterHtml(){const W=(XD&&XD.w)||[];if(!W.length)return `<h2 class="s">Hiver</h2><p class="sub">Aucune piste de ski ou de raquette dans nos données ici.</p>`;
   const by={};for(const w of W){const K=WINK[w.k];if(!K)continue;(by[K[1]]=by[K[1]]||{c:K[0],n:[],km:0});by[K[1]].km+=w.km||0;if(w.n&&!by[K[1]].n.includes(w.n))by[K[1]].n.push(w.n)}
-  return `<h2 class="s">Hiver : ski et raquette</h2><p class="sub">${SHOWWIN?'Pistes affichées sur la carte.':'Activez « Hiver » dans le panneau de la carte pour les voir.'}</p>`+Object.entries(by).map(([k,o])=>`<div class="rt" style="cursor:default"><i style="background:${o.c}"></i><span class="t">${k} · ${o.km.toLocaleString('fr-CA',{maximumFractionDigits:1})} km</span><span class="g">${o.n.slice(0,8).map(esc).join(' · ')||'pistes sans nom'}${o.n.length>8?' …':''}</span></div>`).join('')+snowHtml(W)}
+  return `<h2 class="s">Hiver : ski et raquette</h2><p class="sub">${SHOWWIN?'Pistes affichées sur la carte.':'Activez « Pistes d\'hiver » dans les réglages de la carte pour les voir.'}</p>`+Object.entries(by).map(([k,o])=>`<div class="rt" style="cursor:default"><i style="background:${o.c}"></i><span class="t">${k} · ${o.km.toLocaleString('fr-CA',{maximumFractionDigits:1})} km</span><span class="g">${o.n.slice(0,8).map(esc).join(' · ')||'pistes sans nom'}${o.n.length>8?' …':''}</span></div>`).join('')+snowHtml(W)}
 // sentiers de raquette : longueur, difficulté officielle et année des données de la Sépaq
 function snowHtml(W){const by={};for(const w of W){if((w.k!=='hike'&&w.k!=='snowshoe')||!w.n)continue;const o=by[w.n]||(by[w.n]={km:0,q:null,sq:0});o.km+=w.km||0;if(w.q)o.q=w.q;if(w.sq)o.sq=1}
   const L=Object.entries(by).sort((a,b)=>b[1].km-a[1].km);if(!L.length)return '';const q=L.some(([,o])=>o.sq||o.q);
@@ -2448,7 +2448,7 @@ function findLoops(){if(LOOPS[cur.id])return LOOPS[cur.id];if(!G||G.id!==cur.id)
 function loopName(r){const n=r.names.slice(0,2);return n.length?(I18N.on?'Loop via '+n.join(' and '):'Boucle par '+n.join(' et ')):'Boucle sans nom'}   // en anglais directement : un nom de sentier peut contenir « et »
 function renderLoops(){const box=$('#loops');if(!box||!cur)return;let L;try{L=findLoops()}catch(e){console.error(e);L=[]}
   box.innerHTML=`<h2 class="s">Boucles suggérées${L.length?' · '+L.length:''}</h2>`+(L.length?L.map((o,i)=>{const r=o.r;return `<button class="rt" data-loop="${i}"><i style="background:${PAL.ink}">${i+1}</i><span class="t">${esc(loopName(r))}</span><span class="g">${r.km.toLocaleString('fr-CA')} km · +${fmt(r.up)} m · ${hm(TT(r.km,r.up,r.dn))} · départ à ${fmt(G.el[o.wps[0]]|0)} m</span></button>`}).join('')
-   +`<p class="note" style="margin-top:6px">Calculées automatiquement sur le réseau de sentiers OpenStreetMap : montée et descente par des chemins différents. Vérifiez qu'ils sont ouverts.</p>`:`<p class="sub">Aucune boucle évidente jusqu'au sommet. Essayez « Tracer un itinéraire ».</p>`);
+   +`<p class="note" style="margin-top:6px">Calculées automatiquement sur le réseau de sentiers OpenStreetMap : montée et descente par des chemins différents. Vérifiez qu'ils sont ouverts.</p>`:`<p class="sub">Aucune boucle évidente jusqu'au sommet. Essayez « Itinéraire ».</p>`);
   box.querySelectorAll('[data-loop]').forEach(b=>b.onclick=()=>{const o=L[+b.dataset.loop];openPlanner({wps:o.wps.slice(),segs:o.segs.map(s=>s.slice()),name:loopName(o.r)})})}
 
 // --- traceur d'itinéraire ---
@@ -3291,7 +3291,7 @@ PG.amis=async()=>{const ok=await fbLoad();
        <div style="flex:1;min-width:0"><b class="ot"></b><div class="sub"><button class="lk" data-go="m-${esc(o.mid)}/t-${+o.ti||0}">${esc(o.tn||'')}</button> · ${esc(o.mn||'')}${o.km?` · ${(+o.km).toLocaleString('fr-CA')} km · +${fmt(o.up||0)} m`:''}</div><div class="sub">Organisée par ${o.by===FB.user.uid?'vous':esc(o.byName||'un ami')} · ${cnt('oui')} oui · ${cnt('peut')} peut-être · ${cnt('non')} non</div><p class="onote"></p>
        <div class="ppl">${(o.members||[]).map(u=>`<span class="pp ${esc((o.resp&&o.resp[u])||'')}">${esc((o.names&&o.names[u])||'?')}${o.resp&&o.resp[u]?' · '+RL[o.resp[u]]:' · ?'}</span>`).join('')}</div>
        ${o.date>=td?`<div class="acts">${['oui','peut','non'].map(k=>`<button data-r="${k}" class="${me===k?'on':''}">${RL[k]}</button>`).join('')}<button data-ics="1">Ajouter au calendrier</button>${o.by===FB.user.uid?'<button data-del="1">Supprimer</button>':''}</div>`:o.by===FB.user.uid?'<div class="acts"><button data-del="1">Supprimer</button></div>':''}</div></div>`};
-    B.innerHTML=`<p class="sub">Pour organiser une sortie : ouvrez un sentier, puis « Organiser une sortie de groupe ».</p>`+(up.length?`<h2 class="s">À venir</h2>${up.map(card).join('')}`:'<p class="sub">Aucune sortie prévue.</p>')+(past.length?`<h2 class="s">Passées</h2>${past.slice(0,20).map(card).join('')}`:'');
+    B.innerHTML=`<p class="sub">Pour organiser une sortie : ouvrez un sentier, puis « En groupe ».</p>`+(up.length?`<h2 class="s">À venir</h2>${up.map(card).join('')}`:'<p class="sub">Aucune sortie prévue.</p>')+(past.length?`<h2 class="s">Passées</h2>${past.slice(0,20).map(card).join('')}`:'');
     B.querySelectorAll('.ocard').forEach(el=>{const o=L.find(x=>x.id===el.dataset.oid);el.querySelector('.ot').textContent=o.title||'Sortie';el.querySelector('.onote').textContent=o.note||'';
       el.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{try{await FB.db.collection('outings').doc(o.id).update({['resp.'+FB.user.uid]:b.dataset.r});PG.amis();badgeUpdate()}catch(x){alert(authMsg(x))}});
       const ic=el.querySelector('[data-ics]');if(ic)ic.onclick=()=>saveFile(norm(o.title||'sortie').replace(/[^a-z0-9]+/g,'-').slice(0,40)+'.ics',icsFor(o));
