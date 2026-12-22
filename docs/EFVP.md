@@ -23,7 +23,7 @@ Non recueilli : position (reste dans le navigateur), photos du carnet (restent s
 - **Firebase Authentication** (courriel, identifiant, empreinte du mot de passe) : Google LLC, traitement possible aux États-Unis.
 - Bibliothèques de code : hébergées sur le site. L'annonce du site et les avis publics sont lus chez Google Firebase (adresse IP). Hébergement : GitHub Pages (journaux techniques).
 - Fond satellite de la carte générale (mode « Satellite » seulement) : EOX IT Services, Autriche (adresse IP seulement, aucune donnée de compte).
-- Météo au sommet et températures (estimation de la glace) : Open-Meteo, Suisse (coordonnées du sommet affiché ou des sites d'escalade, et adresse IP seulement).
+- Météo au sommet et températures (estimation de la glace) : Open-Meteo, Suisse (coordonnées du sommet affiché ou des sites d'escalade, et adresse IP seulement). Page « Où aller en fin de semaine » : coordonnées des sommets situés autour du point de départ choisi (au plus 40) ; la position du visiteur n'est pas envoyée, mais ces sommets peuvent laisser deviner sa région.
 
 **Analyse :** les renseignements communiqués hors Québec se limitent aux données de connexion. Google offre des engagements contractuels de protection (Data Processing Terms de Google Cloud, chiffrement en transit et au repos, certifications ISO 27001/27018 et SOC 2). La sensibilité est faible (pas de renseignements de santé, financiers ou de localisation en continu). **Conclusion : protection jugée adéquate**, conformément aux principes de protection des renseignements personnels généralement reconnus.
 
