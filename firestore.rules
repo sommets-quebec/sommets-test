@@ -1,0 +1,287 @@
+rules_version = '2';
+// Règles de sécurité de Sommets de l'Est (à copier dans Firebase › Firestore › Règles, puis « Publier »).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    // Vrai si le membre <uid> a accepté le visiteur comme ami.
+    function isFriend(uid) {
+      return signedIn() && exists(/databases/$(database)/documents/friends/$(uid)/list/$(request.auth.uid))
+        && get(/databases/$(database)/documents/friends/$(uid)/list/$(request.auth.uid)).data.status == 'accepted';
+    }
+    // Suspension : blocked/<uid> (écrit par l'administrateur seulement, le membre ne peut pas l'effacer), ou ancien champ du profil.
+    function marked(uid) { return exists(/databases/$(database)/documents/blocked/$(uid)); }
+    function flagged(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid))
+        && get(/databases/$(database)/documents/users/$(uid)).data.get('blocked', false) == true;
+    }
+    function notBlocked(uid) { return !marked(uid) && !flagged(uid); }
+
+    // Le membre <uid> partage ses sorties avec ses amis (désactivé par défaut).
+    function shares(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid))
+        && get(/databases/$(database)/documents/users/$(uid)).data.get('share', false) == true;
+    }
+
+    // Contrôle des valeurs.
+    function str(v, max) { return v is string && v.size() <= max; }
+    function count(v) { return v is int && v >= 0 && v <= 100000; }
+    // Nom montré aux autres : les noms réservés à l'équipe du site sont refusés.
+    function publicName(v) {
+      return str(v, 40) && v.size() > 0
+        && (!v.lower().matches('(?s).*(admin|moderat|modérat|sommets de l).*') || isAdmin());
+    }
+
+    // Administrateurs : créés à la main dans la console (document admins/<uid>), jamais depuis le site.
+    match /admins/{uid} {
+      allow read: if me(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    match /blocked/{uid} {
+      allow get: if me(uid) || isAdmin();
+      allow list, write: if isAdmin();
+    }
+
+    // Profil de chaque membre : lui-même et l'administrateur seulement.
+    match /users/{uid} {
+      function validUser(d) {
+        return str(d.get('name', ''), 80) && str(d.get('email', ''), 320)
+          && count(d.get('np', 0)) && count(d.get('nt', 0)) && count(d.get('nv', 0)) && count(d.get('ntr', 0))
+          && d.get('peaks', []) is list && d.get('peaks', []).size() <= 400
+          && d.get('trails', []) is list && d.get('trails', []).size() <= 400
+          && d.get('trk', []) is list && d.get('trk', []).size() <= 500
+          && d.get('out', []) is list && d.get('out', []).size() <= 500
+          && d.get('share', false) is bool && d.get('blocked', false) is bool
+          && d.get('lastSeen', request.time) is timestamp;
+      }
+      function userKeys() {
+        return ['name', 'email', 'createdAt', 'lastSeen', 'blocked', 'share', 'np', 'nt', 'nv', 'ntr', 'peaks', 'trails', 'trk', 'out'];
+      }
+      function ownEmail(d) { return d.get('email', '') == request.auth.token.get('email', ''); }
+      allow read: if me(uid) || isAdmin();
+      allow create: if me(uid) && !marked(uid) && request.resource.data.get('blocked', false) == false
+        && request.resource.data.keys().hasOnly(userKeys())
+        && validUser(request.resource.data) && ownEmail(request.resource.data)
+        && request.resource.data.get('createdAt', request.time) == request.time;
+      allow update: if isAdmin()
+        || (me(uid) && request.resource.data.get('blocked', false) == resource.data.get('blocked', false)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(userKeys())
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['createdAt'])
+          && validUser(request.resource.data)
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['email']) || ownEmail(request.resource.data)));
+      // Un compte suspendu peut s'effacer seulement si sa suspension est notée dans blocked/<uid>, qui reste.
+      allow delete: if (me(uid) && (marked(uid) || !flagged(uid))) || isAdmin();
+
+      // Carnet et traces synchronisés : lus par le membre seulement. L'administrateur peut les effacer, jamais les lire
+      // (users/<uid>.trk et .out donnent les identifiants des traces et des sorties, pour pouvoir tout effacer sur demande).
+      match /data/{doc} {
+        allow read: if me(uid);
+        allow delete: if me(uid) || isAdmin();
+        allow create, update: if me(uid) && doc == 'carnet' && notBlocked(uid)
+          && request.resource.data.keys().hasOnly(['ck', 'at'])
+          && str(request.resource.data.ck, 950000) && request.resource.data.at == request.time;
+      }
+      match /tracks/{doc} {
+        allow read: if me(uid);
+        allow delete: if me(uid) || isAdmin();
+        allow create, update: if me(uid) && doc.size() <= 60 && notBlocked(uid)
+          && request.resource.data.keys().hasOnly(['t', 'at'])
+          && str(request.resource.data.t, 900000) && request.resource.data.at == request.time;
+      }
+    }
+
+    // Avis sur les sentiers : publics en lecture (60 à la fois au plus) ; un seul par membre et par sentier ; l'administrateur modère.
+    match /reviews/{id} {
+      function validReview(d) {
+        return d.keys().hasOnly(['key', 'mid', 'ti', 'tn', 'mn', 'uid', 'name', 'rating', 'cond', 'date', 'text', 'at', 'ph'])
+          && d.uid == request.auth.uid
+          && d.mid is string && d.mid.matches('[a-z0-9-]{1,40}') && d.ti is int && d.ti >= 0 && d.ti < 2000
+          && d.key == d.mid + '/' + string(d.ti)
+          && id == d.uid + '_' + d.mid + '_' + string(d.ti)
+          && str(d.tn, 120) && str(d.mn, 120) && publicName(d.name)
+          && d.rating is int && d.rating >= 1 && d.rating <= 5
+          && d.cond in ['', 'sec', 'boue', 'eau', 'neige', 'glace', 'arbres', 'ferme']
+          && d.date is string && d.date.matches('([0-9]{4}-[0-9]{2}-[0-9]{2})?')
+          && str(d.text, 800) && d.at == request.time
+          && d.get('ph', false) is bool;
+      }
+      allow get: if true;
+      allow list: if request.query.limit <= 60 || (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow create: if signedIn() && notBlocked(request.auth.uid) && validReview(request.resource.data);
+      allow update: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid
+        && notBlocked(request.auth.uid) && validReview(request.resource.data));
+      allow delete: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+    }
+
+    // Photo d'un avis, à part pour n'être chargée qu'au clic. Même identifiant que l'avis, écrite en même temps que lui.
+    match /reviewPhotos/{id} {
+      function validPhoto(d) {
+        return d.keys().hasOnly(['uid', 'photo', 'at']) && d.uid == request.auth.uid && d.at == request.time
+          && str(d.photo, 399999) && d.photo.matches('data:image/jpeg;base64,[A-Za-z0-9+/]+=*')
+          && getAfter(/databases/$(database)/documents/reviews/$(id)).data.uid == request.auth.uid;
+      }
+      allow get: if true;
+      allow list: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow create: if signedIn() && notBlocked(request.auth.uid) && validPhoto(request.resource.data);
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && notBlocked(request.auth.uid) && validPhoto(request.resource.data);
+      allow delete: if signedIn() && (resource == null || resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    // Profil public minimal (nom + code d'ami) : le membre lui-même. Les autres passent par codes/<code>.
+    match /profiles/{uid} {
+      allow read: if me(uid) || isAdmin();
+      allow create, update: if me(uid) && notBlocked(uid) && request.resource.data.keys().hasOnly(['name', 'code', 'at'])
+        && publicName(request.resource.data.name)
+        && request.resource.data.code is string && request.resource.data.code.matches('[A-Z0-9]{6,10}')
+        && request.resource.data.get('at', request.time) is timestamp;
+      allow delete: if me(uid) || isAdmin();
+    }
+
+    // Code d'ami → membre. On peut lire un code qu'on connaît, jamais en obtenir la liste.
+    match /codes/{code} {
+      function validCode(d) { return d.keys().hasOnly(['uid', 'name']) && me(d.uid) && publicName(d.name); }
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow create: if signedIn() && notBlocked(request.auth.uid) && validCode(request.resource.data)
+        && getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.code == code;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid && notBlocked(request.auth.uid) && validCode(request.resource.data);
+      allow delete: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+    }
+
+    // Statistiques et progrès des défis : le membre et, s'il partage ses sorties, ses amis.
+    match /stats/{uid} {
+      allow read: if me(uid) || (isFriend(uid) && shares(uid)) || isAdmin();
+      allow create, update: if me(uid) && notBlocked(uid)
+        && request.resource.data.keys().hasOnly(['name', 'np', 'nt', 'nv', 'defis', 'at'])
+        && publicName(request.resource.data.name)
+        && count(request.resource.data.np) && count(request.resource.data.nt) && count(request.resource.data.nv)
+        && request.resource.data.defis is map && request.resource.data.defis.size() <= 60
+        && request.resource.data.at == request.time;
+      allow delete: if me(uid) || isAdmin();
+    }
+
+    // Liste d'amis de <uid>. Chaque document <fid> décrit la relation avec <fid>.
+    //  sent = <uid> a invité <fid> ; pending = <fid> a invité <uid> ; accepted = amis.
+    //  Pour inviter quelqu'un, il faut connaître son code d'ami (champ code). L'administrateur lit et efface sur demande.
+    match /friends/{uid}/list/{fid} {
+      function validFriend(d) {
+        return d.keys().hasOnly(['status', 'name', 'at', 'code']) && str(d.get('name', ''), 40)
+          && str(d.get('code', ''), 10) && d.at == request.time;
+      }
+      function guest() { return signedIn() && request.auth.uid == fid; }
+      function knowsCode() {
+        return request.resource.data.get('code', '') == get(/databases/$(database)/documents/profiles/$(uid)).data.code;
+      }
+      allow read: if me(uid) || guest() || isAdmin();
+      allow create: if uid != fid && validFriend(request.resource.data)
+        && ((me(uid) && notBlocked(uid) && request.resource.data.status == 'sent' && !('code' in request.resource.data))
+          || (guest() && notBlocked(fid) && request.resource.data.status == 'pending'
+              && publicName(request.resource.data.name) && knowsCode()));
+      allow update: if validFriend(request.resource.data)
+        && request.resource.data.get('code', '') == resource.data.get('code', '')
+        && ((me(uid) && notBlocked(uid) && (request.resource.data.status == resource.data.status
+              || (resource.data.status == 'pending' && request.resource.data.status == 'accepted')))
+          || (guest() && notBlocked(fid) && resource.data.status == 'sent' && request.resource.data.status == 'accepted'
+              && publicName(request.resource.data.name)));
+      allow delete: if me(uid) || guest() || isAdmin();
+    }
+
+    // Fil d'activité : visible par le membre et, s'il partage ses sorties, ses amis acceptés.
+    match /activity/{uid}/items/{id} {
+      allow read: if me(uid) || (isFriend(uid) && shares(uid)) || isAdmin();
+      allow create: if me(uid) && notBlocked(uid)
+        && request.resource.data.keys().hasOnly(['type', 'ref', 'go', 'label', 'sub', 'name', 'at'])
+        && request.resource.data.type in ['peak', 'trail', 'climb', 'review']
+        && str(request.resource.data.ref, 200) && str(request.resource.data.go, 120)
+        && str(request.resource.data.label, 120) && str(request.resource.data.sub, 160)
+        && publicName(request.resource.data.name) && request.resource.data.at == request.time;
+      allow delete: if me(uid) || isAdmin();
+    }
+
+    // Sorties de groupe : visibles par les invités ; chacun ne change que sa propre réponse.
+    // (Le site n'affiche que les sorties organisées par un ami accepté.)
+    match /outings/{id} {
+      function validOuting(d) {
+        return d.keys().hasOnly(['by', 'byName', 'title', 'mid', 'mn', 'ti', 'tn', 'km', 'up', 'date', 'time', 'note', 'members', 'names', 'resp', 'at'])
+          && d.by == request.auth.uid && publicName(d.byName)
+          && str(d.title, 80) && str(d.mid, 40) && str(d.mn, 120) && d.ti is int && str(d.tn, 120)
+          && d.km is number && d.up is number
+          && d.date is string && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && d.time is string && d.time.matches('[0-9]{2}:[0-9]{2}') && str(d.note, 400)
+          && d.members is list && d.members.size() <= 30 && request.auth.uid in d.members
+          && d.names is map && d.names.size() <= 30 && d.names.keys().hasOnly(d.members)
+          && d.resp is map && d.resp.keys().hasOnly([request.auth.uid])
+          && d.resp.get(request.auth.uid, 'oui') in ['oui', 'peut', 'non'] && d.at == request.time;
+      }
+      // Retirer du monde : l'organisateur retire des invités, ou un invité se retire lui-même. Rien d'autre ne change.
+      function onlyRemoved(key, gone) {
+        let c = request.resource.data[key].diff(resource.data[key]);
+        return c.addedKeys().size() == 0 && c.changedKeys().size() == 0 && c.removedKeys().hasOnly(gone);
+      }
+      function removesPeople() {
+        let before = resource.data.members.toSet();
+        let after = request.resource.data.members.toSet();
+        let gone = before.difference(after);
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'names', 'resp'])
+          && request.resource.data.members is list && before.hasAll(after)
+          && request.resource.data.members.size() < resource.data.members.size()
+          && gone.size() > 0 && resource.data.by in after
+          && (request.auth.uid == resource.data.by || gone.hasOnly([request.auth.uid]))
+          && onlyRemoved('names', gone) && onlyRemoved('resp', gone);
+      }
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn() && notBlocked(request.auth.uid) && validOuting(request.resource.data);
+      allow update: if signedIn() && request.auth.uid in resource.data.members && notBlocked(request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resp'])
+        && request.resource.data.resp.diff(resource.data.resp).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.resp[request.auth.uid] in ['oui', 'peut', 'non'];
+      allow update: if signedIn() && request.auth.uid in resource.data.members && removesPeople();
+      allow delete: if signedIn() && (resource.data.by == request.auth.uid || isAdmin());
+    }
+
+    // Annonce affichée à tous.
+    match /announcements/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Signalements : un membre connecté peut en créer ; seul l'administrateur les lit et les gère.
+    match /reports/{id} {
+      allow create: if signedIn() && notBlocked(request.auth.uid)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'where', 'what', 'text', 'status', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && str(request.resource.data.get('name', ''), 80) && str(request.resource.data.get('where', ''), 120)
+        && str(request.resource.data.get('what', ''), 200) && str(request.resource.data.text, 1999)
+        && request.resource.data.status == 'nouveau' && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Frein anti-pourriel : un seul message « Nous joindre » toutes les 20 secondes pour tout le site.
+    // limits/contacts est écrit en même temps que le message et porte son identifiant.
+    match /limits/{doc} {
+      allow get: if isAdmin();
+      allow create, update: if doc == 'contacts' && request.resource.data.keys().hasOnly(['at', 'id'])
+        && request.resource.data.at == request.time
+        && request.resource.data.id is string && request.resource.data.id.matches('[A-Za-z0-9]{10,40}')
+        && existsAfter(/databases/$(database)/documents/contacts/$(request.resource.data.id))
+        && (resource == null || request.time > resource.data.at + duration.value(20, 's'));
+      allow delete: if isAdmin();
+    }
+
+    // Messages « Nous joindre » (demandes vie privée, questions) : tout visiteur peut écrire ; seul l'administrateur lit.
+    match /contacts/{id} {
+      allow create: if getAfter(/databases/$(database)/documents/limits/contacts).data.id == id
+        && getAfter(/databases/$(database)/documents/limits/contacts).data.at == request.time
+        && request.resource.data.keys().hasOnly(['type', 'email', 'text', 'uid', 'status', 'at'])
+        && request.resource.data.type in ['vie-privee', 'question', 'donnees', 'autre']
+        && str(request.resource.data.email, 200) && str(request.resource.data.text, 1900)
+        && request.resource.data.uid == (signedIn() ? request.auth.uid : '')
+        && request.resource.data.status == 'nouveau' && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
