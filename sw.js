@@ -1,5 +1,5 @@
 // Service worker : le site et les sommets déjà ouverts restent disponibles sans réseau.
-const V='test-sommets-app-v41',D='test-sommets-data-v1';
+const V='test-sommets-app-v42',D='test-sommets-data-v1';
 const CORE=['./','index.html',/*URGENCE*/'urgence.html',/*FIN URGENCE*/'manifest.json','icon-192.png','icon-512.png','firebase-config.js','data/tiles/manifest.json','data/trails.json','vendor/three/three.min.js','vendor/three/controls/OrbitControls.js','vendor/three/lines/LineSegmentsGeometry.js','vendor/three/lines/LineGeometry.js','vendor/three/lines/LineMaterial.js','vendor/three/lines/LineSegments2.js','vendor/three/lines/Line2.js'];
 // fiches corrigées en v28 et v29 : les anciennes copies gardées hors ligne sont effacées
 const OLD=/\/data\/(m|x|sat)\/(cygnes|acropole|massif|tremblant|gosford|sthilaire|grandfonds|hibou|dome|elie|grandmorne|shefford|valin|royal|roan|raoul|palissades|albert|andante|champlain|chauve|dominant|empeche|epaule|ernestlaforce|eternite|grosbras|jcartier|megantic|orford|richardson|stbruno|steanneperce|table|xalibu)(_r)?\.(json|jpg)$/;
@@ -15,4 +15,4 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(cdn||data){ // réponse du cache tout de suite, mise à jour en arrière-plan
     e.respondWith(caches.open(D).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}).catch(()=>hit);return hit||net}));return}
   if(u.origin!==self.location.origin)return; // Firebase et autres : jamais en cache
-  e.respondWith(fetch(r).then(res=>{if(res.ok){const cl=res.clone();caches.open(V).then(c=>c.put(r,cl))}return res}).catch(()=>caches.match(r).then(h=>h||caches.match('index.html'))))});
+  e.respondWith(fetch(r).then(res=>{if(res.ok){const cl=res.clone();caches.open(V).then(c=>c.put(r,cl))}return res}).catch(()=>caches.match(r).then(h=>h||(r.mode==='navigate'&&new URL('./',self.registration.scope).pathname!==u.pathname&&!u.pathname.endsWith('/index.html')?Response.redirect(self.registration.scope):caches.match('index.html')))))});   // page jamais ouverte et pas de réseau : retour à la carte
