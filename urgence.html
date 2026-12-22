@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2lzkiCYd0lwzn/vxF9GRoEpV5mPoxIUcjhYsYwdL4So='; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Urgence en montagne · Sommets de l'Est</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600 700;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light;--bg:#eef2f6;--panel:#fff;--ink:#0f1d2e;--mute:#536172;--line:#d5dde5;--lnk:#0b6e78;--warn:#fdebf3;--warn-b:#8e1245}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1422;--panel:#101c2b;--ink:#e6edf4;--mute:#a3b2c3;--line:#243447;--lnk:#6fd3dc;--warn:#3a1528;--warn-b:#ff8fc3}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1422;--panel:#101c2b;--ink:#e6edf4;--mute:#a3b2c3;--line:#243447;--lnk:#6fd3dc;--warn:#3a1528;--warn-b:#ff8fc3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+#essai{background:#ffd400;color:#0f1d2e;font-weight:700;font-size:14px;text-align:center;padding:6px 12px;margin:0 -8px}
+#essai[hidden]{display:none}
+header{background:#0f1d2e;color:#fff;padding:env(safe-area-inset-top) 8px 0}
+header div{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+header a,header button{color:#fff;background:none;border:0;font:600 16px Barlow,system-ui,sans-serif;text-decoration:none;padding:12px 8px;min-height:44px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font:700 34px/1.1 'Barlow Condensed',Barlow,system-ui,sans-serif;margin:4px 0 12px}
+h2{font-size:19px;line-height:1.25;margin:0 0 8px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.call{display:block;width:100%;background:#c2185b;color:#fff;border:0;border-radius:12px;text-align:center;text-decoration:none;font:700 30px/1.1 'Barlow Condensed',Barlow,system-ui,sans-serif;padding:20px 12px;cursor:pointer}
+.call:active{background:#8e1245}
+:focus-visible{outline:3px solid var(--lnk);outline-offset:2px}
+.sub{color:var(--mute);font-size:15px;margin:8px 0 0}
+.co{font:700 38px/1.15 'Barlow Condensed',Barlow,system-ui,sans-serif;margin:0;-webkit-user-select:all;user-select:all}
+.co span{display:block;white-space:nowrap}
+.co.vieux{color:var(--mute)}
+.av{background:var(--warn);border-left:4px solid var(--warn-b);border-radius:6px;padding:10px 12px;margin:10px 0}
+.av:empty,p:empty,blockquote:empty{display:none}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bts button{flex:1 1 auto;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
+.bts button[hidden]{display:none}
+blockquote{margin:0;font-size:20px;line-height:1.4;font-weight:600;white-space:pre-line}
+blockquote+h3{border-top:1px solid var(--line);padding-top:12px}
+h3{font-size:15px;color:var(--mute);font-weight:600;margin:14px 0 6px}
+ul{margin:0;padding-left:20px}li{margin:7px 0}
+</style>
+</head>
+<body>
+<header><p id="essai" hidden></p><div><a href="./" id="retour">← <span data-t="retour">Retour au site</span></a><button id="lang" type="button" lang="en">English</button></div></header>
+<main>
+<h1 data-t="titre">Urgence en montagne</h1>
+<a class="call" id="appel" href="tel:911" data-t="appel">Appeler le 911</a>
+<p class="sub" data-t="personne">Cette page n'avertit personne : c'est vous qui devez appeler.</p>
+<p class="av" id="lieu"></p>
+
+<section aria-labelledby="hp"><h2 id="hp" data-t="hpos">Votre position</h2>
+ <p class="co" id="co"></p>
+ <p id="etat" role="status" data-t="cherche">Recherche de votre position… Autorisez la localisation si le téléphone le demande.</p>
+ <p class="av" id="alerte"></p>
+ <p class="sub" id="dms"></p>
+ <div class="bts"><button id="copier" type="button" hidden data-t="copier">Copier</button><button id="envoyer" type="button" hidden data-t="envoyer">Envoyer à un proche</button><button id="refaire" type="button" data-t="refaire">Actualiser</button></div>
+</section>
+
+<section aria-labelledby="hd"><h2 id="hd" data-t="hdire">À lire au 911</h2>
+ <blockquote id="phrase" data-t="attente">Votre position s'affichera ici, prête à lire.</blockquote>
+ <h3 id="h2l" hidden></h3><blockquote id="phrase2"></blockquote>
+ <h3 data-t="hplus">Dites aussi</h3>
+ <ul data-l="plus"><li>Ce qui est arrivé, et à quelle heure.</li><li>Combien de personnes, et leurs blessures.</li><li>Votre numéro de téléphone, pour qu'on puisse vous rappeler.</li><li>La météo et l'équipement que vous avez.</li></ul>
+</section>
+
+<section aria-labelledby="hn"><h2 id="hn" data-t="hnon">Si l'appel ne passe pas</h2>
+ <ul data-l="non"><li>Réessayez : un appel au 911 peut passer par le réseau d'une autre compagnie.</li><li>iPhone 14 ou plus récent : appelez quand même le 911. Si l'appel échoue, le téléphone peut proposer de joindre les secours par satellite, à ciel ouvert.</li><li>Envoyez votre position à un proche : un texto passe parfois quand un appel échoue.</li><li>Ne comptez pas sur un texto au 911 : au Québec, ce service n'est pas offert à tout le monde.</li><li>Vous avez une balise ou un appareil satellite ? Utilisez son bouton SOS.</li></ul>
+</section>
+
+<section aria-labelledby="ha"><h2 id="ha" data-t="hatt">En attendant les secours</h2>
+ <ul data-l="att"><li>Restez sur place, sauf si l'endroit est dangereux.</li><li>Gardez la ligne libre : les secours peuvent vous rappeler.</li><li>Économisez la pile : baissez la luminosité et gardez le téléphone au chaud.</li><li>Restez au sec, ajoutez des vêtements et asseyez-vous sur votre sac plutôt que sur le sol.</li><li>Faites-vous voir et entendre : vêtement de couleur vive bien visible, trois coups de sifflet, une pause, puis recommencez.</li></ul>
+</section>
+<p class="sub" data-t="note">Votre téléphone calcule la position lui-même, même sans réseau. Elle peut être inexacte. Elle reste dans votre téléphone, sauf si vous l'envoyez. Cette page ne remplace pas les secours ni un appareil satellite.</p>
+</main>
+<script>
+'use strict';
+// Page d'urgence : autonome et légère, exprès. Aucune carte 3D, aucun service externe ; gardée hors ligne par sw.js.
+const S=/*REPERES*/[["Mont Washington","Mount Washington",44.2706,-71.3033,"NH","washington"],["Mont Adams","Mount Adams",44.3206,-71.2916,"NH","adams"],["Mont Jefferson","Mount Jefferson",44.3043,-71.3167,"NH","jefferson"],["Mont Monroe","Mount Monroe",44.2551,-71.3214,"NH","monroe"],["Mont Madison","Mount Madison",44.3288,-71.2768,"NH","madison"],["Mont Lafayette","Mount Lafayette",44.1607,-71.6444,"NH","lafayette"],["Mont Lincoln","Mount Lincoln",44.149,-71.6445,"NH","lincoln"],["Mont Cannon","Cannon Mountain",44.1567,-71.6987,"NH","cannon"],["Mont Mansfield","Mount Mansfield",44.5437,-72.8143,"VT","mansfield"],["Jay Peak","",44.9244,-72.526,"VT","jay"],["Mont Pisgah (lac Willoughby)","Mount Pisgah (Lake Willoughby)",44.7298,-72.0312,"VT","pisgah"],["Mont Katahdin","Mount Katahdin",45.9044,-68.9213,"ME","katahdin"],["Sugarloaf","",45.0314,-70.3141,"ME","sugarloaf"],["Mont Bigelow","Bigelow Mountain",45.1467,-70.2878,"ME","bigelow"],["Mont Marcy","Mount Marcy",44.1128,-73.9237,"NY","marcy"],["Mont Algonquin","Algonquin Peak",44.1438,-73.9862,"NY","algonquin"],["Mont Haystack","Mount Haystack",44.1057,-73.9007,"NY","haystack"],["Mont Skylight","Mount Skylight",44.0996,-73.931,"NY","skylight"],["Mont Mégantic","",45.4558,-71.1525,"QC","megantic"],["Mont Gosford","",45.3017,-70.8668,"QC","gosford"],["Mont Orford","",45.3116,-72.242,"QC","orford"],["Mont Sutton","",45.0808,-72.5471,"QC","sutton"],["Mont Tremblant","",46.2488,-74.5601,"QC","tremblant"],["Mont Sainte-Anne","",47.088,-70.9325,"QC","steanne"],["Le Massif","",47.2759,-70.626,"QC","massif"],["Mont Raoul-Blanchard","",47.3094,-70.8323,"QC","raoul"],["Mont du Lac des Cygnes","",47.6664,-70.6034,"QC","cygnes"],["Hautes-Gorges (Acropole des Draveurs)","",47.8921,-70.4615,"QC","acropole"],["Chute Montmorency","Montmorency Falls",46.8906,-71.1478,"QC","montmorency"],["Pic Dubuc (Monts-Valin)","",48.6129,-70.797,"QC","valin"],["Mont Jacques-Cartier","",48.9874,-65.9483,"QC","jcartier"],["Mont Albert","",48.902,-66.2032,"QC","albert"],["Mont D'Iberville (Caubvick)","",58.7133,-63.715,"QC/NL","diberville"],["Mont du Dôme","",47.689,-70.6423,"QC","dome"],["Mont du Lac à l'Empêche","",47.7013,-70.596,"QC","empeche"],["Mont des Éboulements","",47.53,-70.2958,"QC","eboulements"],["Mont Grand-Fonds","",47.7716,-70.0855,"QC","grandfonds"],["Mont Élie","",47.9171,-70.3625,"QC","elie"],["Mont Tourbillon","",46.9757,-71.2519,"QC","tourbillon"],["Mont Wright (Stoneham)","",47.0134,-71.3379,"QC","wright"],["Mont Bélair","",46.8231,-71.4946,"QC","belair"],["Montagne de l'Épaule","",47.1295,-71.3551,"QC","epaule"],["Mont Andante","",47.3364,-71.4625,"QC","andante"],["Mont Édouard","",48.152,-70.2836,"QC","edouard"],["Mont Ham","",45.7914,-71.6335,"QC","ham"],["Mont Owl's Head","",45.0623,-72.298,"QC","owlshead"],["Mont Pinacle","",45.0237,-71.8961,"QC","pinacle"],["Mont Brome","",45.2894,-72.6381,"QC","brome"],["Mont Glen","",45.1964,-72.4055,"QC","glen"],["Mont Shefford","",45.3634,-72.626,"QC","shefford"],["Mont Adstock","",46.0298,-71.2052,"QC","adstock"],["Morne de Saint-Sébastien","",45.7601,-70.9225,"QC","stsebastien"],["Le Grand Morne","",46.1384,-71.0973,"QC","grandmorne"],["Mont Kaaikop","",46.228,-74.1891,"QC","kaaikop"],["Mont Blanc (Laurentides)","",46.1023,-74.4836,"QC","montblanc"],["Pic Champlain (Bic)","",48.3278,-68.8355,"QC","champlain"],["Mont Comi","",48.4641,-68.2095,"QC","comi"],["Mont Logan","",48.8899,-66.6391,"QC","logan"],["Mont Xalibu","",48.9643,-66.0119,"QC","xalibu"],["Mont Lyall","",48.7912,-66.0909,"QC","lyall"],["Mont Ernest-Laforce","",48.9196,-66.0816,"QC","ernestlaforce"],["Mont Saint-Alban (Forillon)","",48.8128,-64.2282,"QC","stalban"],["Mont Sainte-Anne (Percé)","",48.5214,-64.2355,"QC","steanneperce"],["Mont Mitchell","Mount Mitchell",35.765,-82.2652,"NC","mitchell"],["Clingmans Dome","",35.5626,-83.4985,"TN","clingmans"],["Mont Craig","Mount Craig",35.7776,-82.262,"NC","craig"],["Mont Guyot","Mount Guyot",35.7054,-83.2573,"TN","guyot"],["Mont LeConte","Mount LeConte",35.6544,-83.4367,"TN","leconte"],["Richland Balsam","",35.3671,-82.9902,"NC","richland"],["Roan High Knob","",36.1046,-82.1222,"NC/TN","roan"],["Waterrock Knob","",35.4642,-83.1375,"NC","waterrock"],["Black Balsam Knob","",35.3279,-82.8744,"NC","blackbalsam"],["Grandfather Mountain","",36.1116,-81.8109,"NC","grandfather"],["Mont Sterling","Mount Sterling",35.7023,-83.1224,"NC","sterling"],["Mont Rogers","Mount Rogers",36.6601,-81.5448,"VA","rogers"],["Mont Pisgah (Caroline du Nord)","Mount Pisgah (North Carolina)",35.4258,-82.7571,"NC","pisgahnc"],["Whitetop Mountain","",36.6388,-81.6056,"VA","whitetop"],["Mont Odin","Mount Odin",66.5463,-65.4297,"NU","odin"],["Mont Asgard","Mount Asgard",66.6569,-65.3707,"NU","asgard"],["Les Palissades","",47.9017,-69.9866,"QC","palissades"],["Mont du Gros-Bras","",47.6618,-70.6345,"QC","grosbras"],["Mont Hibou","",47.0168,-71.3637,"QC","hibou"],["Fjord-du-Saguenay : caps Éternité et Trinité","Saguenay Fjord: Cap Éternité and Cap Trinité",48.3116,-70.3762,"QC","eternite"],["Monts Groulx (Uapishka)","Groulx Mountains (Uapishka)",51.531,-68.0769,"QC","groulx"],["Mont Babel","",51.4209,-68.5951,"QC","babel"],["Mont Richardson","",48.9274,-66.0162,"QC","richardson"],["Mont de la Table","",48.9857,-66.003,"QC","table"],["Montagne du Fourneau","",47.7117,-68.8642,"QC","fourneau"],["Mont Hereford","",45.0826,-71.6012,"QC","hereford"],["Mont du Midi (Massif du Sud)","",46.6051,-70.4884,"QC","midi"],["Mont Chauve (parc du Mont-Orford)","",45.3701,-72.2105,"QC","chauve"],["Round Top (Sutton)","",45.0811,-72.5468,"QC","roundtop"],["Mont Orignal","",46.4114,-70.5945,"QC","orignal"],["Mont Royal","Mount Royal",45.5071,-73.5907,"QC","royal"],["Mont Saint-Hilaire","",45.5506,-73.1724,"QC","sthilaire"],["Mont Saint-Bruno","",45.5564,-73.325,"QC","stbruno"],["Mont Rigaud","",45.4514,-74.2976,"QC","rigaud"],["Mont Sir-Wilfrid (mont du Diable)","",46.6902,-75.5948,"QC","sirwilfrid"],["Parc national de la Mauricie","La Mauricie National Park",46.7048,-72.9517,"QC","mauricie"],["Mont King (parc de la Gatineau)","King Mountain (Gatineau Park)",45.4899,-75.8636,"QC","king"],["Mont Dominant (Aiguebelle)","",48.4855,-78.7731,"QC","dominant"],["Mont Moosilauke","Mount Moosilauke",44.0243,-71.8312,"NH","moosilauke"],["Mont Chocorua","Mount Chocorua",43.9543,-71.2733,"NH","chocorua"],["Mont Monadnock","Mount Monadnock",42.8611,-72.1083,"NH","monadnock"],["Camel's Hump","",44.3196,-72.8865,"VT","camelshump"],["Killington Peak","",43.6047,-72.8199,"VT","killington"],["Mont Whiteface","Whiteface Mountain",44.3658,-73.9032,"NY","whiteface"],["Mont Giant","Giant Mountain",44.1611,-73.7202,"NY","giant"],["Mont Cascade","Cascade Mountain",44.2186,-73.86,"NY","cascade"],["Mont Abraham (Maine)","Mount Abraham (Maine)",44.9726,-70.3262,"ME","abrahamme"],["Tumbledown Mountain","",44.7502,-70.5484,"ME","tumbledown"],["Cadillac Mountain (Acadia)","",44.3513,-68.2264,"ME","cadillac"],["Mont Carleton","Mount Carleton",47.3779,-66.8759,"NB","carleton"],["Hautes-Terres-du-Cap-Breton (Skyline)","Cape Breton Highlands (Skyline)",46.7341,-60.8925,"NS","capebreton"],["Montagne Noire","",46.2439,-74.2939,"QC","noire"],["Mont Carcan","",46.4317,-74.2,"QC","carcan"],["Montagne Tête-Blanche","",46.2115,-74.4183,"QC","teteblanche"],["Mont Catherine","",46.061,-74.2553,"QC","catherine"],["Mont Condor (Val-David)","",46.0298,-74.1877,"QC","condor"],["Mont Saint-Magloire","",46.6067,-70.4168,"QC","magloire"],["Mont Caribou","",46.0049,-71.4021,"QC","caribou"],["Cap des Sept-Côtes (Bras-du-Nord)","",47.0714,-71.9044,"QC","septcotes"],["Mont Saint-Grégoire","",45.3563,-73.1482,"QC","gregoire"],["Calvaire d'Oka","",45.4826,-74.0648,"QC","oka"],["Mont Nicol-Albert","",48.8269,-66.7694,"QC","nicolalbert"],["Mont Blanche-Lamontagne","",48.8593,-66.066,"QC","blanchelam"],["Mont Dix","Dix Mountain",44.0823,-73.7865,"NY","dix"],["Carter Dome","",44.2674,-71.1791,"NH","carterdome"],["Mont Carrigain","Mount Carrigain",44.0936,-71.4468,"NH","carrigain"],["Mont Osceola","Mount Osceola",44.0016,-71.536,"NH","osceola"],["Bondcliff","",44.1406,-71.5409,"NH","bondcliff"],["Mont Cardigan","Mount Cardigan",43.6496,-71.9143,"NH","cardigan"],["Mont Hunger","Mount Hunger",44.3957,-72.6453,"VT","hunger"],["Old Speck Mountain","",44.5709,-70.9536,"ME","oldspeck"],["Mont Blanc (Matane)","",48.7761,-66.8819,"QC","blancmatane"],["Mont des Fougères","",48.7976,-66.8592,"QC","fougeres"],["Mont Craggy","",48.7705,-66.9125,"QC","craggy"],["Mont Pointu","",48.767,-66.9267,"QC","pointu"],["Mont des Clercs","",48.7302,-66.9664,"QC","clercs"],["Mont de l'Ouest","",48.7006,-67.0401,"QC","ouest"],["Montagne à Valcourt","",48.7155,-67.0058,"QC","valcourt"],["Le Frère de Nicol-Albert","",48.8002,-66.7273,"QC","frerenicol"],["Mont Fortin","",48.885,-66.6635,"QC","fortin"],["Mont Matawees","",48.8752,-66.6697,"QC","matawees"],["Mont des Loupes","",48.915,-66.5707,"QC","loupes"],["Mont Arthur-Allen","",48.9522,-66.4586,"QC","arthurallen"],["Mont du Blizzard","",48.9542,-66.4266,"QC","blizzard"],["Pic de l'Aube","",48.9598,-66.4049,"QC","picaube"],["Pic du Brûlé","",48.9584,-66.3617,"QC","picbrule"],["Mont du Milieu","",48.9415,-66.2789,"QC","milieu"],["Mont Joseph-Fortin","",48.9468,-66.0169,"QC","josephfortin"],["Mont Hog's Back","",48.861,-66.1114,"QC","hogsback"],["Mont Vallières-de-Saint-Réal","",48.8389,-66.0234,"QC","vallieres"],["Mont Olivine","",48.9119,-66.1141,"QC","olivine"]]/*FIN*/;   // [nom, nom anglais ou '', latitude, longitude, région, identifiant] : écrit par sommets-outils/scripts/csp.js
+const ESSAI=location.pathname.includes('/sommets-test/');
+const $=i=>document.getElementById(i),lsG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const REG={QC:['Québec','Quebec'],'QC/NL':['Québec et Labrador','Quebec and Labrador'],NB:['Nouveau-Brunswick','New Brunswick'],NS:['Nouvelle-Écosse','Nova Scotia'],NU:['Nunavut','Nunavut'],NH:['New Hampshire','New Hampshire'],VT:['Vermont','Vermont'],ME:['Maine','Maine'],NY:['État de New York','New York State'],NC:['Caroline du Nord','North Carolina'],TN:['Tennessee','Tennessee'],'NC/TN':['Caroline du Nord et Tennessee','North Carolina and Tennessee'],VA:['Virginie','Virginia']};
+const USA=['NH','VT','ME','NY','NC','TN','NC/TN','VA'];
+const COTE=[['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ouest'],['north','northeast','east','southeast','south','southwest','west','northwest']];
+const FR={},EN={retour:'Back to the site',titre:'Mountain emergency',appel:'Call 911',personne:'This page does not alert anyone: you have to make the call.',hpos:'Your position',cherche:'Looking for your position… Allow location access if your phone asks.',copier:'Copy',envoyer:'Send to someone',refaire:'Refresh',hdire:'Read this to 911',attente:'Your position will appear here, ready to read.',hplus:'Also tell them',hnon:'If the call does not go through',hatt:'While waiting for help',
+ note:'Your phone works out the position by itself, even with no network. It may be inaccurate. It stays on your phone unless you send it. This page does not replace emergency services or a satellite device.',
+ plus:['What happened, and at what time.','How many people, and their injuries.','Your phone number, so they can call you back.','The weather and the gear you have.'],
+ non:['Try again: a 911 call can go through another carrier\'s network.','iPhone 14 or later: call 911 anyway. If the call fails, the phone may offer to reach emergency services by satellite, under open sky.','Send your position to someone: a text sometimes gets through when a call does not.','Do not rely on texting 911: in Quebec, this service is not offered to everyone.','Do you have a beacon or a satellite device? Use its SOS button.'],
+ att:['Stay where you are, unless the spot is dangerous.','Keep the line free: rescuers may call you back.','Save your battery: lower the brightness and keep the phone warm.','Stay dry, add layers and sit on your pack rather than on the ground.','Be seen and heard: bright clothing in plain view, three whistle blasts, a pause, then repeat.']};
+document.querySelectorAll('[data-t]').forEach(e=>{FR[e.dataset.t]=e.textContent});document.querySelectorAll('[data-l]').forEach(e=>{FR[e.dataset.l]=[...e.children].map(x=>x.textContent)});
+let en=(v=>v==='en'||v!=='fr'&&!/^fr/i.test(navigator.language||'fr'))(lsG('lang')),P=null,err=0,veille=null,relance=0,depart=0,SENT=null;
+const th=lsG('theme');if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;
+const nb=(v,d=0,e=en)=>v.toLocaleString(e?'en-CA':'fr-CA',{maximumFractionDigits:d}),L=(f,a)=>en?a:f;
+const num=v=>typeof v==='number'&&isFinite(v);
+const dist=(a,b,c,d)=>{const y=(c-a)*111320,x=(d-b)*111320*Math.cos((a+c)/2*Math.PI/180);return [Math.hypot(x,y),(Math.atan2(x,y)*180/Math.PI+360)%360]};
+function sommet(){if(!P||P.acc>1000)return null;let b=null;for(const s of S){const [d,cap]=dist(s[2],s[3],P.lat,P.lon);if(!b||d<b.d)b={s,d,cap}}return b&&b.d<30000?b:null}
+const km=(d,e)=>d<950?nb(Math.round(d/10)*10,0,e)+' m':nb(d/1000,1,e)+' km';
+function age(e=en){const s=Math.max(0,Math.round((Date.now()-P.t)/1000));if(s<60)return e?`${s} s ago`:`il y a ${s} s`;const m=Math.round(s/60);if(m<60)return e?`${m} min ago`:`il y a ${m} min`;const h=Math.floor(m/60);return e?`${h} h ${m%60} min ago`:`il y a ${h} h ${m%60} min`}
+const co=(v,p)=>Math.abs(v).toFixed(5)+(p?'':'°');
+const lat=e=>`${co(P.lat)} ${P.lat<0?'S':'N'}`,lon=e=>`${co(P.lon)} ${P.lon<0?(e?'W':'O'):'E'}`;
+function dms(v,n,p){let s=Math.round(Math.abs(v)*36000)/10;const d=Math.floor(s/3600);s-=d*3600;const m=Math.floor(s/60);s=(s-m*60).toFixed(1);return `${d}° ${m}' ${en?s:s.replace('.',',')}" ${v<0?p:n}`}
+// phrase à lire, en français ou en anglais (e)
+function phrase(e){const vieux=Date.now()-P.t>12e4,b=sommet(),N=P.lat<0?(e?'south':'sud'):(e?'north':'nord'),O=P.lon<0?(e?'west':'ouest'):(e?'east':'est'),a=nb(Math.round(P.acc),0,e),out=[];
+ out.push(e?'I need help in the mountains.':'J\'ai besoin de secours en montagne.');
+ const c=e?`latitude ${co(P.lat,1)} ${N}, longitude ${co(P.lon,1)} ${O}, within ${a} metres`:`latitude ${co(P.lat,1)} ${N}, longitude ${co(P.lon,1)} ${O}, à ${a} mètres près`;
+ out.push((e?(vieux?`My last known position, ${age(e)}: `:'My position: '):(vieux?`Ma dernière position connue, ${age(e)} : `:'Ma position : '))+c+'.');
+ if(b){const n=e&&b.s[1]||b.s[0],r=(REG[b.s[4]]||['',''])[+e],pres=b.d<Math.max(150,P.acc*2),us=USA.includes(b.s[4]);
+  out.push((e?`The closest summit is ${n} (${r}). `:`Le sommet le plus proche est : ${n} (${r}). `)+(pres?(e?'I am very close to it.':'J\'en suis tout près.'):e?`I am ${km(b.d,e)}${us?` (${nb(b.d/1609.34,1,e)} miles)`:''} from it, on the ${COTE[1][Math.round(b.cap/45)%8]} side.`:`J'en suis à ${km(b.d,e)}, côté ${COTE[0][Math.round(b.cap/45)%8]}.`))}
+ if(SENT&&SENT.k===cle())out.push(e?`Closest trail on the map: ${SENT.n}, about ${km(SENT.d,e)} away.`:`Sentier le plus proche sur la carte : ${SENT.n}, à environ ${km(SENT.d,e)}.`);
+ return out.join('\n').replace(/ :/g,'\u00a0:')}
+const cle=()=>P?P.lat.toFixed(4)+','+P.lon.toFixed(4):'';
+function lieu(){if(!P||P.acc>50000)return '';if(P.lat<24||P.lat>84||P.lon<-170||P.lon>-50)return L('Vous semblez être hors du Canada et des États-Unis : le numéro d\'urgence peut être différent (112 dans une grande partie de l\'Europe).','You seem to be outside Canada and the United States: the emergency number may be different (112 in much of Europe).');
+ if(P.lat>55&&P.lon>-100)return L('Dans le Grand Nord, le 911 n\'est peut-être pas offert. Prévoyez un appareil satellite et le numéro d\'urgence du parc.','In the Far North, 911 may not be available. Carry a satellite device and the park\'s emergency number.');return ''}
+const set=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t};
+function rendre(){for(const i of ['copier','envoyer'])$(i).hidden=!P||i==='envoyer'&&!navigator.share;
+ const vieux=P&&Date.now()-P.t>12e4;$('co').className='co'+(vieux?' vieux':'');
+ if(P){const h=`<span>${lat(en)}</span><span>${lon(en)}</span>`;if($('co').innerHTML!==h)$('co').innerHTML=h}else set('co','');
+ set('etat',P?(vieux?L('Dernière position connue, ','Last known position, '):L('Position prise ','Position taken '))+age()+L(` · précision ± ${nb(Math.round(P.acc))} m`,` · accuracy ± ${nb(Math.round(P.acc))} m`):err?'':L(FR.cherche,EN.cherche));
+ set('dms',P?L('Autre format : ','Other format: ')+dms(P.lat,'N','S')+', '+dms(P.lon,'E',en?'W':'O'):'');
+ let a='';if(err===1)a=L('Le téléphone refuse de donner votre position. iPhone : Réglages › Confidentialité et sécurité › Service de localisation, activez-le, puis « Sites Safari » › « Lorsque l\'app est active ». Android : activez la Position, puis autorisez-la pour ce site. Revenez ensuite toucher « Actualiser ». Sur iPhone, l\'app Boussole montre aussi vos coordonnées.','Your phone is refusing to give your position. iPhone: Settings › Privacy & Security › Location Services, turn it on, then “Safari Websites” › “While Using the App”. Android: turn on Location, then allow it for this site. Then come back and tap “Refresh”. On iPhone, the Compass app also shows your coordinates.');
+ else if(err===9)a=L('Ce navigateur ne donne pas la position. Sur iPhone, l\'app Boussole montre vos coordonnées.','This browser does not give the position. On iPhone, the Compass app shows your coordinates.');
+ else if(err)a=L('Le GPS ne répond pas encore. Placez-vous à découvert si c\'est sans danger. La recherche continue.','GPS is not responding yet. Move to open sky if it is safe. Still searching.');
+ else if(P&&vieux)a=L('Si vous avez bougé depuis, cette position n\'est plus bonne.','If you have moved since then, this position is no longer right.');
+ else if(P&&P.acc>100)a=L('Position imprécise. Attendez un peu à découvert : elle devrait s\'améliorer.','Position not accurate yet. Wait a little under open sky: it should improve.');
+ set('alerte',a);set('lieu',lieu());set('phrase',P?phrase(en):L(FR.attente,EN.attente));
+ const b=P&&sommet(),autre=b&&(USA.includes(b.s[4])&&!en?1:/^QC/.test(b.s[4])&&en?2:0);set('h2l',autre===1?'En anglais, si on vous répond en anglais':autre===2?'In French, if they answer in French':'');$('h2l').hidden=!autre;set('phrase2',autre?phrase(autre===1):'');$('phrase2').lang=autre===1?'en':'fr';}
+function langue(){document.documentElement.lang=en?'en':'fr';const T=en?EN:FR;document.querySelectorAll('[data-t]').forEach(e=>{if(e.id!=='etat'&&e.id!=='phrase')e.textContent=T[e.dataset.t]});document.querySelectorAll('[data-l]').forEach(e=>{[...e.children].forEach((x,i)=>{x.textContent=T[e.dataset.l][i]})});
+ document.title=en?'Mountain emergency · Sommets de l\'Est':'Urgence en montagne · Sommets de l\'Est';$('lang').textContent=en?'Français':'English';$('lang').lang=en?'fr':'en';
+ if(ESSAI){$('essai').hidden=false;$('essai').textContent=L('VERSION DE TEST : ici, le bouton n\'appelle pas. Vraie urgence ? Composez le 911.','TEST VERSION: the button does not call here. Real emergency? Dial 911.')}rendre()}
+function recu(p){const c=p.coords;if(!num(c.latitude)||!num(c.longitude))return;const acc=num(c.accuracy)?c.accuracy:999,t=Date.now();err=0;
+ if(P&&t-P.t<2e4&&acc>P.acc*1.5){rendre();return}   // un point bien moins précis ne remplace pas un bon point tout récent
+ P={lat:c.latitude,lon:c.longitude,acc,t};if(acc<=200)lsS('me',{lat:P.lat,lon:P.lon,src:'gps',acc,t});rendre();sentier()}
+function chercher(){clearTimeout(relance);depart=Date.now();if(!navigator.geolocation){err=9;rendre();return}if(veille!=null)navigator.geolocation.clearWatch(veille);
+ veille=navigator.geolocation.watchPosition(recu,e=>{if(e.code===1){err=1;navigator.geolocation.clearWatch(veille);veille=null}else if(!P||Date.now()-P.t>12e4){err=e.code||2;clearTimeout(relance);relance=setTimeout(chercher,4000)}rendre()},{enableHighAccuracy:true,maximumAge:0,timeout:30000})}
+// sentier le plus proche : seulement si la fiche du sommet est déjà gardée, ou si le réseau répond vite
+let essaiS='';const FICHES={};
+async function sentier(){const b=sommet(),k=cle();if(!b||b.d>9000||P.acc>150||essaiS===k)return;essaiS=k;
+ try{const id=b.s[5];if(!FICHES[id]){const ab=new AbortController(),to=setTimeout(()=>ab.abort(),8000);try{const r=await fetch(`data/m/${id}_r.json`,{signal:ab.signal});if(!r.ok)return;FICHES[id]=(await r.json()).t}finally{clearTimeout(to)}}
+  if(cle()!==k){essaiS='';return}
+  const x=(P.lon-b.s[3])*111320*Math.cos(b.s[2]*Math.PI/180),z=-(P.lat-b.s[2])*111320;let m=null;
+  for(const t of FICHES[id]){if(t.c==='road'||!t.n||typeof t.n!=='string'||!Array.isArray(t.s))continue;for(const f of t.s)for(let i=0;i+3<f.length;i+=2){const ax=f[i],az=f[i+1],vx=f[i+2]-ax,vz=f[i+3]-az,u=Math.max(0,Math.min(1,((x-ax)*vx+(z-az)*vz)/(vx*vx+vz*vz||1))),d=Math.hypot(x-ax-vx*u,z-az-vz*u);if(!m||d<m.d)m={d,n:t.n}}}
+  if(m&&m.d<=1000){SENT={k,n:m.n,d:Math.max(10,m.d)};rendre()}}catch(e){essaiS=''}}
+function message(){const h=new Date(P.t).toLocaleTimeString(en?'en-CA':'fr-CA',{hour:'2-digit',minute:'2-digit'}),b=sommet();
+ return (ESSAI?L('(Essai du site, pas une vraie urgence.) ','(Website test, not a real emergency.) '):'')+L('Urgence en montagne : j\'ai besoin d\'aide. Appelle le 911 et donne-leur ma position. ','Mountain emergency: I need help. Call 911 and give them my position. ')+L(`Position à ${h} : `,`Position at ${h}: `)+`${P.lat.toFixed(5)}, ${P.lon.toFixed(5)} (± ${Math.round(P.acc)} m).`+(b?L(` Sommet le plus proche : ${b.s[0]}.`,` Closest summit: ${b.s[1]||b.s[0]}.`):'')+` https://www.google.com/maps?q=${P.lat.toFixed(5)},${P.lon.toFixed(5)}`}
+function dit(b,t){b.textContent=t;setTimeout(()=>{b.textContent=(en?EN:FR)[b.dataset.t]},2500)}
+$('copier').onclick=async()=>{const t=phrase(en);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}dit($('copier'),ok?L('Copié ✓','Copied ✓'):L('Copie impossible','Could not copy'))};
+$('envoyer').onclick=()=>{navigator.share({text:message()}).catch(()=>{})};
+$('refaire').onclick=()=>{err=0;chercher();rendre();dit($('refaire'),L('Recherche…','Searching…'))};
+$('lang').onclick=()=>{en=!en;lsS('lang',en?'en':'fr');langue()};
+$('appel').onclick=e=>{if(ESSAI){e.preventDefault();alert(L('Version de test : ce bouton n\'appelle pas.\n\nSur le vrai site, il appelle le 911. En cas de vraie urgence, composez le 911 vous-même.','Test version: this button does not call.\n\nOn the real site, it calls 911. In a real emergency, dial 911 yourself.'))}};
+{const m=lsG('me');if(m&&m.src==='gps'&&num(m.lat)&&num(m.lon)&&Math.abs(m.lat)<=90&&Math.abs(m.lon)<=180&&num(m.t)&&m.t<=Date.now()&&Date.now()-m.t<864e5)P={lat:m.lat,lon:m.lon,acc:num(m.acc)&&m.acc>0?m.acc:999,t:m.t}}
+langue();chercher();if(P)sentier();setInterval(()=>{if(P)rendre();if(document.visibilityState==='visible'&&err!==1&&err!==9&&Date.now()-Math.max(depart,P?P.t:0)>6e4)chercher()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chercher();else if(veille!=null){navigator.geolocation.clearWatch(veille);veille=null;clearTimeout(relance)}});   // écran éteint : le GPS s'arrête, la pile dure plus longtemps
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
