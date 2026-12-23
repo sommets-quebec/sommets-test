@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-MAJoJ8VedYBNZGInAfeu13/RAerh/oHhTNZ33OwlX/Q=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-/IPa8g1iE0kRhjP0iM8FGehKs0ZeMa+fZdvlatVX/Mk=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -446,6 +446,11 @@ body.cine #panel,body.cine #ptog,body.cine #ctrl,body.cine #zoomb,body.cine #att
 #panel,#ptog,#ctrl,#zoomb,#attr,#labels,#top{transition:opacity .8s}
 body.cine #tabs,body.cine #fab,body.cine #fLoc,body.cine #fHome{opacity:0;pointer-events:none}
 .accleg{max-width:640px;margin:28px 0 10px;padding-top:16px;border-top:1px solid var(--line)}.accleg h2{font-size:18px;margin:0 0 8px}
+/* ======== VUE DU SOMMET ======== */
+.vub{margin:0 0 4px}.vus{overflow-x:auto;overscroll-behavior-x:contain;border-radius:12px;margin:14px 0 10px;cursor:grab;touch-action:pan-x pan-y}.vus:active{cursor:grabbing}.vus canvas{display:block;max-width:none}
+.vut{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.vut input{margin-left:4px}
+.vul{list-style:none;margin:8px 0 18px;padding:0;max-width:760px}.vul li{display:grid;grid-template-columns:minmax(0,1fr) 72px 66px 118px;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);min-height:46px;font-variant-numeric:tabular-nums}.vul a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}.vul a:hover{color:var(--acc-t)}.vul li>span{text-align:right;color:var(--mute)}.vul .lglink{text-align:right;min-height:44px}
+@media(max-width:760px){.vul li{grid-template-columns:minmax(0,1fr) 58px 52px 92px;gap:2px 8px;font-size:15px}}
 /* ======== FIN DE SEMAINE, ANNÉE, AVALANCHES ======== */
 .fdloc{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:4px;padding:8px 14px;font-weight:700;min-height:42px;cursor:pointer}.fdloc:disabled{opacity:.6}
 .fdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:4px 32px;margin-top:10px}
@@ -2300,7 +2305,7 @@ function renderPanelMountain(m,dem,R){
   const so={hi:(a,b)=>b.d.hi-a.d.hi,km:(a,b)=>b.d.km-a.d.km,up:(a,b)=>b.d.up-a.d.up,n:(a,b)=>a.d.n.localeCompare(b.d.n,'fr'),t:(a,b)=>din(a.d.km,a.d.up,a.d.dn)-din(b.d.km,b.d.up,b.d.dn)};
   const trs=items.filter(i=>i.kind==='t').sort(so[sortBy]);
   const st=sunTimes(TRIP.d,m.lat,m.lon),nt=CK.n[m.id];
-  let h=`${CK.p[m.id]?`<p class="tripr done">${I('check')}Gravi le ${esc(CK.p[m.id])}${nt?' · '+esc(nt.slice(0,140)):''} <button class="lk" data-go="carnet" style="font-size:13px">carnet ›</button></p>`:''}<p>${esc(m.d)}</p>${upHtml(m)}${st.rise!=null?`<p class="sub">☀ ${TRIP.d===todayLocal()?'Aujourd\'hui':'Le '+TRIP.d} : lever ${hhmm(st.rise)} · coucher ${hhmm(st.set)}</p>`:''}${avaHtml(m)}<div id="wx" class="mto-wxs"></div><!--URGENCE--><p class="sub"><a class="urgl" href="urgence.html">Urgence : ma position pour le 911 ›</a></p><!--/URGENCE--><div class="legend"><span><span class="tag" style="background:${COL.h}"></span>Sentier</span><span><span class="tag" style="background:${COL.road}"></span>Route</span><span><span class="tag" style="background:${COL.ctx}"></span>Sans nom</span><span><span class="tag" style="background:${COL.g}"></span>Glace</span><span><span class="tag" style="background:${COL.r}"></span>Rocher</span>${cls.length?`<span><span class="tag" style="background:${COL.cl}"></span>Classique (position approx.)</span>`:''}</div><div class="legend" id="slopeLeg"${SLOPE?'':' hidden'}>Pente : <span><span class="tag" style="background:${grade(0)}"></span>&lt; 8 %</span><span><span class="tag" style="background:${grade(10)}"></span>8–15</span><span><span class="tag" style="background:${grade(20)}"></span>15–25</span><span><span class="tag" style="background:${grade(30)}"></span>25–35</span><span><span class="tag" style="background:${grade(40)}"></span>&gt; 35 %</span></div>`;
+  let h=`${CK.p[m.id]?`<p class="tripr done">${I('check')}Gravi le ${esc(CK.p[m.id])}${nt?' · '+esc(nt.slice(0,140)):''} <button class="lk" data-go="carnet" style="font-size:13px">carnet ›</button></p>`:''}<p>${esc(m.d)}</p>${upHtml(m)}${st.rise!=null?`<p class="sub">☀ ${TRIP.d===todayLocal()?'Aujourd\'hui':'Le '+TRIP.d} : lever ${hhmm(st.rise)} · coucher ${hhmm(st.set)}</p>`:''}${m.id==='montmorency'?'':`<div class="acts"><button data-go="vue-${m.id}">${I('photo')}Voir le panorama du sommet</button></div>`}${avaHtml(m)}<div id="wx" class="mto-wxs"></div><!--URGENCE--><p class="sub"><a class="urgl" href="urgence.html">Urgence : ma position pour le 911 ›</a></p><!--/URGENCE--><div class="legend"><span><span class="tag" style="background:${COL.h}"></span>Sentier</span><span><span class="tag" style="background:${COL.road}"></span>Route</span><span><span class="tag" style="background:${COL.ctx}"></span>Sans nom</span><span><span class="tag" style="background:${COL.g}"></span>Glace</span><span><span class="tag" style="background:${COL.r}"></span>Rocher</span>${cls.length?`<span><span class="tag" style="background:${COL.cl}"></span>Classique (position approx.)</span>`:''}</div><div class="legend" id="slopeLeg"${SLOPE?'':' hidden'}>Pente : <span><span class="tag" style="background:${grade(0)}"></span>&lt; 8 %</span><span><span class="tag" style="background:${grade(10)}"></span>8–15</span><span><span class="tag" style="background:${grade(20)}"></span>15–25</span><span><span class="tag" style="background:${grade(30)}"></span>25–35</span><span><span class="tag" style="background:${grade(40)}"></span>&gt; 35 %</span></div>`;
   if(m.id in NOSUM)h+=`<p class="tripr warn">Aucun sentier connu ne monte jusqu'au sommet.</p><p class="sub">${NOSUM[m.id]?`Le sentier cartographié le plus proche passe à ≈ ${NOSUM[m.id]>=1000?(NOSUM[m.id]/1000).toLocaleString('fr-CA')+' km':NOSUM[m.id]+' m'}.`:'Aucun sentier n\'est cartographié dans ce secteur.'} Données : OpenStreetMap.</p>`;
   if(trs.length)h+=`<div id="loops"><h2 class="s">Boucles suggérées</h2><p class="sub">Calcul en cours…</p></div>`;
   if(trs.length)h+=`<h2 class="s">Randonnées · ${trs.length}</h2><div class="tools"><input id="q" type="search" placeholder="Chercher un sentier" aria-label="Chercher un sentier"><select id="sort" aria-label="Trier"><option value="up">Dénivelé</option><option value="km">Distance</option><option value="t">Durée</option><option value="hi">Altitude</option><option value="n">Nom</option></select></div>
@@ -3699,6 +3704,69 @@ async function fdsDraw(T,J,more){const N=++fdN,here=()=>location.hash==='#fds'&&
    +`<p class="note"><span>Une part de hasard fait varier les idées d'une visite à l'autre.</span> <span>Classement automatique, fait avec la météo prévue de 7 h à 18 h. Le trajet montré est le plus court connu. Le classement ignore l'état des sentiers, les fermetures et votre expérience : vérifiez la prévision officielle et le site du parc avant de partir.</span>${us?' <span>Sommets aux États-Unis : apportez votre passeport.</span>':''} <span>Temps de route approximatifs.</span> <span>Météo :</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>`;
   $('#fdsn').textContent=V.length?`${V.length} ${V.length>1?'sommets proposés':'sommet proposé'}.`:'';const p=$('#fdp');if(p)p.onclick=()=>fdsDraw(T,J,V.length)}
 
+// ================= VUE DU SOMMET : panorama calculé =================
+// Du sommet, un rayon tous les 0,15° suit le relief jusqu'à 160 km (rondeur de la Terre et réfraction comprises). Tout se calcule dans le navigateur.
+const VUD=160,VUR=2400,VUK={},VUC=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+const vuCap=a=>{const c=VUC[Math.round(a/22.5)%16];return I18N.on?c.replace(/O/g,'W'):c},vuDrop=d=>d*d*3/(7*6371000);   // rayon terrestre apparent : 7/6 du vrai
+async function vuData(m){if(VUK[m.id])return VUK[m.id];await mapReady();
+  const D=await getJSON(`data/m/${m.id}.json`,m.n);if(!D.h.buffer)D.h=dec(D.h);const N=D.n,H=D.half*1000,s=SUM[m.id],kx=111320*Math.cos(s.lat*D2R),x0=(s.lon-D.lon)*111320*Math.cos(D.lat*D2R),y0=(s.lat-D.lat)*111320;
+  const pat=(x,y)=>{const u=(x+H)/(2*H)*(N-1),v=(H-y)/(2*H)*(N-1);if(u<0||v<0||u>N-1||v>N-1)return null;const i=Math.min(N-2,u|0),j=Math.min(N-2,v|0),a=u-i,b=v-j,o=j*N+i,h=D.h;return h[o]*(1-a)*(1-b)+h[o+1]*a*(1-b)+h[o+N]*(1-a)*b+h[o+N+1]*a*b};
+  let ox=x0,oy=y0,top=-1e9;for(let a=0;a<360;a+=15)for(let r=0;r<=300;r+=30){const x=x0+Math.sin(a*D2R)*r,y=y0+Math.cos(a*D2R)*r,h=pat(x,y);if(h!=null&&h>top){top=h;ox=x;oy=y}}
+  const la=D.lat+oy/111320,lo=D.lon+ox/(111320*Math.cos(D.lat*D2R)),eye=Math.max(m.alt||0,top)+2,cos=Math.cos(la*D2R);
+  // tuiles du relief autour, de moins en moins fines avec la distance
+  const zones=[[11,25],[10,70],[9,VUD],[7,VUD]],need=new Set();
+  for(const [z,km] of zones){const n=2**z,dl=km/111.32,dL=dl/cos;for(let x=Math.floor(mxf(lo-dL)*n);x<=Math.floor(mxf(lo+dL)*n);x++)for(let y=Math.floor(myf(la+dl)*n);y<=Math.floor(myf(la-dl)*n);y++)if(TM.has(z,x,y))need.add(TM.bundle(z,x,y))}
+  const t0=performance.now();while([...need].some(b=>!b.ready&&!b.err)&&performance.now()-t0<30000)await new Promise(r=>setTimeout(r,60));
+  if([...need].filter(b=>b.ready).length<need.size/2)throw new Error('network');
+  const cb={},tile=(la1,lo1,z0)=>{const mx=mxf(lo1),my=myf(la1);for(let z=z0;z>=3;z--){const n=2**z,tx=Math.floor(mx*n),ty=Math.floor(my*n),k=(z*4096+(tx>>4))*4096+(ty>>4);let b=cb[k];if(b===undefined)b=cb[k]=TM.b[`${z}/${tx>>4}_${ty>>4}`]||null;if(!b||!b.ready||!TM.has(z,tx,ty))continue;
+      const u=(mx*n-tx)*(NN-1),v=(my*n-ty)*(NN-1),i=Math.min(NN-2,u|0),j=Math.min(NN-2,v|0),a=u-i,c=v-j,w=b.w,o=((ty&15)*NN+j)*w+(tx&15)*NN+i,h=b.h;return h[o]*(1-a)*(1-c)+h[o+1]*a*(1-c)+h[o+w]*(1-a)*c+h[o+w+1]*a*c}return 0};
+  const R=[];for(let d=120;d<VUD*1000;d*=1.014)R.push(d);
+  const at=(az,d)=>{const x=Math.sin(az)*d,y=Math.cos(az)*d,p=pat(ox+x,oy+y);if(p!=null)return p;
+    const c=d/6371000,s1=Math.sin(la*D2R),la1=Math.asin(s1*Math.cos(c)+cos*Math.sin(c)*Math.cos(az)),lo1=lo*D2R+Math.atan2(Math.sin(az)*Math.sin(c)*cos,Math.cos(c)-s1*Math.sin(la1));return Math.max(0,tile(la1/D2R,lo1/D2R,d<22000?11:d<65000?10:9))};
+  const ang=(h,d)=>Math.atan((h-vuDrop(d)-eye)/d)/D2R;
+  // plans du paysage : le plus haut angle atteint dans chaque tranche de distance
+  const BN=[0,.5,1,2,3.5,5.5,8,11,15,20,27,36,48,64,85,115,VUD].map(k=>k*1000),B=BN.slice(1).map(()=>new Float32Array(VUR).fill(-90));
+  for(let i=0;i<VUR;i++){const az=i/VUR*2*Math.PI;let b=0;for(const d of R){while(d>=BN[b+1])b++;const a=ang(at(az,d),d);if(a>B[b][i])B[b][i]=a}if(i%200===199)await new Promise(r=>setTimeout(r,0))}
+  // sommets du site en vue : la ligne droite doit passer nettement au-dessus de tout ce qui est devant
+  const P=[];for(const q of M){if(q===m)continue;const s2=SUM[q.id],p1=la*D2R,p2=s2.lat*D2R,dl=(s2.lon-lo)*D2R,d=6371000*Math.acos(Math.min(1,Math.sin(p1)*Math.sin(p2)+Math.cos(p1)*Math.cos(p2)*Math.cos(dl)));if(d<700||d>VUD*1000)continue;
+    const az=(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))+2*Math.PI)%(2*Math.PI),a=ang(Math.max(q.alt||0,s2.dem),d),fin=d-Math.max(700,d*.03);
+    let mx=-90;for(const r of R){if(r>fin)break;mx=Math.max(mx,ang(at(az,r),r))}if(a>mx+.03)P.push({m:q,az:az/D2R,d:d/1000,a,g:a-mx})}
+  P.sort((x,y)=>x.d-y.d);return VUK[m.id]={B,BN,P,la,lo,eye}}
+function vuDraw(V,cv,W,H,k,vx){const g=cv.getContext('2d'),dk=dark(),q=cv.width/W;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+  let hi=-90,lo=90;for(let i=0;i<VUR;i++){let a=-90;for(const b of V.B)a=Math.max(a,b[i]);hi=Math.max(hi,a);lo=Math.min(lo,a)}hi=Math.max(hi,.6);
+  const top=146,bas=H-26,ky=Math.min(vx*k,(bas-top)*.62/(hi-Math.min(lo,-1)+.2)),Y=a=>top+(hi-a)*ky,X=az=>az*k;
+  const sky=g.createLinearGradient(0,0,0,Y(-1));sky.addColorStop(0,dk?'#0f1d2e':'#c6dbeb');sky.addColorStop(1,dk?'#33506b':'#f3f7fa');g.fillStyle=sky;g.fillRect(0,0,W,H);
+  const nB=V.B.length,far=dk?'#3d5a75':'#b9cedd',near=dk?'#0b1522':'#22394d';
+  for(let b=nB-1;b>=0;b--){const F=V.B[b],t=1-b/(nB-1);g.fillStyle=mixC(far,near,t**1.15);g.beginPath();g.moveTo(0,H);for(let i=0;i<=VUR;i++){const a=F[i%VUR];g.lineTo(i/VUR*W,a<=-89?H:Math.min(H,Y(a)))}g.lineTo(W,H);g.fill()}
+  // boussole
+  g.fillStyle=dk?'rgba(11,21,34,.82)':'rgba(255,255,255,.88)';g.fillRect(0,H-26,W,26);g.fillStyle=dk?'#eef2f6':'#0f1d2e';g.textBaseline='middle';g.textAlign='center';
+  for(let a=0;a<360;a+=15){const c=a%45===0;g.fillRect(X(a)-.5,H-26,1,c?7:4);if(c||a%22.5===0){g.font=`${c?700:600} ${c?14:12}px Barlow,sans-serif`;g.fillText(vuCap(a),Math.max(9,X(a)),H-10)}}
+  // soleil : endroit de l'horizon où il se lève et se couche à la date choisie
+  const st=sunTimes(TRIP.d,V.la,V.lo),m0=localMidnight(TRIP.d);V.sol=[];g.font='600 13px Barlow,sans-serif';
+  for(const [t,n] of [[st.rise,'Lever'],[st.set,'Coucher']]){if(t==null)continue;const az=sunPos(m0+t*6e4,V.la,V.lo).az/D2R,x=X(az),y=Y(V.B.reduce((s,b)=>Math.max(s,b[Math.floor(az/360*VUR)%VUR]),-90));V.sol.push({n,t,az});
+    g.fillStyle='#e2337a';g.beginPath();g.arc(x,y-9,8,0,7);g.fill();const s=`${T(n)} ${hhmm(t)}`,w=g.measureText(s).width+14;g.fillStyle=dk?'#0b1522':'#fff';g.beginPath();g.rect(x-w/2,H-50,w,20);g.fill();g.fillStyle=dk?'#fff':'#0f1d2e';g.fillText(s,x,H-39.5)}
+  // noms : les plus imposants d'abord, sans se chevaucher
+  const vu=[];g.textAlign='left';g.lineWidth=1;for(const p of V.P.slice().sort((x,y)=>(y.a+90+y.g-y.d/60)-(x.a+90+x.g-x.d/60))){const x=X(p.az);p.lab=false;if(x<4||x>W-110||vu.some(v=>Math.abs(v-x)<25))continue;vu.push(x);p.lab=true;const i0=Math.round(p.az/360*VUR);let ha=-90;for(let i=i0-3;i<=i0+3;i++)for(const b of V.B)ha=Math.max(ha,b[(i+VUR)%VUR]);const y=Y(Math.min(p.a,ha));   // relief lissé : le point reste posé sur la crête dessinée
+    
+    g.strokeStyle=dk?'rgba(238,242,246,.6)':'rgba(15,29,46,.55)';g.beginPath();g.moveTo(x,y-2);g.lineTo(x,top-12);g.stroke();g.fillStyle='#e2337a';g.beginPath();g.arc(x,y,2.6,0,7);g.fill();
+    g.save();g.translate(x+3,top-14);g.rotate(-Math.PI/4);g.font='700 14px Barlow,sans-serif';g.fillStyle=dk?'#fff':'#0f1d2e';let n=p.m.n.replace(/ \([^)]*\)/,'');while(g.measureText(n).width>134)n=n.slice(0,-2).trimEnd()+'…';g.fillText(n,0,0);g.font='500 12px Barlow,sans-serif';const w=g.measureText(`${Math.round(p.d)} km`).width;g.globalAlpha=.8;if(g.measureText(n).width*1.2+w<172){g.font='700 14px Barlow,sans-serif';const nw=g.measureText(n).width;g.font='500 12px Barlow,sans-serif';g.fillText(`${Math.round(p.d)} km`,nw+6,0)}g.restore()}
+  return ky/k}
+let vuN=0;async function showVue(m){const N=++vuN,h='#vue-'+m.id,ok=()=>N===vuN&&location.hash===h,back=`<button class="lglink" data-go="m-${m.id}">← ${esc(m.n)}</button>`;
+  page(`<p class="vub">${back}</p><h1>Vue du sommet : ${esc(m.n)}</h1><p class="sub" id="vu0" role="status">Calcul du panorama…</p>`);
+  let V;try{[V]=await Promise.all([vuData(m),document.fonts.load('700 14px Barlow')])}catch(e){if(ok())pgErr(h.slice(1),e);return}if(!ok())return;
+  const n=V.P.length;$('#vu0').textContent=n?`${n} ${n>1?'sommets du site en vue':'sommet du site en vue'}, jusqu'à ${Math.round(Math.max(...V.P.map(p=>p.d)))} km.`:'Aucun autre sommet du site en vue.';
+  $('#vu0').insertAdjacentHTML('afterend',`<div class="vus" id="vus" tabindex="0" role="group" aria-label="Panorama : glissez ou utilisez les flèches pour tourner"><canvas id="vuc" role="img" aria-label="Panorama calculé des montagnes autour du sommet"></canvas></div>
+   <div class="vut"><label class="sub"><span>Soleil le</span> <input type="date" id="vud" value="${TRIP.d}"></label><span class="sub" id="vusol"></span></div>
+   ${n?`<h2 class="s">Ce que vous pouvez voir</h2><ul class="vul">${V.P.map((p,i)=>`<li><a href="./#m-${p.m.id}">${esc(p.m.n)}</a><span>${fmt(p.m.alt||p.m.dem)} m</span><span>${p.d<10?p.d.toLocaleString('fr-CA',{maximumFractionDigits:1}):Math.round(p.d)} km</span><button class="lglink" data-vu="${i}" aria-label="${esc(`${T('Montrer sur le panorama :')} ${p.m.n}`)}"><span>${vuCap(p.az)}</span> · <span>Montrer</span></button></li>`).join('')}</ul>`:''}
+   <p class="note"><span>Panorama calculé avec le relief du site, par temps parfaitement clair, sans les arbres ni les bâtiments : un sommet boisé peut n'offrir aucune vue.</span> <span id="vux"></span> <span>Seuls les sommets du site sont nommés.</span></p>`);
+  const S=$('#vus'),cv=$('#vuc'),W=Math.round(Math.max(4000,S.clientWidth*2.2)),H=444,q=Math.min(2,devicePixelRatio||1,Math.sqrt(16e6/(W*H)));cv.width=Math.round(W*q);cv.height=Math.round(H*q);cv.style.width=W+'px';cv.style.height=H+'px';
+  const k=W/360,dr=()=>{const v=vuDraw(V,cv,W,H,k,4);$('#vux').textContent=`Les hauteurs sont étirées ${(Math.round(v*2)/2).toLocaleString('fr-CA')} fois pour mieux voir.`;$('#vusol').innerHTML=V.sol.map(s=>`<span>${s.n}</span> <b>${hhmm(s.t)}</b>, <span>vers</span> <span>${vuCap(s.az)}</span>`).join(' · ')};dr();
+  const va=(az,s)=>S.scrollTo({left:az*k-S.clientWidth/2,behavior:s?a11ySm():'auto'});
+  {let b=0,bs=-1;for(let a=0;a<360;a+=5){const s=V.P.filter(p=>p.lab&&Math.abs(p.az-a)*k<S.clientWidth/2).length;if(s>bs){bs=s;b=a}}va(b)}
+  $('#vud').onchange=e=>{if(!e.target.value)return;TRIP.d=e.target.value;LS.set('trip',TRIP);dr()};
+  document.querySelectorAll('[data-vu]').forEach(b=>b.onclick=()=>{S.scrollIntoView({behavior:a11ySm(),block:'center'});va(V.P[+b.dataset.vu].az,true)});
+  let gx=null,gs=0;S.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){gx=e.clientX;gs=S.scrollLeft;S.setPointerCapture(e.pointerId)}};S.onpointermove=e=>{if(gx!=null)S.scrollLeft=gs-(e.clientX-gx)};S.onpointerup=S.onpointercancel=()=>gx=null}
+
 // ================= MON ANNÉE EN MONTAGNE =================
 let anY='',anF='p',anU='';
 const anYears=()=>[...new Set([...Object.values(CK.p),...Object.values(CK.t),...Object.values(CK.v),...TRACKS.map(t=>t.d)].map(d=>String(d).slice(0,4)))].sort().reverse();
@@ -3871,6 +3939,7 @@ function route(){a11yRoute();
   if(!route.done){route.done=1;if(!location.hash||location.hash==='#'){history.replaceState(null,'','#accueil')}}
   const h=location.hash.slice(1);route.av=route.h;route.h=h;tw=null;stopFly();mobRoute(h);
   if(PG[h]){document.body.classList.remove('map');crumbs([[({liste:'Tableau des sommets',rando:'Randonnées',voies:'Escalade',glace:'État de la glace',carnet:'Mon carnet',legal:'Mentions légales',compte:'Mon compte',admin:'Administration',amis:'Amis',contact:'Nous joindre',fds:'Fin de semaine',annee:'Mon année'})[h]]]);rebuild=null;try{const q=PG[h]();if(q&&q.catch)q.catch(e=>pgErr(h,e))}catch(e){pgErr(h,e)}return}
+  if(h.startsWith('vue-')){const m=M.find(x=>'vue-'+x.id===h);if(m){document.body.classList.remove('map');crumbs([[m.n,'m-'+m.id],['Vue du sommet']]);rebuild=null;showVue(m).catch(e=>pgErr(h,e));return}}
   document.body.classList.remove('pg');
   if(h.startsWith('defi-')){const d=DEFIS.find(x=>'defi-'+x.k===h);if(d){enterMap();crumbs([['Défis','carnet'],[d.n]]);showDefi(d).catch(err);return}}
   if(h.startsWith('ami-')){handleInvite(h.slice(4));return}
