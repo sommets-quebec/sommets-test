@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-oBoXhTMcbr0d8IZeYSBrPHhw6rvoSJ4o9nouAsNZzF8=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-ks+hAm4R50S+yZ69jirp7JwtdM89c50e0muR4qG3dw8=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -2055,7 +2055,8 @@ function vidDialog(){if(!cineArgs||!cur)return;const d=document.createElement('d
 // Au sol, le modèle suit la vallée : pour une tempête, il peut annoncer 25 km/h quand l'air souffle à 110 km/h à la hauteur du mont Washington.
 // Le vent et la température sont donc lus à l'altitude du sommet (niveaux de pression) ; pour le vent, on garde le plus fort des deux.
 const WXL=[1000,950,925,900,850,800,700],WXP=new Map();
-const wxClean=e=>isObj(e)&&numOr(e.t)>0&&Array.isArray(e.d)?{t:e.t,d:e.d.filter(x=>isObj(x)&&okDate(x.d)).slice(0,4).map(x=>{const o={d:x.d};for(const k of ['lo','hi','ch','v','r','s','c'])o[k]=numOr(x[k]);o.ice=!!x.ice;o.st=!!x.st;return o})}:null;
+const wxGround=g=>isObj(g)&&['sd','s7','r7','r3','mx','mn'].every(k=>typeof g[k]==='number'&&isFinite(g[k]))?{sd:g.sd,s7:g.s7,r7:g.r7,r3:g.r3,mx:g.mx,mn:g.mn}:null;
+const wxClean=e=>isObj(e)&&numOr(e.t)>0&&Array.isArray(e.d)?{t:e.t,g:wxGround(e.g),d:e.d.filter(x=>isObj(x)&&okDate(x.d)).slice(0,4).map(x=>{const o={d:x.d};for(const k of ['lo','hi','ch','v','r','s','c'])o[k]=numOr(x[k]);o.ice=!!x.ice;o.st=!!x.st;return o})}:null;
 const WXC={};for(const [k,v] of Object.entries(LS.get('wxs',{}))){const e=wxClean(v);if(e&&M.some(m=>m.id===k))WXC[k]=e}
 function wxAt(H,V,a){let p=null;for(let i=0;i<H.length;i++){const h=H[i],v=V[i];if(h==null||v==null)continue;if(h>=a)return p?p[1]+(v-p[1])*(a-p[0])/(h-p[0]):v;p=[h,v]}return p?p[1]:null}
 function wxDays(h,a,day,hour){const G=new Map(),n=v=>v==null?0:v;h.time.forEach((t,i)=>{const d=t.slice(0,10),hr=+t.slice(11,13);if(hr<7||hr>18||d<day||d===day&&(hour>=17||hr<hour)||h.temperature_2m[i]==null)return;
@@ -2066,11 +2067,21 @@ function wxDays(h,a,day,hour){const G=new Map(),n=v=>v==null?0:v;h.time.forEach(
     if([56,57,66,67].includes(c)){if(q>=0.1)x.ice=true;x.r+=q}else if(T<=1)x.s+=q*0.7;else x.r+=q});
   return [...G.values()].slice(0,3).map(x=>({d:x.d,lo:Math.round(x.lo),hi:Math.round(x.hi),ch:Math.round(x.ch),v:Math.round(x.v/5)*5,r:Math.round(x.r),s:Math.round(x.s),c:Math.round(x.c/x.n),ice:x.ice,st:x.st}))}
 const WXV=()=>{const L=x=>WXL.map(l=>x+'_'+l+'hPa');return ['temperature_2m','precipitation','weather_code','cloud_cover','wind_speed_10m','wind_gusts_10m',...L('temperature'),...L('wind_speed'),...L('geopotential_height')]};
-async function wxGet(m){const a=Math.round(m.alt||m.dem),V=WXV();
+// Neige et sol : épaisseur de neige du modèle à l'heure actuelle, cumuls des sept derniers jours, températures des deux derniers jours et d'aujourd'hui
+async function wxSoil(m){const r=await fetch(`${ICE_URL}?latitude=${m.lat.toFixed(3)}&longitude=${m.lon.toFixed(3)}&elevation=${Math.round(m.alt||m.dem)}&hourly=snow_depth&daily=snowfall_sum,rain_sum,temperature_2m_max,temperature_2m_min&past_days=7&forecast_days=1&timezone=America%2FToronto`,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(!r.ok)return null;const j=await r.json(),H=j.hourly,D=j.daily,now=Date.now(),h=new Date(now+tzOff(now)).toISOString().slice(0,13);
+  let sd=null;H.time.forEach((t,i)=>{if(t.slice(0,13)<=h&&H.snow_depth[i]!=null)sd=H.snow_depth[i]});if(sd==null)return null;
+  const S=(a,n)=>a.slice(-n).reduce((x,y)=>x+(y||0),0),V=a=>a.slice(-3).filter(x=>x!=null);if(!V(D.temperature_2m_max).length||!V(D.temperature_2m_min).length)return null;
+  return wxGround({sd:sd*100,s7:S(D.snowfall_sum,8),r7:S(D.rain_sum,8),r3:S(D.rain_sum,3),mx:Math.max(...V(D.temperature_2m_max)),mn:Math.min(...V(D.temperature_2m_min))})}
+function soilHtml(g){if(!g)return '';const c=Math.round(g.sd/5)*5,L=[];
+  L.push(g.sd<3?'<b>Peu ou pas de neige au sol.</b>':g.sd<8?'<b>Mince couche de neige au sol.</b>':`<b>Environ ${c} cm de neige au sol.</b>`);
+  const s=Math.round(g.s7),r=Math.round(g.r7);if(s>=1||r>=1)L.push(`<span>Depuis 7 jours : ${s>=1?s+' cm de neige':''}${s>=1&&r>=1?' et ':''}${r>=1?r+' mm de pluie':''}.</span>`);else L.push('<span>Ni neige ni pluie depuis 7 jours.</span>');
+  const a=[];if(g.sd>=20)a.push('Raquettes sans doute utiles hors des sentiers tapés.');if(g.sd>=3&&g.mn<0&&(g.mx>1||g.r3>=2))a.push('Redoux puis gel : surfaces glacées possibles, apportez des crampons.');else if(g.sd<3&&g.r3>=15&&g.mx>0)a.push('Beaucoup de pluie récente : sentier boueux et ruisseaux hauts possibles.');
+  return `<h2 class="s">Neige et sol</h2><p class="sub">${L.join(' ')}</p>${a.map(x=>`<p class="tripr warn">${x}</p>`).join('')}<p class="note">Estimation d'un modèle pour le secteur, pas une mesure. En forêt et en altitude, il y a souvent plus de neige.</p>`}
+async function wxGet(m,soil){const G=soil?wxSoil(m).catch(()=>null):null;const a=Math.round(m.alt||m.dem),V=WXV();
   const ab=new AbortController(),to=setTimeout(()=>ab.abort(),15000);
   try{const r=await fetch(`${ICE_URL}?latitude=${m.lat.toFixed(3)}&longitude=${m.lon.toFixed(3)}&elevation=${a}&hourly=${V.join(',')}&forecast_days=4&timezone=America%2FToronto`,{signal:ab.signal});if(!r.ok)throw new Error('météo '+r.status);const j=await r.json();
     const now=Date.now(),o=new Date(now+tzOff(now)).toISOString(),d=wxDays(j.hourly,a,o.slice(0,10),+o.slice(11,13));if(!d.length)throw new Error('météo vide');
-    WXC[m.id]={t:now,d};const keep=Object.entries(WXC).filter(([,e])=>now-e.t<3*864e5).sort((x,y)=>y[1].t-x[1].t).slice(0,40);LS.set('wxs',Object.fromEntries(keep));return WXC[m.id]}finally{clearTimeout(to)}}
+    WXC[m.id]={t:now,d,g:G?(await G)||0:(WXC[m.id]||{}).g};const keep=Object.entries(WXC).filter(([,e])=>now-e.t<3*864e5).sort((x,y)=>y[1].t-x[1].t).slice(0,40);LS.set('wxs',Object.fromEntries(keep));return WXC[m.id]}finally{clearTimeout(to)}}
 const wxKind=x=>x.st?'st':x.ice?'ice':x.r>=1&&x.r*0.7>=x.s?'ra':x.s>=1?'sn':x.c<25?'su':x.c<70?'pc':'cl';
 const WXK={st:'Orages',ice:'Verglas',ra:'Pluie',sn:'Neige',su:'Ensoleillé',pc:'Soleil et nuages',cl:'Nuageux'};
 const WXI=(()=>{const N='<path d="M7 15.500a4 4 0 0 1 .6-7.950A5.500 5.500 0 0 1 18.200 9a3.300 3.300 0 0 1-.7 6.500Z"/>',S='<circle cx="12" cy="12" r="4.200"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>';
@@ -2083,12 +2094,12 @@ function wxHtml(m,e,old){const t0=todayLocal(),t1=addDay(t0),deg=v=>(v<0?'−'+-
    ${old?`<p class="tripr warn">Prévision enregistrée le ${new Date(e.t).toLocaleString(I18N.on?'en-CA':'fr-CA',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})} : elle a pu changer.</p>`:''}
    <ul class="mto-wx">${D.map(x=>{const k=wxKind(x);return `<li><b class="mto-wd">${day(x.d)}</b><svg viewBox="0 0 24 24" class="mto-wi ${k}" aria-hidden="true">${WXI[k]}</svg><span class="mto-wk">${WXK[k]}</span><b class="mto-wt">${x.lo===x.hi?deg(x.lo):deg(x.lo)+' / '+deg(x.hi)}</b><dl>${x.ch<x.lo-1?`<dt>Ressenti</dt><dd>${deg(x.ch)}</dd>`:''}<dt>Vent</dt><dd>${x.v} km/h</dd>${x.s>=1?`<dt>Neige</dt><dd>${x.s} cm</dd>`:''}${x.r>=1?`<dt>Pluie</dt><dd>${x.r} mm</dd>`:''}</dl></li>`}).join('')}</ul>
    ${D.map(x=>{const f=wxFlags(x);return f.length?`<p class="tripr ${f.some(y=>y[0]>1)?'bad':'warn'}"><b>${day(x.d)}</b> : ${f.map(y=>`<span>${y[1]}</span>`).join(' ; ')}</p>`:''}).join('')}
-   <p class="note"><span>Calcul automatique, pas une observation. Vérifiez aussi la</span> <a href="${of}" target="_blank" rel="noopener">prévision officielle ↗</a> <span>avant de partir. Données adaptées à l'altitude :</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>`}
+   <p class="note"><span>Calcul automatique, pas une observation. Vérifiez aussi la</span> <a href="${of}" target="_blank" rel="noopener">prévision officielle ↗</a> <span>avant de partir. Données adaptées à l'altitude :</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>${old?'':soilHtml(e.g)}`}
 const addDay=d=>new Date(Date.parse(d+'T12:00Z')+864e5).toISOString().slice(0,10);
 async function fillWx(m){const el=$('#wx');if(!el)return;const e=WXC[m.id],put=h=>{const x=$('#wx');if(x&&x.dataset.m===m.id)x.innerHTML=h};el.dataset.m=m.id;
-  if(e&&Date.now()-e.t<36e5&&wxHtml(m,e)){put(wxHtml(m,e));return}
+  if(e&&e.g!=null&&Date.now()-e.t<36e5&&wxHtml(m,e)){put(wxHtml(m,e));return}
   put('<h2 class="s">Météo au sommet</h2><p class="sub">Chargement de la météo…</p>');
-  try{if(!WXP.has(m.id))WXP.set(m.id,wxGet(m).catch(x=>{console.warn('météo',x);if(navigator.onLine===false)throw x;return new Promise(r=>setTimeout(r,2500)).then(()=>wxGet(m))}).finally(()=>WXP.delete(m.id)));put(wxHtml(m,await WXP.get(m.id)))}
+  try{if(!WXP.has(m.id))WXP.set(m.id,wxGet(m,true).catch(x=>{console.warn('météo',x);if(navigator.onLine===false)throw x;return new Promise(r=>setTimeout(r,2500)).then(()=>wxGet(m,true))}).finally(()=>WXP.delete(m.id)));put(wxHtml(m,await WXP.get(m.id)))}
   catch(x){put((e&&wxHtml(m,e,true))||'<h2 class="s">Météo au sommet</h2><p class="sub">Météo indisponible pour le moment. Vérifiez votre connexion Internet.</p>');const x2=$('#wx');if(x2&&x2.dataset.m===m.id){const q=document.createElement('p');q.innerHTML='<button class="lglink">Réessayer</button>';q.firstChild.onclick=()=>fillWx(m);x2.appendChild(q)}}}
 function drawSpaced(g,txt,x,y,sp){if('letterSpacing' in g){g.letterSpacing=sp+'px';g.fillText(txt,x,y);g.letterSpacing='0px';return}let cx=x;for(const ch of txt){g.fillText(ch,cx,y);cx+=g.measureText(ch).width+sp}}
 function drawCineOverlay(g,W,H,t,info){info=I18N.on?{...info,eye:T(info.eye),sub:T(info.sub),name:info.name}:info;const E=easeO,cl=v=>Math.max(0,Math.min(1,v)),vert=H>W,U=Math.min(W,H)/1080;
