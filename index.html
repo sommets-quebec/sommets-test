@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-qGatUqdm3MkmK6Te17LTblPSxlaeJVr0MQD3OWPxZg0=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-HzPqJXF33JAVOAHFfUxRFVSV6huDFdx1IOW8WkrwIxg=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -2400,7 +2400,7 @@ function openTrail(k,fresh){
    <details id="garmin" class="gar"><summary><h2 class="s">Mettre ce sentier sur ma montre Garmin</h2></summary>
     <div class="acts"><button id="g1">${I('down')}${un?'GPX boucle':'GPX montée'}</button>${un?'':`<button id="g2">${I('down')}GPX aller-retour</button>`}</div>
     <ol class="steps">
-     <li>Téléchargez le fichier GPX : ${un?`la boucle complète (${t.mk.toLocaleString('fr-CA')} km)`:`la montée seule (${t.mk.toLocaleString('fr-CA')} km) ou l'aller-retour complet`}. Dans le lecteur Claude, le fichier arrive dans un petit .zip : ouvrez-le pour obtenir le .gpx (sur iPhone, touchez-le dans l'app Fichiers).</li>
+     <li>Téléchargez le fichier GPX : ${un?`la boucle complète (${t.mk.toLocaleString('fr-CA')} km)`:`la montée seule (${t.mk.toLocaleString('fr-CA')} km) ou l'aller-retour complet`}. Sur iPhone, vous le retrouverez dans l'app Fichiers.</li>
      <li>Sur un ordinateur, ouvrez <a href="https://connect.garmin.com/modern/courses" target="_blank" rel="noopener">Garmin Connect › Parcours</a>, puis <b>Créer un parcours › Importer</b> et choisissez le fichier .gpx.</li>
      <li>Choisissez le type « Randonnée », donnez-lui un nom et enregistrez.</li>
      <li>Cliquez sur <b>Envoyer vers l'appareil</b>, puis synchronisez la montre avec l'app Garmin Connect.</li>
@@ -2899,7 +2899,7 @@ function locate(){meErr='';if(!navigator.geolocation){meErr="Ce navigateur ne do
   const $s=$('#nstat');if($s)$s.textContent='Recherche de votre position…';
   let got=false;meSrc=meSrc==='gps'?'gps?':meSrc;
   meWatch=navigator.geolocation.watchPosition(p=>{got=true;setMe(p.coords.latitude,p.coords.longitude,'gps',p.coords.accuracy);const s=$('#nstat');if(s)s.textContent=`Position en direct · précision ≈ ${fmt(Math.round(p.coords.accuracy))} m`},
-    e=>{if(got&&e.code!==1)return;meErr=e.code===1?"La localisation a été refusée (ou le lecteur Claude la bloque). Choisissez votre ville ou cliquez sur la carte.":"Position introuvable pour l'instant. Choisissez votre ville ou cliquez sur la carte.";if(meWatch!=null){navigator.geolocation.clearWatch(meWatch);meWatch=null}renderNear()},
+    e=>{if(got&&e.code!==1)return;meErr=e.code===1?"La localisation est refusée. Vous pouvez l'autoriser dans les réglages de votre navigateur, choisir votre ville ou cliquer sur la carte.":"Position introuvable pour l'instant. Choisissez votre ville ou cliquez sur la carte.";if(meWatch!=null){navigator.geolocation.clearWatch(meWatch);meWatch=null}renderNear()},
     {enableHighAccuracy:false,maximumAge:60000,timeout:20000})}
 async function showNear(){await mapReady();makePins();leaveMountain();curCat=null;setPins(null);if(!ME&&meWatch==null)locate();else if(meSrc==='gps'&&meWatch==null)locate();renderNear(true)}
 async function renderNear(frame){if(location.hash!=='#pres')return;let T0;try{T0=await trailsIdx()}catch(e){if(location.hash==='#pres'){$('#ph').innerHTML=`<button class="back" data-go="">← Toute la carte</button><h1 class="t">Près de moi</h1>`;$('#pb').innerHTML=`<div class="empty"><p>Cette page n'a pas pu se charger</p><p>Vérifiez votre connexion, puis réessayez.</p><div class="acts"><button id="nrre" class="pri">Réessayer</button></div></div>`;$('#nrre').onclick=()=>renderNear(true)}return}const T=hikes(T0);if(location.hash!=='#pres')return;
