@@ -1,5 +1,5 @@
 // Service worker : le site et les sommets déjà ouverts restent disponibles sans réseau.
-const V='test-sommets-app-v58',D='test-sommets-data-v1';
+const V='test-sommets-app-v59',D='test-sommets-data-v1';
 const CORE=['./','index.html',/*URGENCE*/'urgence.html',/*FIN URGENCE*/'manifest.json','icon-192.png','icon-512.png','firebase-config.js','data/tiles/manifest.json','data/trails.json','vendor/three/three.min.js','vendor/three/controls/OrbitControls.js','vendor/three/lines/LineSegmentsGeometry.js','vendor/three/lines/LineGeometry.js','vendor/three/lines/LineMaterial.js','vendor/three/lines/LineSegments2.js','vendor/three/lines/Line2.js'];
 // fiches corrigées en v28 et v29 : les anciennes copies gardées hors ligne sont effacées
 const OLD=/\/data\/(m|x|sat)\/(cygnes|acropole|massif|tremblant|gosford|sthilaire|grandfonds|hibou|dome|elie|grandmorne|shefford|valin|royal|roan|raoul|palissades|albert|andante|champlain|chauve|dominant|empeche|epaule|ernestlaforce|eternite|grosbras|jcartier|megantic|orford|richardson|stbruno|steanneperce|table|xalibu)(_r)?\.(json|jpg)$/;
