@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-vFTKFMLtlz9NjnW15VJia+eBIzlu1qwbYmCBJCrdGiQ=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-jpf/hKbftRRorOiISNeyg2Qm9B9DlXSmqwfSROHJlEw=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -1648,8 +1648,9 @@ async function trailsIdx(){if(TRS)return TRS;const r=await fetch('data/trails.js
   TRS=a.map(([id,i,n,km,up,dn,hi,ms,road,b,bt])=>({id,i,n,km,up,dn,hi,ms,road:!!road,b:!!b,bt:bt||0,m:M.find(x=>x.id===id)})).filter(t=>t.m);return TRS}
 let HK=null;
 // un même sentier peut tomber dans la zone de plusieurs sommets voisins : on garde la version la plus complète
+const FERME=/priv[ée]|fermée?\b|^Sentier sans nom$/i;   // jamais proposés comme randonnée : privés, fermés ou sans nom
 function hikes(T){if(HK&&HK.src===T)return HK.v;const by={},out=[];const dkm=(a,b)=>Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*111*Math.cos(a.lat*Math.PI/180));
-  for(const t of T.filter(t=>!t.road&&t.km>=0.3&&!PRIVE.has(t.id)).sort((a,b)=>b.km-a.km)){const k=norm(t.n),L=by[k]=by[k]||[];if(L.some(o=>dkm(o.m,t.m)<16))continue;L.push(t);out.push(t)}
+  for(const t of T.filter(t=>!t.road&&t.km>=0.3&&!PRIVE.has(t.id)&&!FERME.test(t.n)).sort((a,b)=>b.km-a.km)){const k=norm(t.n),L=by[k]=by[k]||[];if(L.some(o=>dkm(o.m,t.m)<16))continue;L.push(t);out.push(t)}
   HK={src:T,v:out};return out}
 
 // ================= SCÈNE =================
