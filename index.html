@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-qL4yiW3fw8pDTURvMNBgPgNdWAhGlVvu36y+kAeJqpU=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-T2V90gxZLv7ZMRhKv05H0zfINXYYGxzuIMhP63JsNM0=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -448,6 +448,11 @@ body.cine #tabs,body.cine #fab,body.cine #fLoc,body.cine #fHome{opacity:0;pointe
 .accleg{max-width:640px;margin:28px 0 10px;padding-top:16px;border-top:1px solid var(--line)}.accleg h2{font-size:18px;margin:0 0 8px}
 /* téléphone : liens-boutons faciles à toucher (44 px) sans écarter les lignes */
 body.mob :is(#page,#wel,#panel,#home) .lglink{padding:12px 2px;margin:-12px -2px}body.mob #page details>summary{min-height:44px;align-content:center}
+/* ======== SAC ET PLAN DE SORTIE ======== */
+.saco .rch{margin:10px 0}.sacp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 4px}.sacp p{margin:0;font-weight:700;font-size:17px}
+.sacl{columns:2 340px;column-gap:44px;max-width:980px}.sacl section{break-inside:avoid;padding-top:4px}.sacl ul{list-style:none;margin:4px 0 14px;padding:0}.sacl li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.sacl label{flex:1;display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;cursor:pointer;line-height:1.35}
+.sacl input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--acc)}.sacl input:checked+span{color:var(--mute);text-decoration:line-through}.wxx{border:0;background:none;color:var(--mute);width:44px;height:44px;display:grid;place-items:center;cursor:pointer}#sacf{max-width:560px;gap:8px;margin:6px 0 16px}#sacf input{flex:1;min-width:0;font:16px Barlow,sans-serif}
+.plg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:12px 0}.plm label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px;min-width:0}.plm :is(input,textarea){font:16px/1.4 Barlow,sans-serif;width:100%;box-sizing:border-box;min-width:0}.plm textarea{resize:vertical}
 /* ======== COMPARER ======== */
 .cmpa{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:14px 0}.cmpa label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px;min-width:min(100%,220px)}
 .cmpw{overflow-x:auto;margin:8px 0 14px}.cmp{border-collapse:collapse;font-size:15px;line-height:1.4}.cmp :is(td,th){text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}.cmp td{min-width:172px;max-width:260px;width:250px}
@@ -2362,8 +2367,8 @@ function tripBox(lat,lon,hours){const {rise,set}=sunTimes(TRIP.d,lat,lon),st=tri
   const late=set!=null&&back>set-30,dark=set!=null&&back>set;
   return `<div class="trip"><h2 class="s">Ma sortie</h2><div class="tools"><label class="sub">Date <input type="date" class="tdate" value="${TRIP.d}"></label><label class="sub">Départ <input type="time" class="ttime" value="${TRIP.t}" step="900"></label></div>
    <p class="sub">${rise!=null?`☀ Lever ${hhmm(rise)} · coucher <b>${hhmm(set)}</b> · ${hm((set-rise)/60)} de clarté`:'Pas de lever ou de coucher du soleil ce jour-là (latitude polaire).'}</p>
-   <p class="tripr${dark?' bad':late?' warn':''}">Retour prévu vers <b>${hhmm(back)}</b> (${hm(hours)} de marche + ≈ 15 % de pauses)${dark?' : <b>après le coucher du soleil</b>. Partez plus tôt ou prévoyez une frontale.':late?' : moins de 30 min avant le coucher du soleil.':' : avant la noirceur.'}</p></div>`}
-function bindTrip(cb){document.querySelectorAll('.tdate').forEach(i=>i.onchange=()=>{if(i.value){TRIP.d=i.value;LS.set('trip',TRIP);cb()}});
+   <p class="tripr${dark?' bad':late?' warn':''}">Retour prévu vers <b>${hhmm(back)}</b> (${hm(hours)} de marche + ≈ 15 % de pauses)${dark?' : <b>après le coucher du soleil</b>. Partez plus tôt ou prévoyez une frontale.':late?' : moins de 30 min avant le coucher du soleil.':' : avant la noirceur.'}</p><div class="acts"><button class="plb" data-h="${hours.toFixed(2)}">${I('share')}Prévenir un proche</button><button data-go="sac">${I('list')}Préparer mon sac</button></div></div>`}
+function bindTrip(cb){document.querySelectorAll('.plb').forEach(b=>b.onclick=()=>planMsg(+b.dataset.h));document.querySelectorAll('.tdate').forEach(i=>i.onchange=()=>{if(i.value){TRIP.d=i.value;LS.set('trip',TRIP);cb()}});
   document.querySelectorAll('.ttime').forEach(i=>i.onchange=()=>{if(i.value){TRIP.t=i.value;LS.set('trip',TRIP);cb()}})}
 
 // soleil réel sur la carte (éclairage et ombres portées)
@@ -2781,7 +2786,7 @@ $('#fComp').onclick=faceNorth;$('#cX').onclick=()=>{if(document.body.classList.c
 function mobOffset(){if(!MOB||!document.body.classList.contains('map')){if(VO){VO=0;cam.clearViewOffset()}return}
   const cover=($('#panel').offsetHeight||0)+tabH(),tgt=Math.min(cover,availH()*0.7)/2;VO+=(tgt-VO)*0.25;if(Math.abs(tgt-VO)<0.5)VO=tgt;
   const w=innerWidth,h=innerHeight-56;cam.setViewOffset(w,h,0,Math.round(VO),w,h)}
-function mobRoute(h){const tab=h==='pres'?'pres':h==='rando'||h==='fds'?'rando':h==='carnet'||h==='annee'?'carnet':(h==='amis'||h.startsWith('ami-'))?'amis':(h==='esc'||h==='voies'||h==='glace'||h.startsWith('esc-'))?'esc':(h==='accueil'||h==='liste'||h.startsWith('comparer')||['legal','compte','contact','admin'].includes(h))?'':'carte';
+function mobRoute(h){const tab=h==='pres'?'pres':h==='rando'||h==='fds'?'rando':h==='carnet'||h==='annee'||h==='sac'?'carnet':(h==='amis'||h.startsWith('ami-'))?'amis':(h==='esc'||h==='voies'||h==='glace'||h.startsWith('esc-'))?'esc':(h==='accueil'||h==='liste'||h.startsWith('comparer')||['legal','compte','contact','admin'].includes(h))?'':'carte';
   document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelectorAll('#top nav button').forEach(b=>{if(b.dataset.go===h)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.body.classList.remove('ctrl');$('#fLay').setAttribute('aria-expanded',false);
   if(MOB)setTimeout(()=>setSheet(h===''||h.endsWith('/plan')?'peek':'half'),60)}
 
@@ -3610,7 +3615,7 @@ PG.carnet=async()=>{
   page(`<h1>Mon carnet</h1><p class="sub">${SUID?'Vos sommets, randonnées, itinéraires et traces, gardés dans ce navigateur et synchronisés avec votre compte en ligne.':'Vos sommets, randonnées, itinéraires et traces, enregistrés dans ce navigateur seulement (rien n\'est envoyé).'}</p>
    <div class="facts" style="max-width:900px;grid-template-columns:repeat(6,minmax(0,1fr))"><div><b>${g.length+extra.length}</b><span>sommets gravis</span></div><div><b>${td.length}</b><span>randonnées faites</span></div><div><b>${V.length}</b><span>voies grimpées</span></div><div><b>${TRACKS.length}</b><span>traces GPX</span></div><div><b>${km.toLocaleString('fr-CA',{maximumFractionDigits:1})} km</b><span>parcourus</span></div><div><b>+${fmt(up)} m</b><span>dénivelé cumulé</span></div></div>
    <p class="sub">${FB.user?`Connecté : ${esc((FB.prof&&FB.prof.name)||FB.user.email||'')} · <span>${esc(FB.sync||'')}</span> <button class="lglink" data-go="compte">Mon compte</button>`:`<button class="lglink" data-go="compte">Créez un compte</button> pour retrouver votre carnet sur tous vos appareils.`}</p>
-   <div class="qa"><button data-go="annee">${I('photo')}Mon année en montagne</button><button class="o" data-go="cat-carnet">${I('map')}Mes sommets</button><button class="o" data-go="amis">${I('group')}Amis et sorties</button><label class="o impbtn">${I('up')}Importer un GPX<input type="file" accept=".gpx,application/gpx+xml" multiple hidden class="gpxin"></label></div>
+   <div class="qa"><button data-go="annee">${I('photo')}Mon année en montagne</button><button class="o" data-go="cat-carnet">${I('map')}Mes sommets</button><button class="o" data-go="sac">${I('list')}Préparer mon sac</button><button class="o" data-go="amis">${I('group')}Amis et sorties</button><label class="o impbtn">${I('up')}Importer un GPX<input type="file" accept=".gpx,application/gpx+xml" multiple hidden class="gpxin"></label></div>
    <h2 class="s" style="font-size:20px;margin-top:26px">Mes défis</h2><div class="cgrid">${defisHtml(false)}</div>
    <h2 class="s" style="font-size:20px;margin-top:26px">Journal</h2><p class="sub">Ouvrez une sortie pour changer la date, écrire des notes et ajouter des photos.</p>
    ${J.length?J.map(x=>x.h).join(''):'<p class="sub">Cochez « Gravi » sur un sommet ou « Fait » sur une randonnée pour commencer votre journal.</p>'}
@@ -3811,6 +3816,53 @@ function cmpDraw(T0){const N=++cmpT,L=cmpL.map(id=>M.find(m=>m.id===id)),box=$('
   L.forEach(async(m,i)=>{let e=WXC[m.id];if(!e||Date.now()-e.t>36e5)try{e=await wxGet(m)}catch(x){}const el=$('#cmpw'+i);if(!el||N!==cmpT)return;const x=e&&e.d.find(d=>d.d===dm);if(!x){el.innerHTML='<span class="sub">Météo indisponible</span>';return}
     const k=wxKind(x),f=wxFlags(x);el.innerHTML=`<svg viewBox="0 0 24 24" class="mto-wi ${k}" aria-hidden="true">${WXI[k]}</svg><span>${WXK[k]}</span><br><b>${x.lo===x.hi?deg(x.lo):deg(x.lo)+' / '+deg(x.hi)}</b><br><span>Vent ${x.v} km/h</span>${f.map(y=>`<br><span class="cmpf">${y[1]}</span>`).join('')}`})}
 
+// ================= PRÉPARER MON SAC =================
+// [clé, texte, quand] ; quand : '' toujours, h hiver, e été, a automne, k enfants, d chien, n nuit dehors, v terrain d'avalanches
+const SACL=[["L'essentiel",[['eau',"Eau (environ 1,5 à 2 L par personne)",''],['bouffe',"Repas et collations, avec un peu de réserve",''],['frontale',"Lampe frontale et piles de rechange",''],['tel',"Téléphone chargé et batterie d'appoint",''],['carte',"Carte du secteur téléchargée pour l'utiliser sans réseau",''],['soins',"Trousse de premiers soins et médicaments personnels",''],['sifflet',"Sifflet",''],['couverture',"Couverture de survie",''],['feu',"Briquet ou allumettes à l'abri de l'eau",''],['couteau',"Couteau ou outil multifonction",'']]],
+ ['Vêtements',[['chaud',"Couche chaude de plus (polar ou duvet)",''],['pluie',"Manteau imperméable et coupe-vent",''],['bas',"Bas de rechange",''],['bottes',"Bottes de marche déjà cassées",'ea'],['bottesh',"Bottes d'hiver isolées et imperméables",'h'],['tuque',"Tuque, cache-cou et mitaines",'h'],['mitaines',"Deuxième paire de mitaines sèches",'h'],['gants',"Tuque et gants légers pour le sommet",'a'],['chapeau',"Chapeau ou casquette",'e'],['orange',"Vêtement orange fluo en saison de chasse",'a']]],
+ ['Pour la saison',[['raquettes',"Raquettes ou crampons, selon l'état du sentier",'h'],['batons',"Bâtons de marche",''],['thermos',"Thermos avec une boisson chaude",'h'],['chauffe',"Chauffe-mains",'h'],['guetres',"Guêtres",'h'],['lunettes',"Lunettes de soleil et crème solaire",'he'],['moustiques',"Chasse-moustiques",'e'],['tiques',"Pantalon long et vérification des tiques au retour",'ea']]],
+ ["Terrain d'avalanches",[['dva',"DVA, pelle et sonde pour chaque personne",'v'],['cours',"Formation en avalanche et bulletin du jour lu",'v']]],
+ ['Avec des enfants',[['kchange',"Vêtements de rechange complets",'k'],['kcolla',"Collations préférées, en double",'k'],['porte',"Porte-bébé ou de quoi porter un enfant fatigué",'k']]],
+ ['Avec un chien',[['dregle',"Chiens permis sur ce sentier : vérifié sur le site officiel",'d'],['dlaisse',"Laisse et sacs",'d'],['deau',"Eau et bol pour le chien",'d']]],
+ ['Pour la nuit',[['tente',"Tente ou refuge réservé",'n'],['sacd',"Sac de couchage et matelas adaptés au froid prévu",'n'],['rechaud',"Réchaud, combustible et popote",'n'],['filtre',"Filtre ou pastilles pour l'eau",'n']]],
+ ['Avant de partir',[['meteo',"Météo du sommet vérifiée",''],['acces',"Accès ouvert et droits d'entrée achetés",''],['proche',"Plan de sortie envoyé à un proche",'']]]];
+const SACS=[['h','Hiver'],['e','Été'],['a','Automne ou printemps']],SACO=[['k','Enfants'],['d','Chien'],['n','Nuit dehors'],['v',"Terrain d'avalanches"]];
+const sacAuto=()=>{const m=+TRIP.d.slice(5,7);return m===12||m<=4?'h':m>=6&&m<=8?'e':'a'};
+const SAC=(()=>{const o=LS.get('sac',{}),c={};if(isObj(o.c))for(const k of Object.keys(o.c))if(okKey(k)&&o.c[k])c[k]=1;return {s:['h','e','a'].includes(o.s)?o.s:'',o:String(o.o||'').replace(/[^kdnv]/g,''),c,x:Array.isArray(o.x)?o.x.filter(t=>typeof t==='string'&&t.trim()).map(t=>t.slice(0,80)).slice(0,40):[]}})();
+const sacSave=()=>LS.set('sac',SAC);
+PG.sac=()=>{page(`<h1>Préparer mon sac</h1><p class="sub">Une liste à cocher selon la saison et votre sortie. Elle reste dans ce navigateur.</p>
+  <div class="saco"><div class="rch" role="group" aria-label="Saison">${SACS.map(([k,n])=>`<button data-sacs="${k}">${n}</button>`).join('')}</div><div class="rch" role="group" aria-label="Ma sortie comprend">${SACO.map(([k,n])=>`<button data-saco="${k}">${n}</button>`).join('')}</div></div>
+  <div class="sacp"><p id="sacn" role="status"></p><button class="fdloc" id="sacz">${I('undo')}Tout décocher</button></div><div id="sacl" class="sacl"></div>
+  <form id="sacf" class="tools"><input id="saci" type="text" maxlength="80" placeholder="Ajouter un objet à ma liste" aria-label="Ajouter un objet à ma liste"><button class="fdloc">Ajouter</button></form>
+  <p class="note"><span>Liste générale pour une sortie d'une journée : adaptez-la au sentier, à la météo et à votre expérience.</span> <span>Pour aller plus loin :</span> <a href="https://www.randoquebec.ca/" target="_blank" rel="noopener">Rando Québec ↗</a></p>`);sacDraw();
+  document.querySelectorAll('[data-sacs]').forEach(b=>b.onclick=()=>{SAC.s=b.dataset.sacs;sacSave();sacDraw()});
+  document.querySelectorAll('[data-saco]').forEach(b=>b.onclick=()=>{const k=b.dataset.saco;SAC.o=SAC.o.includes(k)?SAC.o.replace(k,''):SAC.o+k;sacSave();sacDraw()});
+  $('#sacz').onclick=()=>{SAC.c={};sacSave();sacDraw()};
+  $('#sacf').onsubmit=e=>{e.preventDefault();const v=$('#saci').value.trim();if(!v)return;if(SAC.x.length>=40){toast('Liste pleine : retirez un objet avant.');return}if(!SAC.x.includes(v))SAC.x.push(v);sacSave();$('#saci').value='';sacDraw()}};
+function sacDraw(){const s=SAC.s||sacAuto(),F=s+SAC.o,ok=q=>!q||[...q].some(c=>F.includes(c));
+  document.querySelectorAll('[data-sacs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sacs===s));document.querySelectorAll('[data-saco]').forEach(b=>b.setAttribute('aria-pressed',SAC.o.includes(b.dataset.saco)));
+  const G=SACL.map(([n,L])=>[n,L.filter(x=>ok(x[2]))]).filter(g=>g[1].length),li=(k,t,x)=>`<li><label${x!=null?' data-notr':''}><input type="checkbox" data-sac="${k}"${SAC.c[k]?' checked':''}><span>${esc(t)}</span></label>${x!=null?`<button class="wxx" data-sacx="${x}" aria-label="${esc(T('Retirer')+' : '+t)}">${I('x')}</button>`:''}</li>`;
+  $('#sacl').innerHTML=G.map(([n,L])=>`<section><h2 class="s">${n}</h2><ul>${L.map(x=>li(x[0],x[1])).join('')}</ul></section>`).join('')+(SAC.x.length?`<section><h2 class="s">Mes ajouts</h2><ul>${SAC.x.map((t,i)=>li('x'+hashS(t),t,i)).join('')}</ul></section>`:'');
+  const cnt=()=>{const B=[...document.querySelectorAll('[data-sac]')],n=B.filter(b=>b.checked).length;$('#sacn').textContent=n===B.length?'Tout est prêt. Bonne sortie !':`${n} sur ${B.length} prêts`};cnt();
+  document.querySelectorAll('[data-sac]').forEach(b=>b.onchange=()=>{if(b.checked)SAC.c[b.dataset.sac]=1;else delete SAC.c[b.dataset.sac];sacSave();cnt()});
+  document.querySelectorAll('[data-sacx]').forEach(b=>b.onclick=()=>{const t=SAC.x.splice(+b.dataset.sacx,1)[0];delete SAC.c['x'+hashS(t)];sacSave();sacDraw();$('#saci').focus()})}
+const hashS=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+
+// ================= PLAN DE SORTIE À ENVOYER À UN PROCHE =================
+// Rien n'est enregistré ni envoyé par le site : la personne choisit elle-même où partager le texte.
+function planMsg(hours){if(!cur)return;const m=cur,it=curIt(),P=it&&it.main&&it.main.length?toLL(it.main[0]):upDep(m)||[m.lat,m.lon],nom=PL.on?(PL.name||''):it&&it.d?it.d.n:'',EN=I18N.on,back=tripMin()+hours*69,al=Math.min(1435,Math.ceil((back+120)/30)*30),pad=t=>`${String(Math.floor(t/60)%24).padStart(2,'0')}:${String(Math.round(t)%60).padStart(2,'0')}`;
+  const d=document.createElement('div');d.className='vdlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Plan de sortie');
+  d.innerHTML=`<div class="vbox plm"><h2>Plan de sortie pour un proche</h2><p class="sub">Dites à quelqu'un où vous allez et à quelle heure vous revenez. Le site n'enregistre rien et n'envoie rien : vous choisissez à qui l'envoyer.</p>
+   <div class="plg"><label>Retour prévu<input type="time" id="pmr" value="${pad(Math.round(back/5)*5)}"></label><label>S'inquiéter à partir de<input type="time" id="pma" value="${pad(al)}"></label><label>Nombre de personnes<input type="text" inputmode="numeric" id="pmn" maxlength="3" value="1"></label><label>Auto (facultatif)<input type="text" id="pmc" maxlength="80" placeholder="Ex. Mazda grise, stationnement P3"></label></div>
+   <label class="plt">Message<textarea id="pmt" rows="9" data-notr></textarea></label>
+   <div class="acts">${navigator.share?'<button class="pri" data-s>Envoyer</button>':''}<button${navigator.share?'':' class="pri"'} data-c>Copier le message</button><button data-x>Fermer</button></div></div>`;
+  document.body.appendChild(d);const g=s=>d.querySelector(s),tx=v=>{const [h,mi]=String(v||'0:0').split(':').map(Number);return hhmm(h*60+(mi||0))},da=fdDay(TRIP.d),lien=location.href.split('?')[0].split('#')[0]+'#'+location.hash.slice(1).replace(/\/plan$/,''),pt=P.map(x=>x.toFixed(5)).join(',');
+  const mk=()=>{const n=Math.max(1,parseInt(g('#pmn').value,10)||1),a=g('#pmc').value.trim(),r=tx(g('#pmr').value),w=tx(g('#pma').value),dp=hhmm(tripMin()),lieu=m.n+(nom&&nom!==m.n?` (${nom})`:'');
+    g('#pmt').value=EN?`I'm going hiking: ${lieu}.\n${da}, leaving the trailhead around ${dp}, back around ${r}.\n${n>1?`We are ${n} people.`:"I'm going alone."}${a?` Car: ${a}.`:''}\nTrailhead: https://www.google.com/maps?q=${pt}\nMap: ${lien}\nIf you haven't heard from me by ${w}, call me. If I don't answer, call 911 and give them this message.`
+     :`Je pars en randonnée : ${lieu}.\n${cap1(da)}, départ du sentier vers ${dp}, retour vers ${r}.\n${n>1?`Nous sommes ${n} personnes.`:'Je pars en solo.'}${a?` Auto : ${a}.`:''}\nDépart du sentier : https://www.google.com/maps?q=${pt}\nCarte : ${lien}\nSi tu n'as pas de mes nouvelles à ${w}, appelle-moi. Si je ne réponds pas, appelle le 911 et donne-leur ce message.`};mk();
+  ['#pmr','#pma','#pmn','#pmc'].forEach(i=>g(i).oninput=mk);const close=()=>{removeEventListener('hashchange',close);d.remove()};addEventListener('hashchange',close);g('[data-x]').onclick=close;d.onclick=e=>{if(e.target===d)close()};
+  g('[data-c]').onclick=()=>copyT(g('#pmt').value,'Message copié.');if(g('[data-s]'))g('[data-s]').onclick=()=>navigator.share({text:g('#pmt').value}).catch(()=>{})}
+
 // ================= MON ANNÉE EN MONTAGNE =================
 let anY='',anF='p',anU='';
 const anYears=()=>[...new Set([...Object.values(CK.p),...Object.values(CK.t),...Object.values(CK.v),...TRACKS.map(t=>t.d)].map(d=>String(d).slice(0,4)))].sort().reverse();
@@ -3982,7 +4034,7 @@ function route(){a11yRoute();
   if(location.hash!=='#accueil')homeFxStop();else setTimeout(()=>{$('#home').scrollTop=0},0);
   if(!route.done){route.done=1;if(!location.hash||location.hash==='#'){history.replaceState(null,'','#accueil')}}
   const h=location.hash.slice(1);route.av=route.h;route.h=h;tw=null;stopFly();mobRoute(h);
-  if(PG[h]){document.body.classList.remove('map');crumbs([[({liste:'Tableau des sommets',rando:'Randonnées',voies:'Escalade',glace:'État de la glace',carnet:'Mon carnet',legal:'Mentions légales',compte:'Mon compte',admin:'Administration',amis:'Amis',contact:'Nous joindre',fds:'Fin de semaine',annee:'Mon année'})[h]]]);rebuild=null;try{const q=PG[h]();if(q&&q.catch)q.catch(e=>pgErr(h,e))}catch(e){pgErr(h,e)}return}
+  if(PG[h]){document.body.classList.remove('map');crumbs([[({liste:'Tableau des sommets',rando:'Randonnées',voies:'Escalade',glace:'État de la glace',carnet:'Mon carnet',legal:'Mentions légales',compte:'Mon compte',admin:'Administration',amis:'Amis',contact:'Nous joindre',fds:'Fin de semaine',annee:'Mon année',sac:'Mon sac'})[h]]]);rebuild=null;try{const q=PG[h]();if(q&&q.catch)q.catch(e=>pgErr(h,e))}catch(e){pgErr(h,e)}return}
   if(/^comparer(-|$)/.test(h)){document.body.classList.remove('map');crumbs([['Sommets','liste'],['Comparer']]);rebuild=null;showCmp(h).catch(e=>pgErr(h,e));return}
   if(h.startsWith('vue-')){const m=M.find(x=>'vue-'+x.id===h);if(m){document.body.classList.remove('map');crumbs([[m.n,'m-'+m.id],['Vue du sommet']]);rebuild=null;showVue(m).catch(e=>pgErr(h,e));return}}
   document.body.classList.remove('pg');
