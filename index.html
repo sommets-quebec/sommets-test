@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-eqFAlCYSg+vhl7Iy1y+wdoLiVYYn6JhotAON38GWUsw=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-n//DbgiekUEH4OUFkiYL9XYQnLkT3ymX5RSU9svcd3U=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -460,6 +460,8 @@ body.mob :is(#page,#wel,#panel,#home) .lglink{padding:12px 2px;margin:-12px -2px
 .fic{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;margin-top:10px}.fiu{overflow-wrap:anywhere}.fib{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:8px 0 14px}.fib div{display:flex;gap:8px;align-items:flex-end;min-height:24px}.fib i{flex:1;border-bottom:1px solid #7a8590}.fiche footer{font-size:11.5px;border-top:1px solid #d5dbe1;padding-top:8px}.fiche footer p{margin:0 0 2px;color:#4a5661}
 @media(max-width:600px){.fiche{padding:16px}.fin{grid-template-columns:repeat(3,1fr)}.fic,.fib{grid-template-columns:1fr}}
 @media print{@page{margin:11mm}#pin .fiche h1{font-size:22pt}.fib div{min-height:20px}.fiche p{margin-bottom:5px}html,body,body.pg #page,#pin{position:static!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;max-width:none!important;background:#fff!important}body.pg>*:not(#page),.noprint{display:none!important}.fiche{border:0;padding:0;margin:0;max-width:none;font-size:10.5pt}.fiche canvas{max-height:96mm;width:auto;max-width:100%;margin:0 auto}.fin{grid-template-columns:repeat(6,1fr)}.fic{grid-template-columns:1fr 1.5fr}.fib{grid-template-columns:1fr 1fr}.fiche *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* ======== STATISTIQUES DU CARNET ======== */
+.kis .lglink{text-align:left}.stb{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:640px}.stb li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:128px;font-size:12px;position:relative}.stb i{width:min(100%,28px);background:var(--acc);border-radius:4px 4px 0 0}.stb span:not(.sr){border-top:1px solid var(--line,#c9d0d7);width:calc(100% + 4px);text-align:center;padding-top:4px;white-space:nowrap;overflow:hidden}.stb .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* ======== COMPARER ======== */
 .cmpa{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:14px 0}.cmpa label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px;min-width:min(100%,220px)}
 .cmpw{overflow-x:auto;margin:8px 0 14px}.cmp{border-collapse:collapse;font-size:15px;line-height:1.4}.cmp :is(td,th){text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}.cmp td{min-width:172px;max-width:260px;width:250px}
@@ -3645,6 +3647,13 @@ PG.rando=async()=>{
   ['rs','rl','rch','rq','rr','rk','ru','rh','rd','rf','rt','rq2'].forEach(i=>$('#'+i).oninput=draw);bindPace(draw);
   addEventListener('ckchange',()=>{if(location.hash==='#rando'&&$('#rf').value)draw()});
 };
+// records et jours de sortie des 12 derniers mois, d'après les dates du carnet
+function ckStats(g,td,V){const H=[...td.map(([k,t])=>({n:t.n,km:t.km,up:t.up,h:`m-${t.id}/t-${t.i}`})),...TRACKS.map(t=>({n:t.n,km:t.km,up:t.up}))],A=g.map(m=>({n:m.n,a:m.alt||m.dem,h:'m-'+m.id})),mx=(L,k)=>L.reduce((a,x)=>x[k]>(a?a[k]:0)?x:a,null);
+  const days=[...new Set([...Object.values(CK.p),...Object.values(CK.t),...Object.values(CK.v),...TRACKS.map(t=>t.d)].map(d=>String(d).slice(0,10)).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)))];if(!days.length)return '';
+  const [ty,tm]=todayLocal().split('-').map(Number),B=[];for(let i=11;i>=0;i--){const d=new Date(Date.UTC(ty,tm-1-i,15)),k=d.toISOString().slice(0,7);B.push({n:days.filter(x=>x.startsWith(k)).length,s:d.toLocaleDateString(I18N.on?'en-CA':'fr-CA',{month:'short',timeZone:'UTC'}).replace('.',''),l:d.toLocaleDateString(I18N.on?'en-CA':'fr-CA',{month:'long',year:'numeric',timeZone:'UTC'})})}
+  const top=Math.max(1,...B.map(b=>b.n)),sum=B.reduce((a,b)=>a+b.n,0),hi=mx(A,'a'),lg=mx(H,'km'),cl=mx(H,'up'),R=(t,x,v)=>x?`<div class="ki"><span>${t}</span><div><b>${v}</b> · ${x.h?`<button class="lglink" data-go="${x.h}">${esc(x.n)}</button>`:esc(x.n)}</div></div>`:'';
+  return `<h2 class="s" style="font-size:20px;margin-top:26px">Mes statistiques</h2><div class="kis">${R('Sommet le plus haut',hi,hi&&fmt(hi.a)+' m')}${R('Plus longue randonnée',lg,lg&&lg.km.toLocaleString('fr-CA',{maximumFractionDigits:1})+' km')}${R('Plus grosse montée',cl,cl&&'+'+fmt(cl.up)+' m')}</div>
+   <p class="sub" style="margin:14px 0 6px"><span>Jours de sortie dans les 12 derniers mois :</span> <b>${sum}</b></p><ol class="stb">${B.map(b=>`<li title="${b.l} : ${b.n}"><b>${b.n||''}</b><i style="height:${Math.round(b.n/top*84)}px"></i><span aria-hidden="true">${b.s}</span><span class="sr">${b.l} : ${b.n}</span></li>`).join('')}</ol>`}
 PG.carnet=async()=>{
   const T=await trailsIdx();if(location.hash!=='#carnet')return;
   const g=M.filter(m=>CK.p[m.id]);
@@ -3664,6 +3673,7 @@ PG.carnet=async()=>{
    <p class="sub">${FB.user?`Connecté : ${esc((FB.prof&&FB.prof.name)||FB.user.email||'')} · <span>${esc(FB.sync||'')}</span> <button class="lglink" data-go="compte">Mon compte</button>`:`<button class="lglink" data-go="compte">Créez un compte</button> pour retrouver votre carnet sur tous vos appareils.`}</p>
    <div class="qa"><button data-go="annee">${I('photo')}Mon année en montagne</button><button class="o" data-go="cat-carnet">${I('map')}Mes sommets</button><button class="o" data-go="sac">${I('list')}Préparer mon sac</button><button class="o" data-go="amis">${I('group')}Amis et sorties</button><label class="o impbtn">${I('up')}Importer un GPX<input type="file" accept=".gpx,application/gpx+xml" multiple hidden class="gpxin"></label></div>
    <h2 class="s" style="font-size:20px;margin-top:26px">Mes défis</h2><div class="cgrid">${defisHtml(false)}</div>
+   ${ckStats(g,td,V)}
    <h2 class="s" style="font-size:20px;margin-top:26px">Journal</h2><p class="sub">Ouvrez une sortie pour changer la date, écrire des notes et ajouter des photos.</p>
    ${J.length?J.map(x=>x.h).join(''):'<p class="sub">Cochez « Gravi » sur un sommet ou « Fait » sur une randonnée pour commencer votre journal.</p>'}
    <div class="tops" style="margin-top:26px">
