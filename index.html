@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-/IPa8g1iE0kRhjP0iM8FGehKs0ZeMa+fZdvlatVX/Mk=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-qL4yiW3fw8pDTURvMNBgPgNdWAhGlVvu36y+kAeJqpU=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -446,6 +446,15 @@ body.cine #panel,body.cine #ptog,body.cine #ctrl,body.cine #zoomb,body.cine #att
 #panel,#ptog,#ctrl,#zoomb,#attr,#labels,#top{transition:opacity .8s}
 body.cine #tabs,body.cine #fab,body.cine #fLoc,body.cine #fHome{opacity:0;pointer-events:none}
 .accleg{max-width:640px;margin:28px 0 10px;padding-top:16px;border-top:1px solid var(--line)}.accleg h2{font-size:18px;margin:0 0 8px}
+/* téléphone : liens-boutons faciles à toucher (44 px) sans écarter les lignes */
+body.mob :is(#page,#wel,#panel,#home) .lglink{padding:12px 2px;margin:-12px -2px}body.mob #page details>summary{min-height:44px;align-content:center}
+/* ======== COMPARER ======== */
+.cmpa{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:14px 0}.cmpa label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px;min-width:min(100%,220px)}
+.cmpw{overflow-x:auto;margin:8px 0 14px}.cmp{border-collapse:collapse;font-size:15px;line-height:1.4}.cmp :is(td,th){text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}.cmp td{min-width:172px;max-width:260px;width:250px}
+.cmp tbody th{font-weight:600;color:var(--mute);width:170px;min-width:120px;position:sticky;left:0;background:var(--panel);z-index:1}.cmp thead td{min-width:0;position:sticky;left:0;background:var(--panel);z-index:1}
+.cmp thead img{display:block;width:100%;height:96px;object-fit:cover;border-radius:var(--r);margin-bottom:8px;background:var(--hov)}.cmp thead a{display:block;font:700 23px/1.1 'Barlow Condensed',Barlow,sans-serif;color:var(--ink);text-decoration:none}.cmp thead a:hover{color:var(--acc-t)}.cmp thead .lglink{min-height:40px;font-size:14px}
+.cmp tbody a{color:var(--lnk);font-weight:600}.cmp .mto-wi{margin:0}.cmpf{color:var(--acc-t);font-weight:600}.cmp .chk:has(span){display:inline-flex;align-items:center;gap:6px;padding:6px 12px;margin:0 4px 6px 0;min-height:40px;font:600 14px Barlow,sans-serif}
+@media(max-width:760px){.cmp td{min-width:138px;padding-right:12px}.cmp{font-size:14.5px}.cmp tbody th{min-width:96px;width:96px;font-size:13px;padding-right:10px}.cmp thead img{height:72px}}
 /* ======== VUE DU SOMMET ======== */
 .vub{margin:0 0 4px}.vus{overflow-x:auto;overscroll-behavior-x:contain;border-radius:12px;margin:14px 0 10px;cursor:grab;touch-action:pan-x pan-y}.vus:active{cursor:grabbing}.vus canvas{display:block;max-width:none}
 .vut{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.vut input{margin-left:4px}
@@ -2279,7 +2288,8 @@ const SQIDS='acropole albert andante champlain chauve cygnes dome dominant empec
 function upDep(m){const c=ACCES[m.id];return c&&curD&&curD.id===m.id?[curD.lat-c[5]/111320,curD.lon+c[4]/(111320*Math.cos(curD.lat*D2R))]:null}
 function upHtml(m){const c=ACCES[m.id],d=upDep(m);if(!d)return '';const [i,km,up,dn]=c,t=i<0?null:curR.t[i],[dl,dc]=diff({km,up,dn,ms:t?t.ms:0});
   return `<div class="upb"><h2 class="s">Monter au sommet</h2><p class="upf"><span>${km.toLocaleString('fr-CA')} km aller</span> · <span>+${fmt(up)} m</span> · <span>${hm(TT(km,up,dn)+TT(km,dn,up))} aller-retour</span> ${difPill(dl,dc,true)}</p>
-   <p class="sub"><span>Le plus court chemin connu</span>${t&&t.n?`<span>, surtout par</span> <a href="./#m-${m.id}/t-${i}">${esc(t.n)}</a>`:''}.</p><div class="acts"><button id="upv">${I('route')}Voir ce chemin</button><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d.map(x=>x.toFixed(5)).join())}" target="_blank" rel="noopener">${I('ext')}Se rendre au départ</a></div>
+   <p class="sub"><span>Le plus court chemin connu</span>${t&&t.n?`<span>, surtout par</span> <a href="./#m-${m.id}/t-${i}">${esc(t.n)}</a>`:''}.</p>${(()=>{const s=sunTimes(TRIP.d,m.lat,m.lon),g=s.set==null?0:s.set-20-TT(km,up,dn)*69;const n=new Date(Date.now()+tzOff(Date.now())),h=snowy(TRIP.d)&&(AVA.has(m.id)||(m.alt||m.dem)>=1200);   // jamais proposé en hiver en haute montagne ni en terrain d'avalanches
+    return s.rise!=null&&g>s.rise&&!h&&(TRIP.d>todayLocal()||n.getUTCHours()*60+n.getUTCMinutes()<g)?`<p class="sub"><span>Pour voir le coucher du soleil d'en haut</span> (${hhmm(s.set)}), <span>partez vers</span> <b>${hhmm(Math.floor(g/5)*5)}</b> <span>et apportez une lampe frontale pour redescendre.</span></p>`:''})()}<div class="acts"><button id="upv">${I('route')}Voir ce chemin</button><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d.map(x=>x.toFixed(5)).join())}" target="_blank" rel="noopener">${I('ext')}Se rendre au départ</a></div>
    <p class="note">Chemin et départ calculés d'après la carte. Vérifiez auprès du gestionnaire que l'accès est ouvert.</p></div>`}
 function upView(m){const c=ACCES[m.id];if(!c)return;if(!G||G.id!==m.id)G=buildGraph(curR);const s=SUM[m.id],pied=j=>G.adj[j].some((_,q)=>q%4===3&&!G.adj[j][q]);
   const a=nearNode(c[4],c[5],60),b=nearNode((s.lon-curD.lon)*111320*Math.cos(curD.lat*D2R),-(s.lat-curD.lat)*111320,200,pied),p=a<0||b<0?null:pathTo(dijkstra(b),a);
@@ -2289,7 +2299,7 @@ const slugM=(n,tout)=>(tout?n:n.replace(/\s*\(.*?\)/g,'')).normalize('NFD').repl
 function pageUrl(m){const N=x=>I18N.on&&I18N.names[x.n]||x.n,k=slugM(N(m)),dbl=M.some(x=>x!==m&&slugM(N(x))===k);return new URL((I18N.on?'en/mountains/':'montagnes/')+(dbl?slugM(N(m),1):k)+'.html',location.origin+location.pathname).href}
 async function copyT(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){prompt(T('Copiez ce texte :'),t)}}
 function bindShare(m){const ferme=()=>document.querySelectorAll('.tiles details[open]').forEach(d=>d.open=false),on=(id,f)=>{const b=$(id);if(b)b.onclick=()=>{ferme();f()}};
-  on('#shs',()=>navigator.share({title:T(m.n),url:pageUrl(m)}).catch(()=>{}));on('#shc',()=>copyT(pageUrl(m),'Lien copié.'));on('#shx',()=>copyT(`${m.lat.toFixed(5)}, ${m.lon.toFixed(5)}`,'Coordonnées copiées.'));on('#vidb',vidDialog)}
+  on('#shs',()=>navigator.share({title:T(m.n),url:pageUrl(m)}).catch(()=>{}));on('#shc',()=>copyT(pageUrl(m),'Lien copié.'));on('#shx',()=>copyT(`${m.lat.toFixed(5)}, ${m.lon.toFixed(5)}`,'Coordonnées copiées.'));on('#vidb',vidDialog);on('#cmpb',()=>cmpAdd(m.id))}
 function renderPanelMountain(m,dem,R){
   const a=m.alt||m.dem;trailOpen=-1;
   const nT=R.t.filter(t=>t.c!=='x').length,nG=R.c.reduce((s,c)=>s+c.r.filter(r=>r.k==='g').length,0)+(m.cl||[]).length,nR=R.c.reduce((s,c)=>s+c.r.filter(r=>r.k==='r').length,0);
@@ -2305,7 +2315,7 @@ function renderPanelMountain(m,dem,R){
   const so={hi:(a,b)=>b.d.hi-a.d.hi,km:(a,b)=>b.d.km-a.d.km,up:(a,b)=>b.d.up-a.d.up,n:(a,b)=>a.d.n.localeCompare(b.d.n,'fr'),t:(a,b)=>din(a.d.km,a.d.up,a.d.dn)-din(b.d.km,b.d.up,b.d.dn)};
   const trs=items.filter(i=>i.kind==='t').sort(so[sortBy]);
   const st=sunTimes(TRIP.d,m.lat,m.lon),nt=CK.n[m.id];
-  let h=`${CK.p[m.id]?`<p class="tripr done">${I('check')}Gravi le ${esc(CK.p[m.id])}${nt?' · '+esc(nt.slice(0,140)):''} <button class="lk" data-go="carnet" style="font-size:13px">carnet ›</button></p>`:''}<p>${esc(m.d)}</p>${upHtml(m)}${st.rise!=null?`<p class="sub">☀ ${TRIP.d===todayLocal()?'Aujourd\'hui':'Le '+TRIP.d} : lever ${hhmm(st.rise)} · coucher ${hhmm(st.set)}</p>`:''}${m.id==='montmorency'?'':`<div class="acts"><button data-go="vue-${m.id}">${I('photo')}Voir le panorama du sommet</button></div>`}${avaHtml(m)}<div id="wx" class="mto-wxs"></div><!--URGENCE--><p class="sub"><a class="urgl" href="urgence.html">Urgence : ma position pour le 911 ›</a></p><!--/URGENCE--><div class="legend"><span><span class="tag" style="background:${COL.h}"></span>Sentier</span><span><span class="tag" style="background:${COL.road}"></span>Route</span><span><span class="tag" style="background:${COL.ctx}"></span>Sans nom</span><span><span class="tag" style="background:${COL.g}"></span>Glace</span><span><span class="tag" style="background:${COL.r}"></span>Rocher</span>${cls.length?`<span><span class="tag" style="background:${COL.cl}"></span>Classique (position approx.)</span>`:''}</div><div class="legend" id="slopeLeg"${SLOPE?'':' hidden'}>Pente : <span><span class="tag" style="background:${grade(0)}"></span>&lt; 8 %</span><span><span class="tag" style="background:${grade(10)}"></span>8–15</span><span><span class="tag" style="background:${grade(20)}"></span>15–25</span><span><span class="tag" style="background:${grade(30)}"></span>25–35</span><span><span class="tag" style="background:${grade(40)}"></span>&gt; 35 %</span></div>`;
+  let h=`${CK.p[m.id]?`<p class="tripr done">${I('check')}Gravi le ${esc(CK.p[m.id])}${nt?' · '+esc(nt.slice(0,140)):''} <button class="lk" data-go="carnet" style="font-size:13px">carnet ›</button></p>`:''}<p>${esc(m.d)}</p>${upHtml(m)}${st.rise!=null?`<p class="sub">☀ ${TRIP.d===todayLocal()?'Aujourd\'hui':'Le '+TRIP.d} : lever ${hhmm(st.rise)} · coucher ${hhmm(st.set)}</p>`:''}${m.id==='montmorency'?'':`<div class="acts"><button data-go="vue-${m.id}">${I('photo')}Panorama du sommet</button><button id="cmpb">${I('swap')}Comparer</button></div>`}${avaHtml(m)}<div id="wx" class="mto-wxs"></div><!--URGENCE--><p class="sub"><a class="urgl" href="urgence.html">Urgence : ma position pour le 911 ›</a></p><!--/URGENCE--><div class="legend"><span><span class="tag" style="background:${COL.h}"></span>Sentier</span><span><span class="tag" style="background:${COL.road}"></span>Route</span><span><span class="tag" style="background:${COL.ctx}"></span>Sans nom</span><span><span class="tag" style="background:${COL.g}"></span>Glace</span><span><span class="tag" style="background:${COL.r}"></span>Rocher</span>${cls.length?`<span><span class="tag" style="background:${COL.cl}"></span>Classique (position approx.)</span>`:''}</div><div class="legend" id="slopeLeg"${SLOPE?'':' hidden'}>Pente : <span><span class="tag" style="background:${grade(0)}"></span>&lt; 8 %</span><span><span class="tag" style="background:${grade(10)}"></span>8–15</span><span><span class="tag" style="background:${grade(20)}"></span>15–25</span><span><span class="tag" style="background:${grade(30)}"></span>25–35</span><span><span class="tag" style="background:${grade(40)}"></span>&gt; 35 %</span></div>`;
   if(m.id in NOSUM)h+=`<p class="tripr warn">Aucun sentier connu ne monte jusqu'au sommet.</p><p class="sub">${NOSUM[m.id]?`Le sentier cartographié le plus proche passe à ≈ ${NOSUM[m.id]>=1000?(NOSUM[m.id]/1000).toLocaleString('fr-CA')+' km':NOSUM[m.id]+' m'}.`:'Aucun sentier n\'est cartographié dans ce secteur.'} Données : OpenStreetMap.</p>`;
   if(trs.length)h+=`<div id="loops"><h2 class="s">Boucles suggérées</h2><p class="sub">Calcul en cours…</p></div>`;
   if(trs.length)h+=`<h2 class="s">Randonnées · ${trs.length}</h2><div class="tools"><input id="q" type="search" placeholder="Chercher un sentier" aria-label="Chercher un sentier"><select id="sort" aria-label="Trier"><option value="up">Dénivelé</option><option value="km">Distance</option><option value="t">Durée</option><option value="hi">Altitude</option><option value="n">Nom</option></select></div>
@@ -2771,7 +2781,7 @@ $('#fComp').onclick=faceNorth;$('#cX').onclick=()=>{if(document.body.classList.c
 function mobOffset(){if(!MOB||!document.body.classList.contains('map')){if(VO){VO=0;cam.clearViewOffset()}return}
   const cover=($('#panel').offsetHeight||0)+tabH(),tgt=Math.min(cover,availH()*0.7)/2;VO+=(tgt-VO)*0.25;if(Math.abs(tgt-VO)<0.5)VO=tgt;
   const w=innerWidth,h=innerHeight-56;cam.setViewOffset(w,h,0,Math.round(VO),w,h)}
-function mobRoute(h){const tab=h==='pres'?'pres':h==='rando'||h==='fds'?'rando':h==='carnet'||h==='annee'?'carnet':(h==='amis'||h.startsWith('ami-'))?'amis':(h==='esc'||h==='voies'||h==='glace'||h.startsWith('esc-'))?'esc':(h==='accueil'||h==='liste')?'':'carte';
+function mobRoute(h){const tab=h==='pres'?'pres':h==='rando'||h==='fds'?'rando':h==='carnet'||h==='annee'?'carnet':(h==='amis'||h.startsWith('ami-'))?'amis':(h==='esc'||h==='voies'||h==='glace'||h.startsWith('esc-'))?'esc':(h==='accueil'||h==='liste'||h.startsWith('comparer')||['legal','compte','contact','admin'].includes(h))?'':'carte';
   document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelectorAll('#top nav button').forEach(b=>{if(b.dataset.go===h)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.body.classList.remove('ctrl');$('#fLay').setAttribute('aria-expanded',false);
   if(MOB)setTimeout(()=>setSheet(h===''||h.endsWith('/plan')?'peek':'half'),60)}
 
@@ -3497,7 +3507,7 @@ PG.admin=async()=>{const ok=await fbLoad();if(!ok||!FB.user||!FB.admin){page(`<h
 if(!LS.get('fbu',false))leaveAccount(true);loadAnnLite();if(LS.get('fbu',false)||LS.get('pendInvite',null))fbLoad();acctBtn();if(LS.get('tos',null)===TOSV&&location.hash!=='#legal')maybeWelcome();
 
 PG.liste=()=>{
-  page(`<h1>Tableau des sommets</h1><p class="sub">Les ${M.length} sommets et sites du site. Cliquez sur un en-tête pour trier, sur une ligne pour ouvrir la carte 3D. Cochez ceux que vous avez gravis.</p>
+  page(`<h1>Tableau des sommets</h1><p class="sub">Les ${M.length} sommets et sites du site. Cliquez sur un en-tête pour trier, sur une ligne pour ouvrir la carte 3D. Cochez ceux que vous avez gravis.</p><div class="qa"><button class="o" data-go="comparer">${I('swap')}Comparer des sommets</button></div>
    <div class="filters"><label>Chercher<input type="search" id="lq" placeholder="Nom, État…"></label><label>Région<select id="lr"><option value="">Toutes</option>${[...new Set(M.map(regOf))].map(r=>`<option value="${r}">${r}</option>`).join('')}</select></label><label>Altitude min. <span id="lav">0 m</span><input type="range" id="la" min="0" max="2000" step="100" value="0"></label></div>
    <div style="overflow-x:auto"><table class="tb" id="tbl"><thead><tr><th data-s="n">Sommet</th><th data-s="a" class="num">Altitude</th><th data-s="r">Région</th><th data-s="d">Route depuis Québec</th><th data-s="h" class="num">Sentiers</th><th data-s="g" class="num">Glace</th><th data-s="c" class="num">Rocher</th><th>Gravi</th><th>À faire</th></tr></thead><tbody></tbody></table></div>`);
   const tmin=m=>{const t=m.t.match(/(\d+)\s*h(?:\s*(\d+))?|(\d+)\s*min/);return !t?9999:t[3]?+t[3]:(+t[1])*60+(+(t[2]||0))};
@@ -3767,6 +3777,40 @@ let vuN=0;async function showVue(m){const N=++vuN,h='#vue-'+m.id,ok=()=>N===vuN&
   document.querySelectorAll('[data-vu]').forEach(b=>b.onclick=()=>{S.scrollIntoView({behavior:a11ySm(),block:'center'});va(V.P[+b.dataset.vu].az,true)});
   let gx=null,gs=0;S.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){gx=e.clientX;gs=S.scrollLeft;S.setPointerCapture(e.pointerId)}};S.onpointermove=e=>{if(gx!=null)S.scrollLeft=gs-(e.clientX-gx)};S.onpointerup=S.onpointercancel=()=>gx=null}
 
+// ================= COMPARER DES SOMMETS =================
+const CMPN=4;let cmpL=LS.get('cmp',[]).filter(id=>M.some(m=>m.id===id)).slice(0,CMPN),cmpT=0;
+const cmpSave=()=>{LS.set('cmp',cmpL);setHash('comparer'+cmpL.map(x=>'-'+x).join(''));route.h=location.hash.slice(1)};
+const cmpAdd=id=>{cmpL=cmpL.filter(x=>x!==id);if(cmpL.length>=CMPN)cmpL.shift();cmpL.push(id);LS.set('cmp',cmpL);location.hash='comparer-'+cmpL.join('-')};
+async function showCmp(h){const ids=[...new Set(h.split('-').slice(1))].filter(id=>M.some(m=>m.id===id)).slice(0,CMPN);if(ids.length)cmpL=ids;LS.set('cmp',cmpL);
+  page(`<h1>Comparer des sommets</h1><p class="sub">Jusqu'à ${CMPN} sommets côte à côte. L'adresse de la page garde votre choix : vous pouvez l'envoyer à un ami.</p><div id="cmpa" class="cmpa"></div><div id="cmpr"></div>`);
+  const T0=await trailsIdx();if(!location.hash.startsWith('#comparer'))return;cmpDraw(T0)}
+function cmpDraw(T0){const N=++cmpT,L=cmpL.map(id=>M.find(m=>m.id===id)),box=$('#cmpa'),byN=(a,b)=>a.n.localeCompare(b.n,'fr');
+  box.innerHTML=`${L.length<CMPN?`<label><span>Ajouter un sommet</span><select id="cmps"><option value="">Choisir…</option>${CATS.filter(c=>c.g==='r'&&c.k!=='quebec').map(c=>`<optgroup label="${esc(T(c.n))}">${M.filter(m=>c.f(m)&&!cmpL.includes(m.id)).sort(byN).map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>`:''}${L.length?`<label><span>Mon rythme</span>${paceSel()}</label><button class="fdloc" id="cmpc">${I('share')}Copier le lien</button>`:''}`;
+  const s=$('#cmps');if(s)s.onchange=()=>{if(!s.value)return;cmpL.push(s.value);cmpSave();cmpDraw(T0);const n=$('#cmps')||$('#cmpc');if(n)n.focus()};
+  if(L.length){$('#cmpc').onclick=()=>copyT(location.href,'Lien copié.');bindPace(()=>cmpDraw(T0))}
+  if(!L.length){$('#cmpr').innerHTML=`<div class="empty"><p>Choisissez un premier sommet pour commencer.</p><p><span>Exemple :</span> <a href="./#comparer-cygnes-acropole-megantic">Lac des Cygnes, Acropole des draveurs et Mégantic</a></p></div>`;return}
+  const rows=[],A=L.map(m=>{const c=ACCES[m.id];if(!c)return null;const [i,km,up,dn]=c,t=i<0?null:T0.find(t=>t.id===m.id&&t.i===i);return {km,up,dn,t,h:TT(km,up,dn)+TT(km,dn,up),d:diff({km,up,dn,ms:t&&t.ms||0})}}),
+    row=(n,f)=>rows.push(`<tr><th scope="row">${n}</th>${L.map((m,i)=>`<td>${f(m,A[i],i)||'<span class="sub">–</span>'}</td>`).join('')}</tr>`);
+  row('Altitude',m=>`<b>${fmt(m.alt||m.dem)} m</b>`);
+  row(ME?'Route depuis votre départ':'Route depuis Québec',m=>m.t.startsWith('avion')?'<span>accès en avion seulement</span>':ME?`≈ ${hm(roadH(m,ME))}`:`<span>${esc(m.t)}</span>`);
+  row('Montée au sommet (aller)',(m,a)=>!a?m.id in NOSUM?'<span>Aucun sentier connu ne monte jusqu\'au sommet.</span>':'':`<b>${a.km.toLocaleString('fr-CA')} km</b><br><span>+${fmt(a.up)} m</span>`);
+  row('Aller-retour',(m,a)=>a&&`<b>${hm(a.h)}</b>`);
+  row('Difficulté',(m,a)=>a&&difPill(a.d[0],a.d[1],true));
+  row('Sentier principal',(m,a)=>a&&a.t&&a.t.n?`<a href="./#m-${m.id}/t-${a.t.i}">${esc(a.t.n)}</a>`:'');
+  row('Demain au sommet',(m,a,i)=>`<span id="cmpw${i}"><span class="sub">…</span></span>`);
+  row('Sentiers',m=>m.c.h?String(m.c.h):'');
+  row("Voies d'escalade",m=>[m.c.r?`<span>${m.c.r} rocher</span>`:'',m.c.g?`<span>${m.c.g} glace</span>`:''].filter(Boolean).join('<br>'));
+  row('Accès',m=>{const p=PARKS[PARKOF[m.id]];return p?`<a href="${p.u}" target="_blank" rel="noopener">${esc(p.n.replace(/ \([^)]*\)$/,''))} ↗</a>`:'<span>Pas de parc connu dans nos données</span>'});
+  if(snowy(todayLocal())&&L.some(m=>AVA.has(m.id)))row('Avalanches',m=>AVA.has(m.id)?`<a href="${avaUrl()}" target="_blank" rel="noopener">Terrain d'avalanches : lire le bulletin ↗</a>`:'');
+  row('Vue du sommet',m=>m.id==='montmorency'?'':`<a href="./#vue-${m.id}">Panorama</a>`);
+  row('Mon carnet',m=>ckBtn('p',m.id,'Gravi','Gravi')+' '+ckBtn('w',m.id,'À faire','À faire','fav'));
+  $('#cmpr').innerHTML=`<div class="cmpw" tabindex="0" role="group" aria-label="Tableau de comparaison"><table class="cmp"><thead><tr><td></td>${L.map(m=>`<th scope="col"><img src="data/sat/${m.id}.jpg" alt="" loading="lazy" width="200" height="110"><a href="./#m-${m.id}">${esc(m.n)}</a><button class="lglink" data-cmpx="${m.id}" aria-label="${esc(T('Retirer')+' : '+m.n)}">Retirer</button></th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
+   <p class="note"><span>Montée : le plus court chemin connu, du départ accessible en auto jusqu'en haut.</span> <span>Temps et difficulté estimés, sans les pauses.</span> <span>Météo :</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>`;
+  document.querySelectorAll('[data-cmpx]').forEach(b=>b.onclick=()=>{cmpL=cmpL.filter(x=>x!==b.dataset.cmpx);cmpSave();cmpDraw(T0);const n=$('#cmps');if(n)n.focus()});
+  const dm=addDay(todayLocal()),deg=v=>(v<0?'−'+-v:v)+'°';
+  L.forEach(async(m,i)=>{let e=WXC[m.id];if(!e||Date.now()-e.t>36e5)try{e=await wxGet(m)}catch(x){}const el=$('#cmpw'+i);if(!el||N!==cmpT)return;const x=e&&e.d.find(d=>d.d===dm);if(!x){el.innerHTML='<span class="sub">Météo indisponible</span>';return}
+    const k=wxKind(x),f=wxFlags(x);el.innerHTML=`<svg viewBox="0 0 24 24" class="mto-wi ${k}" aria-hidden="true">${WXI[k]}</svg><span>${WXK[k]}</span><br><b>${x.lo===x.hi?deg(x.lo):deg(x.lo)+' / '+deg(x.hi)}</b><br><span>Vent ${x.v} km/h</span>${f.map(y=>`<br><span class="cmpf">${y[1]}</span>`).join('')}`})}
+
 // ================= MON ANNÉE EN MONTAGNE =================
 let anY='',anF='p',anU='';
 const anYears=()=>[...new Set([...Object.values(CK.p),...Object.values(CK.t),...Object.values(CK.v),...TRACKS.map(t=>t.d)].map(d=>String(d).slice(0,4)))].sort().reverse();
@@ -3939,6 +3983,7 @@ function route(){a11yRoute();
   if(!route.done){route.done=1;if(!location.hash||location.hash==='#'){history.replaceState(null,'','#accueil')}}
   const h=location.hash.slice(1);route.av=route.h;route.h=h;tw=null;stopFly();mobRoute(h);
   if(PG[h]){document.body.classList.remove('map');crumbs([[({liste:'Tableau des sommets',rando:'Randonnées',voies:'Escalade',glace:'État de la glace',carnet:'Mon carnet',legal:'Mentions légales',compte:'Mon compte',admin:'Administration',amis:'Amis',contact:'Nous joindre',fds:'Fin de semaine',annee:'Mon année'})[h]]]);rebuild=null;try{const q=PG[h]();if(q&&q.catch)q.catch(e=>pgErr(h,e))}catch(e){pgErr(h,e)}return}
+  if(/^comparer(-|$)/.test(h)){document.body.classList.remove('map');crumbs([['Sommets','liste'],['Comparer']]);rebuild=null;showCmp(h).catch(e=>pgErr(h,e));return}
   if(h.startsWith('vue-')){const m=M.find(x=>'vue-'+x.id===h);if(m){document.body.classList.remove('map');crumbs([[m.n,'m-'+m.id],['Vue du sommet']]);rebuild=null;showVue(m).catch(e=>pgErr(h,e));return}}
   document.body.classList.remove('pg');
   if(h.startsWith('defi-')){const d=DEFIS.find(x=>'defi-'+x.k===h);if(d){enterMap();crumbs([['Défis','carnet'],[d.n]]);showDefi(d).catch(err);return}}
