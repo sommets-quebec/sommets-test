@@ -1,5 +1,5 @@
 // Service worker : le site et les sommets déjà ouverts restent disponibles sans réseau.
-const V='test-sommets-app-v86',D='test-sommets-data-v1';
+const V='test-sommets-app-v87',D='test-sommets-data-v1';
 const CORE=['./','index.html',/*URGENCE*/'urgence.html',/*FIN URGENCE*/'manifest.json','icon-192.png','icon-512.png','firebase-config.js','data/tiles/manifest.json','data/trails.json','vendor/three/three.min.js','vendor/three/controls/OrbitControls.js','vendor/three/lines/LineSegmentsGeometry.js','vendor/three/lines/LineGeometry.js','vendor/three/lines/LineMaterial.js','vendor/three/lines/LineSegments2.js','vendor/three/lines/Line2.js'];
 // fiches corrigées : seules les copies hors ligne plus vieilles que la correction sont effacées, les autres restent disponibles sans réseau
 const OLD=[[Date.UTC(2026,11,22),/\/data\/(m|x|sat)\/(cygnes|acropole|massif|tremblant|gosford|sthilaire|grandfonds|hibou|dome|elie|grandmorne|shefford|valin|royal|roan|raoul|palissades|albert|andante|champlain|chauve|dominant|empeche|epaule|ernestlaforce|eternite|grosbras|jcartier|megantic|orford|richardson|stbruno|steanneperce|table|xalibu)(_r)?\.(json|jpg)$/],
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
     e.respondWith(caches.open(V).then(async c=>{const hit=await c.match('urgence.html');const net=fetch(r).then(res=>{if(res.ok)return c.put('urgence.html',res.clone()).then(()=>res);return res});if(hit){e.waitUntil(net.catch(()=>{}));return hit}return net}));return}
 /*FIN URGENCE*/  const cdn=/(^|\.)cdnjs\.cloudflare\.com$|(^|\.)cdn\.jsdelivr\.net$|^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   const data=u.origin===self.location.origin&&u.pathname.includes('/data/');
-  if(data&&/\/data\/(trails|meta)\.json$/.test(u.pathname)){ // index des sentiers : réseau d'abord, pour voir les nouveaux sommets
+  if(data&&/\/data\/(trails|meta|traces)\.json$/.test(u.pathname)){ // index des sentiers : réseau d'abord, pour voir les nouveaux sommets
     e.respondWith(caches.open(D).then(c=>fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>c.match(r))));return}
   if(cdn||data){ // réponse du cache tout de suite, mise à jour en arrière-plan
     e.respondWith(caches.open(D).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}).catch(()=>hit);return hit||net}));return}

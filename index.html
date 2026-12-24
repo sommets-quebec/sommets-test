@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-o/tHSJlGy9TGdNOscB8h8Fa6i/YAECE9x0k5lhQ8dBQ=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-94fmVm1PfbORVOq/UgfxD9r00j6pPfAIAjYNjvoCfo8=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -446,6 +446,14 @@ body.cine #panel,body.cine #ptog,body.cine #ctrl,body.cine #zoomb,body.cine #att
 #panel,#ptog,#ctrl,#zoomb,#attr,#labels,#top{transition:opacity .8s}
 body.cine #tabs,body.cine #fab,body.cine #fLoc,body.cine #fHome{opacity:0;pointer-events:none}
 .accleg{max-width:640px;margin:28px 0 10px;padding-top:16px;border-top:1px solid var(--line)}.accleg h2{font-size:18px;margin:0 0 8px}
+/* tous les tracés : fiche des randonnées touchées sur la carte */
+#trc{position:fixed;left:424px;bottom:44px;width:min(400px,calc(100% - 500px));z-index:7;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px #0003;padding:8px 10px 6px;max-height:min(340px,50vh);overflow-y:auto}
+#panel.hid~#trc{left:14px}
+#trc[hidden],body:not(.map) #trc,body.cine #trc,body.mob.sfull #trc,body.mob.ctrl #trc{display:none}
+#trc .th{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);padding-left:6px}
+#trc .th button{border:0;background:none;width:44px;height:36px;cursor:pointer;color:var(--mute);font-size:16px}
+#trc .row:last-child{border-bottom:0}#trc .row{min-height:52px}
+body.mob #trc{left:8px;right:8px;width:auto;bottom:calc(var(--tabh) + var(--sheet,0px) + 8px);max-height:38vh}
 /* téléphone : liens-boutons faciles à toucher (44 px) sans écarter les lignes */
 body.mob :is(#page,#wel,#panel,#home) .lglink{padding:12px 2px;margin:-12px -2px}body.mob #page details>summary{min-height:44px;align-content:center}
 /* ======== SAC ET PLAN DE SORTIE ======== */
@@ -1112,6 +1120,7 @@ body.mob .hqa button.o{flex-direction:column;gap:6px;min-height:78px;padding:10p
   <div class="fonds" role="group" aria-label="Fond de carte"><button id="mRel" aria-pressed="true"><i class="th th-topo" aria-hidden="true"></i><span>Topo</span></button><button id="mSat" aria-pressed="false"><i class="th th-sat" aria-hidden="true"></i><span>Satellite</span></button></div></section>
  <section class="cs"><h3>Afficher sur la carte</h3>
   <button class="lrow" id="lPoi" aria-pressed="true"><span class="ic" aria-hidden="true">P</span><span class="tx"><b>Repères</b><small>Stationnements, refuges, belvédères, chutes</small></span><span class="sw" aria-hidden="true"></span></button>
+  <button class="lrow" id="lTra" aria-pressed="true"><span class="ic" aria-hidden="true">〰</span><span class="tx"><b>Tous les tracés</b><small>En zoomant, les randonnées de toutes les montagnes</small></span><span class="sw" aria-hidden="true"></span></button>
   <button class="lrow" id="lSlope" aria-pressed="false"><span class="ic" aria-hidden="true">◢</span><span class="tx"><b>Pente des sentiers</b><small>Colore chaque sentier selon sa raideur</small></span><span class="sw" aria-hidden="true"></span></button>
   <button class="lrow" id="lWin" aria-pressed="false"><span class="ic" aria-hidden="true"><i class="sg sg-snow"></i></span><span class="tx"><b>Pistes d'hiver</b><small>Ski de fond, raquette, ski de montagne</small></span><span class="sw" aria-hidden="true"></span></button></section>
  <section class="cs"><h3>Vue 3D</h3>
@@ -1132,7 +1141,8 @@ body.mob .hqa button.o{flex-direction:column;gap:6px;min-height:78px;padding:10p
 
 <div id="ann" role="status" hidden><span></span><button aria-label="Fermer l'annonce"><i class="sg sg-x" aria-hidden="true"></i></button></div>
 <div id="readout"></div>
-<div id="zoomb" role="region" aria-label="Zoom et position"><button id="zIn" aria-label="Zoomer" title="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 5v14M5 12h14'/></svg></button><button id="zOut" aria-label="Dézoomer" title="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14'/></svg></button><button id="zLive" aria-label="Suivre ma position en direct" title="Ma position en direct" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/><circle cx='12' cy='12' r='6.5'/><circle cx='12' cy='12' r='2.2' fill='currentColor'/></svg></button><button id="zComp" class="dsk" aria-label="Orienter au nord" title="Boussole : orienter au nord"><svg viewBox="0 0 44 44" style="width:28px;height:28px;stroke:none" aria-hidden="true"><g id="zneedle"><path d="M22 6 L27 22 L17 22Z" fill="var(--acc)"/><path d="M22 38 L27 22 L17 22Z" fill="currentColor" opacity=".45"/></g></svg></button><button id="reset" class="dsk" aria-label="Recentrer la vue" title="Recentrer la vue (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 12a8 8 0 1 0 2.4-5.7'/><path d='M4 4v4h4'/></svg></button><button id="fs" class="dsk" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/></svg></button></div><button id="zLay" aria-label="Réglages : couches et vue de la carte" title="Couches et réglages (relief, satellite, soleil, repères…)" aria-expanded="false" aria-controls="ctrl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='m12 3 9 5-9 5-9-5Z'/><path d='m3 13 9 5 9-5'/></svg><span>Réglages</span></button><div id="live" hidden role="status" aria-live="polite"><div class="lv-main"></div><div class="lv-acts"></div><!--URGENCE--><a class="lv-urg" href="urgence.html">Urgence : ma position pour le 911 ›</a><!--/URGENCE--><button class="lv-x" aria-label="Arrêter le suivi"><i class="sg sg-x" aria-hidden="true"></i></button></div>
+<div id="zoomb" role="region" aria-label="Zoom et position"><button id="zIn" aria-label="Zoomer" title="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 5v14M5 12h14'/></svg></button><button id="zOut" aria-label="Dézoomer" title="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14'/></svg></button><button id="zLive" aria-label="Suivre ma position en direct" title="Ma position en direct" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/><circle cx='12' cy='12' r='6.5'/><circle cx='12' cy='12' r='2.2' fill='currentColor'/></svg></button><button id="zTra" aria-label="Tous les tracés" title="Tous les tracés : afficher les randonnées sur la carte" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='5.5' cy='18.5' r='2.2'/><circle cx='18.5' cy='5.5' r='2.2'/><path d='M7.7 18.5H15a3.3 3.3 0 0 0 0-6.5H9a3.3 3.3 0 0 1 0-6.5h7.3'/></svg></button><button id="zComp" class="dsk" aria-label="Orienter au nord" title="Boussole : orienter au nord"><svg viewBox="0 0 44 44" style="width:28px;height:28px;stroke:none" aria-hidden="true"><g id="zneedle"><path d="M22 6 L27 22 L17 22Z" fill="var(--acc)"/><path d="M22 38 L27 22 L17 22Z" fill="currentColor" opacity=".45"/></g></svg></button><button id="reset" class="dsk" aria-label="Recentrer la vue" title="Recentrer la vue (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 12a8 8 0 1 0 2.4-5.7'/><path d='M4 4v4h4'/></svg></button><button id="fs" class="dsk" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/></svg></button></div><button id="zLay" aria-label="Réglages : couches et vue de la carte" title="Couches et réglages (relief, satellite, soleil, repères…)" aria-expanded="false" aria-controls="ctrl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='m12 3 9 5-9 5-9-5Z'/><path d='m3 13 9 5 9-5'/></svg><span>Réglages</span></button><div id="live" hidden role="status" aria-live="polite"><div class="lv-main"></div><div class="lv-acts"></div><!--URGENCE--><a class="lv-urg" href="urgence.html">Urgence : ma position pour le 911 ›</a><!--/URGENCE--><button class="lv-x" aria-label="Arrêter le suivi"><i class="sg sg-x" aria-hidden="true"></i></button></div>
+<div id="trc" role="region" aria-label="Randonnées à cet endroit" hidden></div>
 <div id="attr" role="region" aria-label="Sources des données de la carte">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a><span class="src"> · Overture · Sépaq · OpenBeta · Copernicus · <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless par EOX</a> · AWS Terrain Tiles</span><span class="srcm"> · <a href="https://s2maps.eu" target="_blank" rel="noopener">EOX</a></span> · <a href="#legal">Mentions légales</a> · <a href="#contact">Nous joindre</a></div>
 <div id="wel" role="dialog" aria-modal="true" aria-labelledby="welh" hidden><div class="box"><div class="bd">
  <button class="wx" id="welx" aria-label="Fermer"><i class="sg sg-x" aria-hidden="true"></i></button>
@@ -1916,7 +1926,7 @@ function faceNorth(){const d=cam.position.clone().sub(ctl.target),hz=Math.hypot(
 $('#comp').onclick=faceNorth;
 function nudgeRelief(d){exF=Math.max(.3,Math.min(4,Math.round((exF+d)*10)/10));$('#ex').value=exF;$('#exv').textContent='×'+exF.toFixed(1);LS.set('exF',exF);if(rebuild)rebuild()}
 addEventListener('keydown',e=>{if(e.defaultPrevented||a11yModal()||e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const map=document.body.classList.contains('map');
-  if(e.key==='Escape'){if(fo){stopFly();return}if(map&&PL.on){closePlanner();return}if(map&&trailOpen>=0){$('#tback').click();return}if(map&&location.hash.startsWith('#m-')&&curCat){location.hash='cat-'+curCat.k;return}location.hash='';return}
+  if(e.key==='Escape'){if(fo){stopFly();return}if(map&&!$('#trc').hidden){trClose();return}if(map&&PL.on){closePlanner();return}if(map&&trailOpen>=0){$('#tback').click();return}if(map&&location.hash.startsWith('#m-')&&curCat){location.hash='cat-'+curCat.k;return}location.hash='';return}
   if(!map||!keysOn)return;const k=e.key.toLowerCase();
   if(k==='s'){if(!$('#mSat').disabled)setMode(mode==='sat'?'rel':'sat')}else if(k==='r')$('#reset').click();else if(k==='n')faceNorth();else if(e.key==='+'||e.key==='=')nudgeRelief(.2);else if(e.key==='-')nudgeRelief(-.2);else return;e.preventDefault()});
 function setMode(m){kick();mode=m;$('#mRel').setAttribute('aria-pressed',m==='rel');$('#mSat').setAttribute('aria-pressed',m==='sat');
@@ -1971,10 +1981,10 @@ function leaveMountain(){satFor=null;PL.on=false;PL.grp=null;PL.it=null;PL.r=nul
   setSat(true)}
 async function showExplore(){await mapReady();makePins();leaveMountain();curCat=null;setPins(null);
   if(!home||!document.body.dataset.ex){const [x,z]=W2(46.2,-71.4);home=mobView(x-panelOffset(900),z,900,0.75);fly(home[0].clone(),home[1].clone(),1600);document.body.dataset.ex=1}
-  else fly(home[0].clone(),home[1].clone(),1400);
+  else if(!trBack())fly(home[0].clone(),home[1].clone(),1400);
   const reg=CATS.filter(c=>c.g==='r'||c.g==='s'),alt=CATS.filter(c=>c.g==='a');
   const btn=c=>{const n=M.filter(c.f).length;return `<button class="row" data-go="cat-${c.k}"><span class="n">${esc(c.n)}</span><span class="a">${n}</span><span class="m">${esc(c.d)}</span></button>`};
-  $('#ph').innerHTML=`<h1 class="t">Explorer la carte</h1><p class="sub">${matchMedia('(max-width:760px)').matches?"Glissez un doigt pour vous déplacer, pincez pour zoomer, tournez avec deux doigts pour pivoter. Touchez un sommet pour l'ouvrir.":"Glisser pour vous déplacer, molette ou pincement pour zoomer, clic droit (ou deux doigts) pour pivoter. Cliquez sur un sommet pour l'ouvrir."}</p>`;
+  $('#ph').innerHTML=`<h1 class="t">Explorer la carte</h1><p class="sub">${matchMedia('(max-width:760px)').matches?"Glissez un doigt pour vous déplacer, pincez pour zoomer, tournez avec deux doigts pour pivoter. Touchez un sommet ou un tracé pour l'ouvrir.":"Glisser pour vous déplacer, molette ou pincement pour zoomer, clic droit (ou deux doigts) pour pivoter. Cliquez sur un sommet ou un tracé pour l'ouvrir."}</p>`;
   $('#pb').innerHTML=`<button class="row" data-go="pres"><span class="n">${I('loc')}Randonnées près de moi</span><span class="a">›</span><span class="m">Les sentiers les plus proches de votre position, en direct.</span></button><button class="row" data-go="fds"><span class="n">Où aller en fin de semaine</span><span class="a">›</span><span class="m">Des sommets proposés selon la météo et la route.</span></button><!--URGENCE--><a class="row" href="urgence.html"><span class="n">Urgence en montagne</span><span class="a">911 ›</span><span class="m">Votre position exacte à donner aux secours, même sans réseau.</span></a><!--/URGENCE--><h2 class="s">Par région</h2>${reg.map(btn).join('')}<h2 class="s">Par altitude et activité</h2>${alt.map(btn).join('')}
     <h2 class="s">Escalade</h2><button class="row" data-go="esc"><span class="n">Escalade au Québec : roche, glace et bloc</span><span class="a">3 553</span><span class="m">Toutes les voies d'OpenBeta, de Charlevoix (Gros-Bras, Hautes-Gorges) à l'Abitibi, dont 284 voies de glace et de mixte.</span></button>
     <h2 class="s">Défis</h2>${defisHtml(true)}
@@ -1984,7 +1994,7 @@ async function showExplore(){await mapReady();makePins();leaveMountain();curCat=
     ${isStandalone()?'':'<p class="note mob-only">Astuce : pour l\'avoir comme une application, ajoutez ce site à l\'écran d\'accueil (iPhone : Partager › « Sur l\'écran d\'accueil » ; Android : menu ⋮ › « Installer l\'application »).</p>'}
     <p class="note"><button class="lglink" data-go="legal">Mentions légales et conditions d'utilisation</button></p>
     <p class="note">${M.length} sommets et sites. Relief : AWS Terrain Tiles. Plus on s'éloigne, plus le relief est exagéré pour rester lisible.</p>`}
-async function showCat(c){await mapReady();makePins();if(location.hash.slice(1)!=='cat-'+c.k)return;leaveMountain();curCat=c;const list=M.filter(c.f);setPins(list);renderPanelCat(c,list);frameList(list,c.k==='glace'?200:80)}
+async function showCat(c){await mapReady();makePins();if(location.hash.slice(1)!=='cat-'+c.k)return;leaveMountain();curCat=c;const list=M.filter(c.f);setPins(list);renderPanelCat(c,list);if(!trBack())frameList(list,c.k==='glace'?200:80)}
 function renderPanelCat(c,list){
   $('#ph').innerHTML=`<button class="back" data-go="">← Toute la carte</button><h1 class="t">${esc(c.n)}</h1><p class="sub">${esc(c.d)}</p>`;
   const L=list.slice().sort((a,b)=>(b.alt||b.dem)-(a.alt||a.dem));
@@ -2741,7 +2751,67 @@ function gpxPts(pts,name){const c=Math.cos(curD.lat*D2R);let o='';for(const v of
 function toast(t){let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),2800)}
 // clic simple sur la carte (sans glisser)
 let pdn=null;renderer.domElement.addEventListener('pointerdown',e=>{pdn={x:e.clientX,y:e.clientY,t:performance.now(),b:e.button}});
-renderer.domElement.addEventListener('pointerup',e=>{if(!pdn)return;const mv=Math.hypot(e.clientX-pdn.x,e.clientY-pdn.y),dt=performance.now()-pdn.t,b=pdn.b;pdn=null;if(mv>6||dt>600||b!==0)return;if(PL.on)plClick(e.clientX,e.clientY)});
+renderer.domElement.addEventListener('pointerup',e=>{if(!pdn)return;const mv=Math.hypot(e.clientX-pdn.x,e.clientY-pdn.y),dt=performance.now()-pdn.t,b=pdn.b;pdn=null;if(mv>6||dt>600||b!==0)return;if(PL.on)plClick(e.clientX,e.clientY);else trTap(e.clientX,e.clientY,e.pointerType!=='mouse')});
+
+// ================= TOUS LES TRACÉS (sentiers de toutes les montagnes, en zoomant) =================
+// data/traces.json (outils-site/traces.py) : {id:[lat,lon,[[n° du sentier, tronçon, …]]]}, tronçons en mètres, chaque point par rapport au précédent.
+const TRMAX=220,TRA={on:LS.get('tra',true)!==false,data:null,st:0,t:0,by:new Map(),grp:new THREE.Group(),back:null,hl:null};world.add(TRA.grp);
+// trait de largeur fixe à l'écran, un peu rapproché de la caméra (sinon le relief simplifié le cache par endroits), absent sous le sommet ouvert
+function trMat(color,w,o={}){const m=new THREE.LineMaterial({color:new THREE.Color(color).getHex(),linewidth:w,depthTest:o.depthTest!==false,transparent:!!o.transparent});m.uniforms.hole={value:o.depthTest===false?NOHOLE:HOLE};
+  m.vertexShader=m.vertexShader.replace('varying vec2 vUv;','varying vec2 vUv;varying vec2 vXZ;').replace('gl_Position = clip;','gl_Position=clip;vXZ=(modelMatrix*vec4(position.y<.5?instanceStart:instanceEnd,1.)).xz;vec4 q=projectionMatrix*vec4(0.,0.,-clip.w*'+(o.b||'.96')+',1.);gl_Position.z=q.z/q.w*clip.w;');
+  m.fragmentShader=m.fragmentShader.replace('varying vec2 vUv;','varying vec2 vUv;varying vec2 vXZ;uniform vec4 hole;').replace('float alpha = opacity;','if(vXZ.x>hole.x&&vXZ.x<hole.z&&vXZ.y>hole.y&&vXZ.y<hole.w)discard;float alpha=opacity;');
+  m.resolution.set(innerWidth,innerHeight-56);return m}
+const trM=THREE.LineSegments2?{line:trMat(COL.h,2.4),edge:trMat('#ffffff',4.6,{b:'.97'}),hl:trMat(PAL.dd,6,{depthTest:false,transparent:true}),hle:trMat('#ffffff',10,{depthTest:false,transparent:true})}:null;
+addEventListener('resize',()=>{if(trM)for(const k in trM)trM[k].resolution.set(innerWidth,innerHeight-56)});
+// tronçons → segments de 150 m au plus (pour suivre le relief) ; own : n° du sentier de chaque segment
+function trSegs(lat,lon,T){const [X0,Z0]=W2(lat,lon),f=1/(1000*Math.cos(lat*D2R)),pos=[],own=[];
+  for(const [k,...S] of T)for(const s of S){let ax=s[0],az=s[1];for(let i=2;i+1<s.length;i+=2){const bx=ax+s[i],bz=az+s[i+1],n=Math.max(1,Math.ceil(Math.hypot(s[i],s[i+1])/150));
+    for(let j=0;j<n;j++){pos.push(X0+(ax+(bx-ax)*j/n)*f,0,Z0+(az+(bz-az)*j/n)*f,X0+(ax+(bx-ax)*(j+1)/n)*f,0,Z0+(az+(bz-az)*(j+1)/n)*f);own.push(k)}ax=bx;az=bz}}
+  return {pos:new Float32Array(pos),own}}
+const trDelta=f=>{const o=f.slice(0,2);for(let i=2;i<f.length;i++)o.push(f[i]-f[i-2]);return o};
+function trLevel(x,z){const mx=x/E+OX,my=z/E+OY;for(let L=11;L>=3;L--){const n=2**L,a=Math.floor(mx*n),b=Math.floor(my*n),q=TM.has(L,a,b)&&TM.b[`${L}/${a>>4}_${b>>4}`];if(q&&q.ready)return L}return 0}
+function trY(p,h){for(let i=0;i<p.length;i+=3)p[i+1]=Math.max(0,h(p[i],p[i+2]))/1000/Math.cos(LL(p[i],p[i+2])[0]*D2R)+.004}
+function trGeo(pos){const g=new THREE.LineSegmentsGeometry();g.setPositions(pos);return g}
+function trMake(m,q){const [x,z]=W2(m.lat,m.lon),e={m,x,z,...trSegs(q[0],q[1],q[2])};e.lv=trLevel(x,z);trY(e.pos,TM.heightAt);TRA.by.set(m.id,e);if(!e.own.length)return;
+  const g=trGeo(e.pos);e.ed=new THREE.LineSegments2(g,trM.edge);e.ln=new THREE.LineSegments2(g,trM.line);e.ed.renderOrder=4;e.ln.renderOrder=5;for(const o of [e.ed,e.ln]){o.frustumCulled=false;TRA.grp.add(o)}}
+function trLoad(){if(TRA.st===1||performance.now()<TRA.t)return;TRA.st=1;Promise.all([fetch('data/traces.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),trailsIdx()]).then(([j])=>{TRA.data=j;TRA.st=2;kick(2000)}).catch(()=>{TRA.st=0;TRA.t=performance.now()+15000})}
+// montagne ajoutée depuis le dernier passage de traces.py : on lit ses propres sentiers
+function trOther(m){TRA.data[m.id]=[m.lat,m.lon,[]];fetch(`data/m/${m.id}_r.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(R=>{TRA.data[m.id]=[m.lat,m.lon,R.t.map((t,k)=>t.c==='trail'&&!/priv[ée]|fermée?\b/i.test(t.n)?[k,...t.s.map(trDelta)]:null).filter(Boolean)];TRA.by.delete(m.id);kick()}).catch(()=>{})}
+const trShown=()=>TRA.on&&!!trM&&!HFX.on&&!CINE&&!/^#esc/.test(location.hash);
+function trStep(){const d=camDist(),on=trShown()&&d<TRMAX;TRA.grp.visible=on;if(!on){if(!$('#trc').hidden&&d>TRMAX*1.2)trClose();return}
+  if(TRA.st!==2){if(!tw)trLoad();return}
+  trM.line.linewidth=d<60?2.6:d<130?2:1.5;trM.edge.linewidth=trM.line.linewidth+1.6;const sat=mode==='sat',t0=performance.now(),R=d*1.8+15,cx=ctl.target.x,cz=ctl.target.z;trM.line.color.set(cur?PAL.l:COL.h);let more=false;
+  for(const m of M){if(PRIVE.has(m.id))continue;if(!m._xz)m._xz=W2(m.lat,m.lon);const near=Math.hypot(m._xz[0]-cx,m._xz[1]-cz)<R;let e=TRA.by.get(m.id);
+    if(near&&!e){if(!TRA.data[m.id])trOther(m);if(performance.now()-t0>4){more=true;continue}trMake(m,TRA.data[m.id]);e=TRA.by.get(m.id);more=true}
+    if(!e||!e.ln)continue;e.ln.visible=near;e.ed.visible=near&&sat&&!cur;
+    if(near&&e.lv<11&&pinT%15===0){const L=trLevel(e.x,e.z);if(L>e.lv){e.lv=L;trY(e.pos,TM.heightAt);const b=e.ln.geometry.attributes.instanceStart.data;b.array.set(e.pos);b.needsUpdate=true}}}
+  if(more)kick(300)}
+// --- randonnées sous le doigt : les plus proches à l'écran, sans celles cachées derrière une crête ---
+function trAt(cx,cy,rad){const P=probe(cx,cy);if(!P)return [];const w=innerWidth,h=innerHeight-56,x=cx,y=cy-56,best=new Map(),far=cam.position.distanceTo(tv.set(P[0],P[2],P[1]))*1.05+.05;
+  const scan=(m,pos,own)=>{const a=new THREE.Vector3(),b=new THREE.Vector3(),sy=world.scale.y,pr=v=>{v.y*=sy;const f=v.distanceTo(cam.position);v.project(cam);const z=v.z;v.set((v.x+1)/2*w,(1-v.y)/2*h,f);return z<1};
+    for(let i=0,o=0;i<pos.length;i+=6,o++){if(PATCH&&m!==cur&&PATCH.inside(pos[i],pos[i+2]))continue;if(!pr(a.set(pos[i],pos[i+1],pos[i+2]))||!pr(b.set(pos[i+3],pos[i+4],pos[i+5]))||Math.min(a.z,b.z)>far)continue;
+      const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy,u=L?Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/L)):0,q=Math.hypot(a.x+u*dx-x,a.y+u*dy-y);if(q>rad)continue;const k=m.id+'/'+own[o],c=best.get(k);if(!c||q<c.q)best.set(k,{m,i:own[o],q})}};
+  if(TRA.grp.visible)for(const e of TRA.by.values())if(e.ln&&e.ln.visible&&e.m!==cur&&Math.hypot(e.x-P[0],e.z-P[1])<14)scan(e.m,e.pos,e.own);
+  if(cur&&curR){const e=trCur();scan(cur,e.pos,e.own)}
+  return [...best.values()].sort((a,b)=>a.q-b.q)}
+// sentiers du sommet ouvert : son propre fichier et son relief détaillé
+function trCur(){if(TRA.cur&&TRA.cur.m===cur)return TRA.cur;const e=trSegs(curD.lat,curD.lon,curR.t.map((t,k)=>t.c==='trail'?[k,...t.s.map(trDelta)]:null).filter(Boolean));trY(e.pos,groundM);e.m=cur;return TRA.cur=e}
+function trHl(o){if(TRA.hl){for(const x of TRA.hl)world.remove(x);TRA.hl[0].geometry.dispose();TRA.hl=null;kick()}if(!o||!trM)return;const e=o.m===cur?trCur():TRA.by.get(o.m.id);if(!e)return;const p=[];e.own.forEach((k,j)=>{if(k===o.i)for(let q=0;q<6;q++)p.push(e.pos[j*6+q])});if(!p.length)return;
+  const g=trGeo(p);TRA.hl=[trM.hle,trM.hl].map((mt,i)=>{const l=new THREE.LineSegments2(g,mt);l.renderOrder=21+i;l.frustumCulled=false;world.add(l);return l});kick()}
+function trClose(){const c=$('#trc');if(!c.hidden){c.hidden=true;c.innerHTML=''}trHl(null)}
+async function trCard(L){const T0=await trailsIdx();L=L.map(o=>({...o,t:T0.find(t=>t.id===o.m.id&&t.i===o.i)})).filter(o=>o.t);
+  const vu=new Set();L=L.filter(o=>{const k=norm(o.t.n);if(vu.has(k))return false;vu.add(k);return true}).slice(0,6);if(!L.length){trClose();return}
+  const c=$('#trc');c.innerHTML=`<div class="th"><span>${L.length>1?'Randonnées à cet endroit':'Randonnée'}</span><button aria-label="Fermer"><i class="sg sg-x" aria-hidden="true"></i></button></div>`+L.map(({t,m})=>`<button class="row"><span class="n">${esc(t.n)}</span><span class="a">›</span><span class="m"><span>${esc(m.n)}</span><span>${t.km.toLocaleString('fr-CA')} km · +${fmt(t.up)} m</span>${difPill(...diff(t))}</span></button>`).join('');
+  c.hidden=false;c.scrollTop=0;trHl(L[0]);c.querySelector('.th button').onclick=trClose;a11yAnnounce(L.map(o=>o.t.n).join(', '));
+  c.querySelectorAll('.row').forEach((b,j)=>{const o=L[j];b.onmouseenter=b.onfocus=()=>trHl(o);b.onclick=()=>{const h=location.hash.slice(1);if(!cur)TRA.back={h,p:cam.position.clone(),t:ctl.target.clone()};const go=`m-${o.m.id}/t-${o.i}`;trClose();if(h===go)pick(o.i,true);else location.hash=go}})}
+function trBack(){const b=TRA.back;if(!b||b.h!==location.hash.slice(1))return false;TRA.back=null;home=[b.p,b.t];fly(b.p.clone(),b.t.clone(),1400);return true}
+addEventListener('hashchange',trClose);
+const trFree=()=>!PL.on&&!pickMe&&!CINE&&!fo&&!HFX.on&&!document.body.classList.contains('fxlock');
+function trTap(cx,cy,touch){if(!trFree()||!TRA.grp.visible&&!cur)return;const L=trAt(cx,cy,touch?20:9);if(L.length)trCard(L).catch(()=>{});else trClose()}
+{let t=0;renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||performance.now()-t<90)return;t=performance.now();renderer.domElement.style.cursor=trFree()&&(TRA.grp.visible||cur)&&trAt(e.clientX,e.clientY,9).length?'pointer':''})}
+function trBtn(){for(const i of ['#zTra','#lTra'])$(i).setAttribute('aria-pressed',TRA.on)}trBtn();
+$('#zTra').onclick=$('#lTra').onclick=()=>{TRA.on=!TRA.on;LS.set('tra',TRA.on);trBtn();if(!TRA.on)trClose();kick();
+  toast(!TRA.on?'Tracés masqués.':camDist()<TRMAX?'Tracés affichés. Touchez un tracé pour voir la randonnée.':'Tracés affichés. Zoomez sur une région pour les voir.')};
 
 // ================= MES TRACES GPX (importées) =================
 const loadTracks=()=>LS.get('tracks',[]).map(cleanTrack).filter(Boolean);
@@ -2961,7 +3031,7 @@ function peekPx(){const t=$('#ph .t'),p=$('#panel');if(!t||!p.offsetHeight)retur
 function sheetPx(st){const H=availH();return st==='peek'?Math.round(Math.min(peekPx(),H*0.45)):st==='full'?H-6:Math.round(Math.min(H-6,Math.max(H*0.5,halfMin())))}
 function halfMin(){const ph=$('#ph'),g=$('#grab');return (ph?ph.offsetHeight:0)+(g?g.offsetHeight:0)+88}   // à mi-hauteur, l'en-tête du panneau tient en entier et laisse voir le début du contenu
 if(window.ResizeObserver)new ResizeObserver(()=>{if(MOB&&SHEET==='half'&&!$('#panel').classList.contains('drag'))setSheet('half')}).observe($('#ph'));   // l'en-tête change de taille (contenu chargé) : on réajuste
-function setSheet(st){SHEET=st;document.body.classList.toggle('sfull',st==='full');if(!MOB)return;const vis=availH()-sheetPx(st);document.body.classList.toggle('stight',vis<256);document.body.classList.toggle('svtight',vis<172);document.body.classList.toggle('sxtight',vis<116);document.documentElement.style.setProperty('--sheet',sheetPx(st)+'px');$('#panel').dataset.sheet=st}
+function setSheet(st){SHEET=st;document.body.classList.toggle('sfull',st==='full');if(!MOB)return;const vis=availH()-sheetPx(st);document.body.classList.toggle('stight',vis<300);document.body.classList.toggle('svtight',vis<216);document.body.classList.toggle('sxtight',vis<116);document.documentElement.style.setProperty('--sheet',sheetPx(st)+'px');$('#panel').dataset.sheet=st}
 // glisser la poignée (ou l'en-tête) pour monter / descendre le panneau
 {let y0=0,h0=0,moved=false,on=false,t0=0;
  const start=e=>{if(!MOB)return;if(e.target.closest('button,a,input,select,textarea,label,summary'))return;on=true;moved=false;y0=e.clientY;h0=$('#panel').offsetHeight;t0=performance.now();$('#panel').classList.add('drag');try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}};
@@ -4429,7 +4499,7 @@ function loop(now){requestAnimationFrame(loop);if(REC)return;if(!(document.body.
   const busy=tw||fo||CINE||TM.loading>0||TM.q.length>0||satLoading>0;
   if(!busy&&now>HOT){if(!(LIVE.on&&now-liveT>250))return;liveT=now}
   frameTick();mobOffset();updTiles();
-  if(!HFX.on&&++pinT%10===0)updPins();if(pinT%45===0&&TRK.children.length)trackHeights();renderer.render(scene,cam);if(HFX.on){fxRegionsPlace();return}if(moved||LBLD||now-LBLT>250)placeLabels();
+  if(!HFX.on&&++pinT%10===0)updPins();if(pinT%45===0&&TRK.children.length)trackHeights();trStep();renderer.render(scene,cam);if(HFX.on){fxRegionsPlace();return}if(moved||LBLD||now-LBLT>250)placeLabels();
   const rot=`rotate(${(-heading()*180/Math.PI).toFixed(1)} 22 22)`;needle.setAttribute('transform',rot);fneedle.setAttribute('transform',rot);zneedle.setAttribute('transform',rot)}
 // préchauffage des shaders : les programmes du relief (tuiles et sommet), des sentiers et des lignes sont compilés un à un dans les moments libres,
 // pendant que l'accueil est affiché ; sinon leur compilation fige l'image où la 3D apparaît (≈ 270 ms sur certaines cartes graphiques)
