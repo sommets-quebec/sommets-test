@@ -12,6 +12,7 @@ Voir la page « Mentions légales » du site pour les conditions d'utilisation, 
 - three.js r128 (`vendor/three/`) : © les auteurs de three.js, licence MIT (voir `vendor/three/LICENSE`), hébergé sur le site pour ne dépendre d'aucun serveur externe.
 - Limites des régions (`data/regions.json`) : régions administratives du Québec d'OpenStreetMap (© contributeurs OpenStreetMap, ODbL), provinces et États de Natural Earth (domaine public), simplifiées.
 - Relief : AWS Terrain Tiles (Mapzen). 3DEP, SRTM et GMTED2010 : U.S. Geological Survey. Canada : contient de l'information visée par la Licence du gouvernement ouvert – Canada. ETOPO1 : NOAA. ArcticDEM : images de DigitalGlobe, Inc., financé par la National Science Foundation (1043681, 1559691, 1542736).
+- Fiches des 137 montagnes ajoutées le 24 décembre 2026 : faits tirés des pages officielles des gestionnaires et de quelques autres pages, toutes nommées dans `docs/sources-montagnes.md`.
 - Images satellite : contient des données Copernicus Sentinel-2 modifiées (ESA).
 - Fond satellite de la carte générale : Sentinel-2 cloudless – https://s2maps.eu par EOX IT Services GmbH (contient des données Copernicus Sentinel modifiées 2016), CC BY 4.0, chargé directement par le navigateur.
 - Météo au sommet et températures pour l'estimation de la glace : Open-Meteo.com (CC BY 4.0, usage non commercial), appelé directement par le navigateur. La page « Où aller en fin de semaine » envoie les coordonnées des sommets proposés, jamais la position du visiteur.
