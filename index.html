@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-OUv8zR1ZShfgEHuBTAIDP6c9UHZavXsI7duBM/Zx+R0=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-wxb7KBdzQf8dML4E3sOAFjURtL7Y9r6xTo08QC8eXvw=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -353,7 +353,7 @@ body.map #zoomb{display:flex}
 body.mob #zoomb{right:10px;top:calc(66px + env(safe-area-inset-top) + 108px);border-radius:22px}
 body.mob #fHome{display:none}
 body.mob #live{padding:8px 34px 8px 12px;font-size:13px}body.mob #live .lv-main .big b{font-size:17px}
-body.mob.sfull #zoomb{display:none}
+body.mob.sfull #zoomb{display:none}body.mob.stight #zIn,body.mob.stight #zOut{display:none}body.mob.svtight #zoomb,body.mob.sxtight #fab{display:none!important}
 body.mob #zoomb button{width:44px;height:44px}
 body.mob #fLoc{display:none}
 .lb.live{background:transparent;border:0;box-shadow:none;padding:0;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
@@ -976,7 +976,7 @@ body.mob .acts>*{flex:1 1 auto}.sub .diff{margin-left:5px;vertical-align:-1px}
 .rt .g .topt{color:var(--acc-t);font-weight:600}.bcl{color:var(--mute);font-size:13px;margin-right:4px}
 /* raccourcis et tri de « Trouver une randonnée » */
 .rch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.rch button{border:0;border-radius:99px;min-height:40px;padding:8px 16px;background:var(--btn);color:var(--ink);font:600 15px/1.2 Barlow,sans-serif;cursor:pointer}.rch button:hover{background:var(--btnh)}.rch button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
-body.mob .rch button{min-height:44px;padding:8px 14px}
+body.mob .rch button{min-height:44px;padding:8px 14px}body.mob .rch[aria-label]:not(.saco .rch){flex-wrap:nowrap;overflow-x:auto;margin:12px -16px;padding:2px 34px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}body.mob .rch::-webkit-scrollbar{display:none}body.mob .rch:not(.saco .rch) button{flex:none}
 .rbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:10px 0}.rbar p{margin:0}.rbar label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 /* liens vers les pages de montagnes (accueil) */
 #but .breg{margin-top:44px}#but .breg p{display:flex;flex-wrap:wrap;gap:2px 22px;max-width:none}#but .breg a{display:inline-flex;align-items:center;min-height:40px;color:var(--lnk);font-weight:600;text-underline-offset:.16em}
@@ -2942,7 +2942,7 @@ function peekPx(){const t=$('#ph .t'),p=$('#panel');if(!t||!p.offsetHeight)retur
 function sheetPx(st){const H=availH();return st==='peek'?Math.round(Math.min(peekPx(),H*0.45)):st==='full'?H-6:Math.round(Math.min(H-6,Math.max(H*0.5,halfMin())))}
 function halfMin(){const ph=$('#ph'),g=$('#grab');return (ph?ph.offsetHeight:0)+(g?g.offsetHeight:0)+88}   // à mi-hauteur, l'en-tête du panneau tient en entier et laisse voir le début du contenu
 if(window.ResizeObserver)new ResizeObserver(()=>{if(MOB&&SHEET==='half'&&!$('#panel').classList.contains('drag'))setSheet('half')}).observe($('#ph'));   // l'en-tête change de taille (contenu chargé) : on réajuste
-function setSheet(st){SHEET=st;document.body.classList.toggle('sfull',st==='full');if(!MOB)return;document.documentElement.style.setProperty('--sheet',sheetPx(st)+'px');$('#panel').dataset.sheet=st}
+function setSheet(st){SHEET=st;document.body.classList.toggle('sfull',st==='full');if(!MOB)return;const vis=availH()-sheetPx(st);document.body.classList.toggle('stight',vis<256);document.body.classList.toggle('svtight',vis<172);document.body.classList.toggle('sxtight',vis<116);document.documentElement.style.setProperty('--sheet',sheetPx(st)+'px');$('#panel').dataset.sheet=st}
 // glisser la poignée (ou l'en-tête) pour monter / descendre le panneau
 {let y0=0,h0=0,moved=false,on=false,t0=0;
  const start=e=>{if(!MOB)return;if(e.target.closest('button,a,input,select,textarea,label,summary'))return;on=true;moved=false;y0=e.clientY;h0=$('#panel').offsetHeight;t0=performance.now();$('#panel').classList.add('drag');try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}};
