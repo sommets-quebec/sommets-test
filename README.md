@@ -23,6 +23,6 @@ Voir la page « Mentions légales » du site pour les conditions d'utilisation, 
 
 ## Licences des fichiers de données redistribués
 - `data/trails.json`, `data/traces.json`, `data/m/*_r.json`, `data/x/*.json`, `data/meta.json` : dérivés d'OpenStreetMap, **ODbL 1.0** (© contributeurs OpenStreetMap).
-- `data/climb.json` et les voies dans `data/m/*_r.json` : dérivés d'OpenBeta, **CC0 1.0**. Dix-neuf cotations de glace (faits isolés) viennent d'articles de Gripped et d'Elevation Outdoors ; l'adresse de l'article accompagne chaque voie.
+- `data/climb.json` et les voies dans `data/m/*_r.json` : dérivés d'OpenBeta, **CC0 1.0**. Une vingtaine de cotations et 45 classiques de glace du nord-est des États-Unis (nom, cotation, longueur : faits isolés) viennent de Gripped, Elevation Outdoors, Outdoor Research, goEast (EMS), Adirondack Explorer, Adventure Spirit Guides, NEice et Acadia Mountain Guides ; l'adresse de la page accompagne chaque voie.
 - `data/tiles/`, `data/m/*.json` (relief) : AWS Terrain Tiles (sources publiques). `data/sat/` : contient des données Copernicus Sentinel-2 modifiées.
 - `fonts/` : polices Barlow et Barlow Condensed (fichiers @fontsource), SIL Open Font License 1.1 (voir `fonts/Barlow-OFL.txt`).
