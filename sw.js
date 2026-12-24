@@ -1,10 +1,10 @@
 // Service worker : le site et les sommets déjà ouverts restent disponibles sans réseau.
-const V='test-sommets-app-v92',D='test-sommets-data-v1';
+const V='test-sommets-app-v93',D='test-sommets-data-v1';
 const CORE=['./','index.html',/*URGENCE*/'urgence.html',/*FIN URGENCE*/'manifest.json','icon-192.png','icon-512.png','firebase-config.js','data/tiles/manifest.json','data/trails.json','vendor/three/three.min.js','vendor/three/controls/OrbitControls.js','vendor/three/lines/LineSegmentsGeometry.js','vendor/three/lines/LineGeometry.js','vendor/three/lines/LineMaterial.js','vendor/three/lines/LineSegments2.js','vendor/three/lines/Line2.js'];
 // fiches corrigées : seules les copies hors ligne plus vieilles que la correction sont effacées, les autres restent disponibles sans réseau
 const OLD=[[Date.UTC(2026,11,22),/\/data\/(m|x|sat)\/(cygnes|acropole|massif|tremblant|gosford|sthilaire|grandfonds|hibou|dome|elie|grandmorne|shefford|valin|royal|roan|raoul|palissades|albert|andante|champlain|chauve|dominant|empeche|epaule|ernestlaforce|eternite|grosbras|jcartier|megantic|orford|richardson|stbruno|steanneperce|table|xalibu)(_r)?\.(json|jpg)$/],
   [Date.UTC(2026,11,24,12),/\/data\/(m|sat)\/diberville\.(json|jpg)$/],
- [Date.UTC(2026,11,24,12),/\/data\/(climb|m\/(septcotes|acropole|pinacle|montmorency)_r)\.json$/]];
+ [Date.UTC(2026,11,25,6),/\/data\/(climb|m\/(septcotes|acropole|pinacle|montmorency)_r)\.json$/]];
 const perime=(r,h)=>OLD.some(([d,x])=>x.test(r.url)&&!(Date.parse(h&&h.headers.get('date'))>=d));
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('test-')&&k!==V&&k!==D).map(k=>caches.delete(k)))).then(()=>caches.open(D)).then(c=>c.keys().then(q=>Promise.all(q.filter(r=>OLD.some(o=>o[1].test(r.url))).map(r=>c.match(r).then(h=>perime(r,h)&&c.delete(r)))))).then(()=>self.clients.claim()))});
