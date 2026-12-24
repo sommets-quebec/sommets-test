@@ -22,7 +22,7 @@ Voir la page « Mentions légales » du site pour les conditions d'utilisation, 
 - Sentiers et difficultés de la Sépaq : « Sentiers estivaux » et « Sentiers hivernaux », Données Québec, CC BY 4.0, simplifiés par le site.
 
 ## Licences des fichiers de données redistribués
-- `data/trails.json`, `data/m/*_r.json`, `data/x/*.json`, `data/meta.json` : dérivés d'OpenStreetMap, **ODbL 1.0** (© contributeurs OpenStreetMap).
+- `data/trails.json`, `data/traces.json`, `data/m/*_r.json`, `data/x/*.json`, `data/meta.json` : dérivés d'OpenStreetMap, **ODbL 1.0** (© contributeurs OpenStreetMap).
 - `data/climb.json` et les voies dans `data/m/*_r.json` : dérivés d'OpenBeta, **CC0 1.0**.
 - `data/tiles/`, `data/m/*.json` (relief) : AWS Terrain Tiles (sources publiques). `data/sat/` : contient des données Copernicus Sentinel-2 modifiées.
 - `fonts/` : polices Barlow et Barlow Condensed (fichiers @fontsource), SIL Open Font License 1.1 (voir `fonts/Barlow-OFL.txt`).
