@@ -1,0 +1,179 @@
+# Sources des montagnes ajoutées le 24 décembre 2026
+
+Pages consultées pour vérifier l'accès public et écrire les fiches. Les textes du site sont écrits dans nos mots à partir de faits ; rien n'est copié de ces pages.
+Tracés et stationnements : © contributeurs OpenStreetMap (ODbL), par Overture Maps. Relief : AWS Terrain Tiles. Images : contient des données Copernicus Sentinel-2 modifiées.
+
+## Montagnes
+
+- **Mont Alander** (MA) : <https://mass.gov/locations/mount-washington-state-forest>
+- **Mont Everett** (MA) : <https://mass.gov/locations/mount-everett-state-reservation>
+- **Mont Greylock** (MA) : <https://mass.gov/locations/mount-greylock-state-reservation>
+- **Mont Holyoke** (MA) : <https://www.mass.gov/locations/skinner-state-park>
+- **Mont Tom de Holyoke** (MA) : <https://www.mass.gov/locations/mount-tom-state-reservation>
+- **Mont Wachusett** (MA) : <https://mass.gov/locations/wachusett-mountain-state-reservation>
+- **Baldpate Mountain** (ME) : <https://www.maine.gov/DACF/parksearch/PropertyGuides/PDF_GUIDE/graftonmahoosucguide.pdf>
+- **Bernard Mountain** (ME) : <https://www.nps.gov/thingstodo/hike-western-mountain-loop.htm>
+- **Big Spencer Mountain** (ME) : <https://www.mainetrailfinder.com/trails/trail/big-spencer-public-reserved-land>
+- **Champlain Mountain** (ME) : <https://www.nps.gov/thingstodo/hike-beachcroft-path.htm> · <https://nps.gov/acad/planyourvisit/hiking.htm> · <https://home.nps.gov/acad/learn/news/20260302.htm>
+- **Deasey Mountain** (ME) : <https://www.nps.gov/thingstodo/hike-to-deasey-mountain.htm>
+- **Dorr Mountain** (ME) : <https://www.nps.gov/thingstodo/hike-dorr-south-ridge-loop.htm> · <https://home.nps.gov/acad/learn/news/20260302.htm>
+- **Doubletop Mountain** (ME) : <https://www.bangordailynews.com/2025/05/30/outdoors/act-out/baxter-state-park-mountain-hikes-joam40zk0w/> · <https://baxterstatepark.org/2026/06/09/all-park-trails-are-open-for-hiking/>
+- **Little Bigelow Mountain** (ME) : <https://www.mainetrailfinder.com/trails/trail/bigelow-preserve-little-bigelow>
+- **Little Jackson Mountain** (ME) : <https://www.maine.gov/dacf/parksearch/PropertyGuides/PDF_GUIDE/mtbluetumbledownguide.pdf>
+- **Mont Blue** (ME) : <https://www.maine.gov/dacf/parksearch/PropertyGuides/PDF_GUIDE/mtbluetumbledownguide.pdf>
+- **Mont Caribou, Maine** (ME) : <https://www.fs.usda.gov/r09/whitemountain/recreation/caribou-west-mud-brook-trailhead>
+- **Mont Coe** (ME) : <https://www.bangordailynews.com/2025/05/30/outdoors/act-out/baxter-state-park-mountain-hikes-joam40zk0w/> · <https://baxterstatepark.org/2026/06/09/all-park-trails-are-open-for-hiking/>
+- **Mont Kineo** (ME) : <https://www.mainetrailfinder.com/trails/trail/mount-kineo-state-park>
+- **Mont Megunticook** (ME) : <https://www1.maine.gov/dacf/parksearch/PropertyGuides/PDF_GUIDE/CamdenHillsGuide.pdf> · <https://www.maine.gov/DACF/parks/trail_activities/camden_trail_conditions.shtml>
+- **Mont O-J-I** (ME) : <https://www.bangordailynews.com/2025/05/30/outdoors/act-out/baxter-state-park-mountain-hikes-joam40zk0w/> · <https://baxterstatepark.org/2026/06/09/all-park-trails-are-open-for-hiking/>
+- **Mont Quaggy Jo** (ME) : <https://www.maine.gov/DACF/parksearch/PropertyGuides/PDF_GUIDE/aroostookguidemap.pdf>
+- **Pemetic Mountain** (ME) : <https://www.nps.gov/thingstodo/hike-pemetic-loop.htm> · <https://nps.gov/acad/planyourvisit/hiking.htm>
+- **Penobscot Mountain** (ME) : <https://www.nps.gov/thingstodo/hike-sargent-and-penobscot-mountains-from-jph-with-island-explorer-bus.htm> · <https://nps.gov/acad/planyourvisit/hiking.htm>
+- **Pleasant Mountain** (ME) : <https://mainetrailfinder.com/print/trails/trail/pleasant-mountain-trails>
+- **Sargent Mountain** (ME) : <https://www.nps.gov/thingstodo/hike-sargent-and-penobscot-mountains-from-jph-with-island-explorer-bus.htm> · <https://nps.gov/acad/planyourvisit/hiking.htm>
+- **Schoodic Mountain** (ME) : <https://www.maine.gov/DACF/parksearch/PropertyGuides/Maps/FullSize/donnellpondmap.pdf>
+- **South Brother** (ME) : <https://www.bangordailynews.com/2025/05/30/outdoors/act-out/baxter-state-park-mountain-hikes-joam40zk0w/> · <https://baxterstatepark.org/2026/06/09/all-park-trails-are-open-for-hiking/>
+- **South Turner Mountain** (ME) : <https://www.bangordailynews.com/2025/05/30/outdoors/act-out/baxter-state-park-mountain-hikes-joam40zk0w/> · <https://baxterstatepark.org/2026/06/09/all-park-trails-are-open-for-hiking/>
+- **Speckled Mountain** (ME) : <https://www.mainetrailfinder.com/trails/trail/white-mountain-national-forest-speckled-mountain/1000>
+- **The Owl** (ME) : <https://www.bangordailynews.com/2025/05/30/outdoors/act-out/baxter-state-park-mountain-hikes-joam40zk0w/> · <https://baxterstatepark.org/2026/06/09/all-park-trails-are-open-for-hiking/>
+- **Tunk Mountain** (ME) : <https://www.maine.gov/DACF/parksearch/PropertyGuides/Maps/FullSize/donnellpondmap.pdf>
+- **Mont Bailey** (NB) : <https://www.parcsnbparks.ca/en/parks/mount-carleton-provincial-park>
+- **Mont Sugarloaf de Campbellton** (NB) : <https://www.parcsnbparks.ca/en/parks/9/sugarloaf-provincial-park>
+- **Bald Mountain (Franconia Notch)** (NH) : <https://www.trailfinder.info/trails/trail/franconia-notch-state-park-bald-mountain-artist-s-bluff>
+- **Black Cap** (NH) : <https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/green-hills-preserve/>
+- **Black Mountain (Benton)** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/black-mtn-trailhead>
+- **Hedgehog Mountain (Albany)** (NH) : <https://www.trailfinder.info/trails/trail/hedgehog-mountain>
+- **Mont Avalon** (NH) : <https://en.wikipedia.org/wiki/Mount_Avalon>
+- **Mont Belknap** (NH) : <https://en.wikipedia.org/wiki/Belknap_Mountain_State_Forest> · <https://www.dncr.nh.gov/news-and-media/mount-belknap-fire-tower-be-replaced-trail-access-limited-certain-weekdays-through>
+- **Mont Crawford** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/davis-path-trailhead> · <https://en.wikipedia.org/wiki/Mount_Crawford_(New_Hampshire>
+- **Mont Dickey** (NH) : <https://www.trailfinder.info/trails/trail/welch-dickey-loop-trail>
+- **Mont Israel** (NH) : <https://www.trailfinder.info/trails/trail/mount-israel>
+- **Mont Kearsarge (Warner)** (NH) : <https://nhstateparks.org/find-parks-trails/winslow-state-park>
+- **Mont Magalloway** (NH) : <https://www.trailfinder.info/trails/trail/magalloway-mountain>
+- **Mont Major** (NH) : <https://forestsociety.org/property/mt-major-reservation>
+- **Mont Pemigewasset** (NH) : <https://www.trailfinder.info/trails/trail/franconia-notch-state-park-mount-pemigewasset>
+- **Mont Smarts** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/smarts-mountain-trailhead>
+- **Mont Starr King** (NH) : <https://www.trailfinder.info/trails/trail/mounts-starr-king-and-waumbek>
+- **Mont Stinson** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/stinson-mtn-trailhead>
+- **Mont Sunapee** (NH) : <https://www.trailfinder.info/trails/trail/mount-sunapee-state-park>
+- **Mont Tremont** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/mt-tremont-trailhead>
+- **Mont Webster** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/webster-jackson-trailhead>
+- **Mont Welch** (NH) : <https://www.trailfinder.info/trails/trail/welch-dickey-loop-trail>
+- **North Baldface** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/baldface-trailhead>
+- **North Doublehead** (NH) : <https://www.trailfinder.info/trails/trail/doublehead-mountain>
+- **North Moat Mountain** (NH) : <https://www.trailfinder.info/trails/trail/moat-mountain-range>
+- **North Percy Peak** (NH) : <https://www.trailfinder.info/trails/trail/percy-peaks>
+- **Pack Monadnock** (NH) : <https://www.nhstateparks.org/find-parks-trails/miller-state-park>
+- **Potash Mountain** (NH) : <https://www.trailfinder.info/trails/trail/mount-potash>
+- **South Baldface** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/baldface-trailhead>
+- **South Moat Mountain** (NH) : <https://www.trailfinder.info/trails/trail/moat-mountain-range>
+- **Berry Hill** (NL) : <https://parks.canada.ca/pn-np/nl/grosmorne/activ/experiences/randonnee-hiking>
+- **Butterpot Hill** (NL) : <https://www.parksnl.ca/parks/butter-pot-provincial-park/>
+- **Signal Hill** (NL) : <https://parks.canada.ca/lhn-nhs/nl/signalhill/activ/ran-hik/nht>
+- **Gibraltar Rock** (NS) : <https://www.mta-ns.ca/gibraltar-rock-loop-trail>
+- **Mica Hill** (NS) : <https://parks.canada.ca/pn-np/ns/cbreton/activ/randonnee-hiking/mica>
+- **Balsam Lake Mountain** (NY) : <https://dec.ny.gov/things-to-do/hiking/catskills-fire-tower-challenge> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Big Crow Mountain** (NY) : <https://www.lakeplacid.com/do/hiking/big-crow> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Black Dome** (NY) : <https://dec.ny.gov/places/windham-blackhead-range-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Blackhead** (NY) : <https://dec.ny.gov/places/windham-blackhead-range-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Cornell Mountain** (NY) : <https://www.dec.ny.gov/places/slide-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Hunter Mountain** (NY) : <https://dec.ny.gov/things-to-do/hiking/catskills-fire-tower-challenge> · <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Indian Head Mountain** (NY) : <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Arab** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Baker** (NY) : <https://dec.ny.gov/places/mckenzie-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Baxter de Keene** (NY) : <https://www.lakeplacid.com/hiking/baxter-mountain> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Blue des Adirondacks** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Buck** (NY) : <https://dec.ny.gov/places/lake-george-wild-forest> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Catamount** (NY) : <https://dec.ny.gov/lands/106486.html?req=87638> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Coney** (NY) : <https://dec.ny.gov/things-to-do/hiking/adirondack-day-hikes> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Crane** (NY) : <https://dec.ny.gov/places/wilcox-lake-wild-forest> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Debar** (NY) : <https://dec.ny.gov/places/debar-mountain-wild-forest> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Goodnow** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Haystack de Ray Brook** (NY) : <https://dec.ny.gov/places/mckenzie-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Hopkins** (NY) : <https://dec.ny.gov/places/giant-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Jay des Adirondacks** (NY) : <https://dec.ny.gov/places/jay-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Kane** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/hiking/adirondack-backcountry/backcountry-information-for-adirondack-park> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Loon Lake** (NY) : <https://dec.ny.gov/places/debar-mountain-wild-forest> · <https://dec.ny.gov/things-to-do/hiking/adirondack-backcountry/backcountry-information-for-adirondack-park> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Lyon** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont McKenzie** (NY) : <https://dec.ny.gov/places/mckenzie-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Noonmark** (NY) : <https://adk.org/?p=8255> · <https://dec.ny.gov/things-to-do/hiking/adirondack-backcountry/backcountry-information-for-adirondack-park> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Pharaoh** (NY) : <https://dec.ny.gov/places/pharaoh-lake-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Pillsbury** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Saint Regis** (NY) : <https://dec.ny.gov/places/saint-regis-canoe-area> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Silver Lake** (NY) : <https://dec.ny.gov/lands/106486.html?req=87638> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Snowy** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Wakely** (NY) : <https://dec.ny.gov/things-to-do/hiking/fire-towers> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Overlook Mountain** (NY) : <https://dec.ny.gov/things-to-do/hiking/catskills-fire-tower-challenge> · <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Panther Mountain** (NY) : <https://www.dec.ny.gov/places/slide-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Peaked Mountain** (NY) : <https://dec.ny.gov/places/siamese-ponds-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Peekamoose Mountain** (NY) : <https://www.dec.ny.gov/places/slide-mountain-wilderness> · <https://dec.ny.gov/things-to-do/hiking/catskill-backcountry-information> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Plateau Mountain** (NY) : <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Poke-O-Moonshine** (NY) : <https://dec.ny.gov/lands/106486.html?req=87638> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Red Hill** (NY) : <https://dec.ny.gov/things-to-do/hiking/catskills-fire-tower-challenge> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Sleeping Beauty** (NY) : <https://dec.ny.gov/places/lake-george-wild-forest> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Slide Mountain** (NY) : <https://www.dec.ny.gov/places/slide-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Sugarloaf des Catskills** (NY) : <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Table Mountain** (NY) : <https://www.dec.ny.gov/places/slide-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Thomas Cole Mountain** (NY) : <https://dec.ny.gov/places/windham-blackhead-range-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Tremper Mountain** (NY) : <https://dec.ny.gov/things-to-do/hiking/catskills-fire-tower-challenge> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Twin Mountain** (NY) : <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **West Kill Mountain** (NY) : <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Windham High Peak** (NY) : <https://dec.ny.gov/places/windham-blackhead-range-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Wittenberg Mountain** (NY) : <https://www.dec.ny.gov/places/slide-mountain-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Le Pic** (QC) : <https://tourismerouyn-noranda.ca/en/experiences/discover-11-autumn-trails-in-rouyn-noranda/>
+- **Massif Provencher** (QC) : <https://www.tourismecote-nord.com/fichiersUpload/fichiers/20220217154759-pap-montsgroulx-provencher-ete-1j-v04.pdf>
+- **Mont Bélanger (Sandy Bay)** (QC) : <https://www.easterntownships.org/things-to-do/591/sentiers-mont-belanger>
+- **Mont Cathédrale (mont Carré)** (QC) : <https://www.lessentiersdelestrie.qc.ca/sentiers/brompton.html>
+- **Mont Charles-E.-Vézina** (QC) : <https://www1.sepaq.com/resources/docs/rf/mat/mat_sia_courte_rando.pdf>
+- **Mont D'Urban** (QC) : <https://sentiersfrontaliers.com/sentiers/longues-randonnees/>
+- **Mont Harfang** (QC) : <https://baliseqc.ca/upload/fiches-pret-a-partir/PaP_RE26_MontsGroulx_BoucleHarfang_1j.pdf>
+- **Mont Jauffret** (QC) : <https://www.tourismecote-nord.com/fichiersUpload/fichiers/20220217154723-pap-montsgroulx-jauffret-ete-1j-v04.pdf>
+- **Mont Kanasuta** (QC) : <https://tourismerouyn-noranda.ca/en/experiences/discover-11-autumn-trails-in-rouyn-noranda/>
+- **Mont Saddle** (QC) : <https://sentiersfrontaliers.com/sentiers/longues-randonnees/>
+- **Mont aux Perches** (QC) : <https://www1.sepaq.com/resources/docs/rf/mat/mat_sia_courte_rando.pdf>
+- **Mont des Trois Lacs** (QC) : <https://www.lessentiersdelestrie.qc.ca/sentiers/brompton.html>
+- **Montagne de Franceville** (QC) : <https://www.cantonsdelest.com/randonnee/80/sentier-des-cimes-de-franceville>
+- **Petit Mont Gosford** (QC) : <https://sentiersfrontaliers.com/sentiers/longues-randonnees/>
+- **Sommet Belzébuth** (QC) : <https://baliseqc.ca/upload/fiches-pret-a-partir/PaP_RE51_MontagneDiable_BoucleSommets_1j.pdf>
+- **Sommet du Garde-Feu** (QC) : <https://baliseqc.ca/upload/fiches-pret-a-partir/PaP_RE51_MontagneDiable_BoucleSommets_1j.pdf>
+- **Bald Mountain de Westmore** (VT) : <https://www.trailfinder.info/trails/trail/bald-mountain-trails> · <https://www.trailfinder.info/trails/trail/willoughby-state-forest-hiking-trails>
+- **Mont Ascutney** (VT) : <https://vtstateparks.com/ascutney.html>
+- **Mont Haystack de Westmore** (VT) : <https://www.trailfinder.info/trails/trail/willoughby-state-forest-hiking-trails>
+- **Mont Philo** (VT) : <https://vtstateparks.com/philo.html>
+- **Mont Snake** (VT) : <https://anrmaps.vermont.gov/websites/wma/maps/Snake%20Mountain.pdf>
+- **Mont Wheeler** (VT) : <https://www.trailfinder.info/trails/trail/willoughby-state-forest-hiking-trails>
+
+## Parcs et gestionnaires
+
+- **Sentiers La Yol (Arntfield)** : <https://tourismerouyn-noranda.ca/en/experiences/discover-11-autumn-trails-in-rouyn-noranda/>
+- **Sentiers des collines D'Alembert** : <https://tourismerouyn-noranda.ca/en/experiences/discover-11-autumn-trails-in-rouyn-noranda/>
+- **Sentiers Mont Bélanger** : <https://www.easterntownships.org/things-to-do/591/sentiers-mont-belanger>
+- **Parc provincial Sugarloaf (Parcs N.-B.)** : <https://www.parcsnbparks.ca/en/parks/9/sugarloaf-provincial-park>
+- **Musquodoboit Trailways Association** : <https://www.mta-ns.ca/gibraltar-rock-loop-trail>
+- **Parc provincial Butter Pot (Parks NL)** : <https://www.parksnl.ca/parks/butter-pot-provincial-park/>
+- **Lieu historique national de Signal Hill (Parcs Canada)** : <https://parks.canada.ca/lhn-nhs/nl/signalhill/activ/ran-hik/nht>
+- **Parc national du Gros-Morne, secteur Berry Hill (Parcs Canada)** : <https://parks.canada.ca/pn-np/nl/grosmorne/info/reglements-regulations>
+- **Parc d'État Mount Kineo (Maine)** : <https://www.mainetrailfinder.com/trails/trail/mount-kineo-state-park>
+- **Monument national Katahdin Woods and Waters (NPS)** : <https://www.nps.gov/kaww/planyourvisit/hiking-at-katahdin-woods-and-waters.htm>
+- **Parc d'État Mount Blue (Maine)** : <https://www.maine.gov/mountblue>
+- **Parc d'État Camden Hills (Maine)** : <https://www.maine.gov/camdenhills>
+- **Pleasant Mountain (Loon Echo Land Trust)** : <https://mainetrailfinder.com/trails/trail/pleasant-mountain-trails>
+- **Parc d'État Aroostook (Maine)** : <https://www.maine.gov/aroostook>
+- **Forêt nationale White Mountain, côté Maine** : <https://www.fs.usda.gov/r09/whitemountain/recreation/caribou-west-mud-brook-trailhead>
+- **Parc d'État Winslow (New Hampshire)** : <https://nhstateparks.org/find-parks-trails/winslow-state-park>
+- **Parc d'État Miller (New Hampshire)** : <https://www.nhstateparks.org/find-parks-trails/miller-state-park>
+- **Réserve du mont Major (Forest Society)** : <https://forestsociety.org/property/mt-major-reservation>
+- **Parc d'État Mount Sunapee (New Hampshire)** : <https://www.trailfinder.info/trails/trail/mount-sunapee-state-park>
+- **Réserve Green Hills (The Nature Conservancy)** : <https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/green-hills-preserve/>
+- **Mont Magalloway (Division des forêts du New Hampshire)** : <https://www.trailfinder.info/trails/trail/magalloway-mountain>
+- **Forêt Nash Stream (New Hampshire)** : <https://www.trailfinder.info/trails/trail/percy-peaks>
+- **Sentier des Appalaches près de Lyme (Dartmouth Outing Club)** : <https://www.fs.usda.gov/r09/whitemountain/recreation/smarts-mountain-trailhead>
+- **Forêt d'État Belknap Mountain (New Hampshire)** : <https://www.dncr.nh.gov/news-and-media/mount-belknap-fire-tower-be-replaced-trail-access-limited-certain-weekdays-through>
+- **Parcs d'État du Massachusetts (DCR)** : <https://mass.gov/locations/mount-greylock-state-reservation>
+- **Parc d'État Mount Philo (Vermont)** : <https://vtstateparks.com/philo.html>
+- **Parc d'État Mount Ascutney (Vermont)** : <https://vtstateparks.com/ascutney.html>
+- **Aires fauniques du Vermont** : <https://anrmaps.vermont.gov/websites/wma/maps/Snake%20Mountain.pdf>
+- **Forest Preserve des Adirondacks, hors High Peaks (NYSDEC)** : <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Meacham Lake Campground (NYSDEC)** : <https://dec.ny.gov/places/debar-mountain-wild-forest>
+- **Huntington Wildlife Forest (SUNY ESF), Goodnow** : <https://www.esf.edu/newcomb/firetower/index.php>
+- **Forest Preserve des Catskills (NYSDEC)** : <https://dec.ny.gov/things-to-do/camping/state-land-rules>
