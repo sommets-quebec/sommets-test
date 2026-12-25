@@ -177,3 +177,24 @@ Tracés et stationnements : © contributeurs OpenStreetMap (ODbL), par Overture 
 - **Meacham Lake Campground (NYSDEC)** : <https://dec.ny.gov/places/debar-mountain-wild-forest>
 - **Huntington Wildlife Forest (SUNY ESF), Goodnow** : <https://www.esf.edu/newcomb/firetower/index.php>
 - **Forest Preserve des Catskills (NYSDEC)** : <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+
+## Règles vérifiées le 25 décembre 2026
+
+- **Forêt nationale White Mountain (chiens, stationnement)** : <https://www.fs.usda.gov/whitemountain>
+- **High Peaks des Adirondacks (NYSDEC)** : <https://dec.ny.gov/places/high-peaks-wilderness-complex>
+- **Stationnement de Heart Lake (ADK)** : <https://adk.org/hiker-parking-at-heart-lake/>
+- **Peekamoose, permis (NYSDEC)** : <https://dec.ny.gov/places/peekamoose-blue-hole>
+- **Parc national Acadia (chiens, fermetures)** : <https://www.nps.gov/acad/planyourvisit/pets.htm>
+- **Parcs d'État du New Hampshire (chiens)** : <https://www.nhstateparks.org/find-parks-trails/pet-friendly-parks-trails>
+- **Vermont (chiens, sentiers)** : <https://fpr.vermont.gov/hiking-pets> · <https://www.trailfinder.info/trails/trail/willmarth-woods-natural-area> · <https://www.trailfinder.info/trails/trail/willoughby-state-forest-hiking-trails>
+- **Hell Brook Trail, Mont Mansfield** : <https://greenmountainclub.org/hikes/mount-mansfield-hellbrook-trail/>
+- **Tumbledown Mountain** : <https://www.mainetrailfinder.com/trails/trail/tumbledown-mountain-and-little-jackson>
+- **Carvers Gap, Roan High Knob** : <https://www.fs.usda.gov/r08/cherokee/recreation/carvers-gap>
+- **Mont Mitchell et Grandfather Mountain** : <https://www.ncparks.gov/state-parks/mount-mitchell-state-park> · <https://www.ncparks.gov/state-parks/grandfather-mountain-state-park/general-information>
+- **Grayson Highlands et Mont Rogers** : <https://www.dcr.virginia.gov/state-parks/grayson-highlands>
+- **Les Éboulements** : <https://leseboulements.com/wp-content/uploads/2025/05/Guide-Sentiers_pedestres-Les-Eboulements.pdf>
+- **Mont-Carleton et Sugarloaf (Parcs N.-B.)** : <https://www.parcsnbparks.ca/en/parks/mount-carleton-provincial-park> · <https://www.parcsnbparks.ca/en/parks/9/sugarloaf-provincial-park>
+- **Parcs Canada (Hautes-Terres-du-Cap-Breton, Mauricie, Forillon, Signal Hill, Gros-Morne)** : <https://parcs.canada.ca/pn-np/ns/cbreton/activ/randonnee-hiking/skyline> · <https://parcs.canada.ca/pn-np/qc/mauricie> · <https://parcs.canada.ca/pn-np/qc/forillon> · <https://parks.canada.ca/lhn-nhs/nl/signalhill/activ/ran-hik/nht>
+- **Réserve naturelle Gault** : <https://gault.mcgill.ca/>
+- **Parc naturel du Mont-Bélair** : <https://www.ville.quebec.qc.ca/ladecouverte>
+- **Mont Grand Morne** : <https://www.ste-clotilde.com/pages/mont-grand-morne>
