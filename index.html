@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-+kMORC0QCwTPxrnkztgMdUncjAjvv9Vb7BJmqlEb/FQ=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-TFSjomue5R58gwN6lszqkgdijcF6ddx1RQvXkUqmV8c=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -1909,13 +1909,14 @@ const TILEW=!!WORK&&typeof OffscreenCanvas!=='undefined'&&typeof createImageBitm
 const NN=64,TM={man:null,b:{},q:[],loading:0,mesh:{},grp:new THREE.Group(),frame:0};world.add(TM.grp);
 const TMAT=terrainMat(50,0,true);setBg();
 TM.has=(z,x,y)=>{const L=TM.man&&TM.man.levels[z];return !!L&&L.some(r=>x>=r[0]&&x<=r[1]&&y>=r[2]&&y<=r[3])};
-TM.bundle=(z,x,y)=>{const k=`${z}/${x>>4}_${y>>4}`;let b=TM.b[k];if(!b){b=TM.b[k]={k,ready:false};TM.q.push(b);TM.pump()}b.t=TM.frame;return b};
+TM.bundle=(z,x,y)=>{const k=`${z}/${x>>4}_${y>>4}`;let b=TM.b[k];if(!b){b=TM.b[k]={k,ready:false};TM.q.push(b);TM.pump()}b.t=TM.frame;if(b.err&&Date.now()-b.err>15e3)TM.again(b);return b};
+TM.again=b=>{b.err=0;b.n=0;TM.q.push(b);TM.pump()};   // tuile manquée (réseau faible) : redemandée
 TM.pump=()=>{while(TM.loading<6&&TM.q.length){TM.q.sort((a,b)=>a.t-b.t);const b=TM.q.pop();TM.loading++;const url='data/tiles/'+b.k+'.webp';
   const ok=(h,w)=>{b.h=h;b.w=w;b.ready=true;TM.loading--;TM.pump();if(b.cb)b.cb();kick(300)};
   const viaImg=()=>{const img=new Image();
     img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
       const d=g.getImageData(0,0,c.width,c.height).data,h=new Int16Array(c.width*c.height);for(let i=0,j=0;i<h.length;i++,j+=4)h[i]=d[j]*256+d[j+1]-1000;ok(h,c.width)};
-    img.onerror=()=>{b.err=true;TM.loading--;TM.pump()};img.src=url};
+    img.onerror=()=>{TM.loading--;b.n=(b.n||0)+1;if(b.n<4)setTimeout(()=>{TM.q.push(b);TM.pump();kick(300)},800*b.n);else{b.err=Date.now();if(b.ko)b.ko(new Error('Failed to fetch'))}TM.pump()};img.src=url};
   if(TILEW)WORK('tile',{url:new window.URL(url,location.href).href}).then(r=>ok(r.h,r.w),viaImg);else viaImg()}};
 TM.heightAt=(x,z,minL)=>{const mx=x/E+OX,my=z/E+OY;for(let L=11;L>=(minL||3);L--){const n=2**L,tx=Math.floor(mx*n),ty=Math.floor(my*n);if(!TM.has(L,tx,ty))continue;const b=TM.b[`${L}/${tx>>4}_${ty>>4}`];if(!b||!b.ready)continue;
   const u=(mx*n-tx)*(NN-1),v=(my*n-ty)*(NN-1),i=Math.min(NN-2,Math.floor(u)),j=Math.min(NN-2,Math.floor(v)),fu=u-i,fv=v-j,o=((ty&15)*NN+j)*b.w+(tx&15)*NN+i,h=b.h,w=b.w;
@@ -1979,7 +1980,7 @@ function updTiles(){if(!TM.man)return;TM.frame++;cam.updateMatrixWorld();pmx.mul
   const satOn=mode==='sat';for(const m of TM.grp.children){const sm=satOn?tileSatMat(m):null;m.material=sm||TMAT}
   const ks=Object.keys(TM.mesh);if(ks.length>900){ks.sort((a,b)=>TM.mesh[a].userData.t-TM.mesh[b].userData.t);for(const k of ks.slice(0,ks.length-700)){const m=TM.mesh[k];if(m.parent)continue;m.geometry.dispose();tileSatDispose(m);delete TM.mesh[k]}}}
 let mapP=null;
-function mapReady(){return mapP||(mapP=fetch('data/tiles/manifest.json').then(r=>r.json()).then(j=>{TM.man=j;const b=TM.bundle(3,0,0);return b.ready?0:new Promise(res=>{b.cb=res})}))}
+function mapReady(){return mapP||(mapP=fetch('data/tiles/manifest.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{TM.man=j;const b=TM.bundle(3,0,0);if(b.err)TM.again(b);return b.ready?0:new Promise((res,rej)=>{b.cb=res;b.ko=rej})}).catch(e=>{mapP=null;throw e}))}   // échec : on pourra réessayer
 
 // --- relief sous un point (m) ---
 let PATCH=null;
@@ -2122,12 +2123,20 @@ function setPins(list){LBLD=1;const ids=new Set((list||[]).map(m=>m.id));for(con
 function panelOffset(d){return innerWidth>760&&!$('#panel').classList.contains('hid')?d*0.22:0}
 // mobile : la feuille du bas cache ~la moitié de l'écran → caméra plus plongeante, contenu remonté dans la partie visible
 const mobView=(x,z,d,tilt)=>document.body.classList.contains('mob')&&cam.aspect<1?viewAt(x,z+d*0.15,d,Math.min(tilt,0.6)):viewAt(x,z,d,tilt);
-function frameList(list,minD=60){if(!list.length)return;const P=list.map(m=>W2(m.lat,m.lon));const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);
-  const cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2,span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs));
-  const d=Math.max(minD,span*1.35/Math.max(.6,cam.aspect*0.75));home=mobView(cx-panelOffset(d),cz,d,0.85);fly(home[0].clone(),home[1].clone(),1800)}
+// cadre une liste de points dans la partie visible de la carte (à côté du panneau, ou au-dessus de la feuille du bas) : la vue est simulée puis corrigée
+function frameList(list,minD=60){if(!list.length)return;const P=list.map(m=>W2(m.lat,m.lon)),xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);
+  const W=innerWidth,H=innerHeight-56,pn=$('#panel'),left=!MOB&&!pn.classList.contains('hid')?Math.max(0,pn.getBoundingClientRect().right):0,mr=MOB?66:90,vh=MOB?H-Math.min(sheetPx('half')+tabH(),availH()*.7):H,
+    bw=Math.max(120,W-left-mr-50),bh=Math.max(90,vh-(MOB?64:110)),mx=(MOB?W-mr+20:left+W-mr)/2+10,my=H/2+(MOB?8:14),tilt=MOB?.6:.85,tf=2*Math.tan(cam.fov*D2R/2)/H,c=cam.clone();c.clearViewOffset();
+  let cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2,d=Math.max(minD,Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs))*1.4),r=1;const D1=ctl.maxDistance*.95;
+  for(let k=0;k<24;k++){const [q,t]=viewAt(cx,cz,d,tilt);c.position.copy(q);c.lookAt(t);c.near=d*.01;c.far=d*30;c.updateProjectionMatrix();c.updateMatrixWorld(true);const vy=vexFor(d);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,der=false;
+    for(const [x,z] of P){const v=new THREE.Vector3(x,groundY(x,z)*vy,z).applyMatrix4(c.matrixWorldInverse);if(v.z>-d*.1){der=true;break}v.applyMatrix4(c.projectionMatrix);const u=(v.x+1)/2*W,w=(1-v.y)/2*H;x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,w);y1=Math.max(y1,w)}
+    if(der){d*=1.6;continue}
+    cx+=((x0+x1)/2-mx)*tf*d;cz+=((y0+y1)/2-my)*tf*d/Math.cos(tilt);r=Math.max((x1-x0)/bw,(y1-y0)/bh);d=Math.min(D1,Math.max(minD,d*Math.max(.4,Math.min(1.8,r))))}
+  if(r>1.15&&d>=D1&&list.length>2){const md=a=>a.slice().sort((p,q)=>p-q)[a.length>>1],ux=md(xs),uz=md(zs),far=P.map(p=>Math.hypot(p[0]-ux,p[1]-uz)),m=far.indexOf(Math.max(...far));return frameList(list.filter((_,i)=>i!==m),minD)}   // trop étendu pour l'écran (téléphone) : sans le point le plus isolé
+  home=viewAt(cx,cz,d,tilt);fly(home[0].clone(),home[1].clone(),1800)}
 function leaveMountain(){satFor=null;PL.on=false;PL.grp=null;PL.it=null;PL.r=null;poiL=[];winG=null;XD=null;if(curShTex){curShTex.dispose();curShTex=null}if(mg){world.remove(mg);mg.traverse(o=>{if(o.geometry)o.geometry.dispose()});mg=null}PATCH=null;HOLE.set(1,1,0,0);clearTmp();stopFly();cur=null;items=[];sel=-1;hiLab=null;mark=null;trailOpen=-1;satTex=null;terrainMesh=null;
   setSat(true)}
-async function showExplore(){await mapReady();makePins();leaveMountain();curCat=null;setPins(null);
+async function showExplore(){await mapReady();if(location.hash.length>1)return;makePins();leaveMountain();curCat=null;setPins(null);
   if(!home||!document.body.dataset.ex){const [x,z]=W2(46.2,-71.4);home=mobView(x-panelOffset(900),z,900,0.75);fly(home[0].clone(),home[1].clone(),1600);document.body.dataset.ex=1}
   else if(!trBack())fly(home[0].clone(),home[1].clone(),1400);
   const reg=CATS.filter(c=>c.g==='r'||c.g==='s'),alt=CATS.filter(c=>c.g==='a');
@@ -2317,7 +2326,7 @@ async function fillIce(el,la,lo,key){if(!el)return;el.innerHTML='<p class="sub">
 const pgGlace=async()=>{page(`<h1>État de la glace (estimation)</h1>${ICEWARN}<p class="sub">Chargement des températures…</p>`);
   const S=await climbData();if(location.hash!=='#glace')return;
   const L=S.filter(s=>s.k.g||s.k.x);
-  let W;try{W=await iceWeather(L.map(s=>({la:s.la,lo:s.lo,key:'s'+s.i})))}catch(x){page(`<h1>État de la glace (estimation)</h1>${ICEWARN}<p>Le service météo est injoignable pour le moment. Réessayez plus tard.</p>`);return}
+  let W;try{W=await iceWeather(L.map(s=>({la:s.la,lo:s.lo,key:'s'+s.i})))}catch(x){if(location.hash!=='#glace')return;page(`<h1>État de la glace (estimation)</h1>${ICEWARN}<p>Le service météo est injoignable pour le moment. Réessayez plus tard.</p>`);return}
   if(location.hash!=='#glace')return;
   const rows=L.map(s=>({s,e:W['s'+s.i]?iceEst(W['s'+s.i]):null})).filter(r=>r.e);
   const ord={good:4,maybe:3,thin:2,none:1,off:0};rows.sort((a,b)=>ord[b.e.cls]-ord[a.e.cls]||b.e.I-a.e.I);
@@ -3036,7 +3045,7 @@ const DEFIS=[
  {k:'vt5',n:'Les 5 « 4000 pieds » du Vermont',d:"Les 5 sommets du Vermont de la liste de l'AMC. Avec ceux du Maine et du New Hampshire, ils forment les 67 de la Nouvelle-Angleterre."}];
 const defDone=k=>defEntries(k).filter(e=>CK.p[e.key]).length;
 function defisHtml(compact){return DEFIS.map(d=>{const E=defEntries(d.k),n=E.filter(e=>CK.p[e.key]).length;return `<button class="row" data-go="defi-${d.k}"><span class="n">${esc(d.n)}</span><span class="a">${n} / ${E.length}</span>${compact?'':`<span class="m">${esc(d.d)}</span>`}<span class="m" style="display:block"><span class="prog" style="display:block;width:100%"><i style="width:${n/E.length*100}%"></i></span></span></button>`}).join('')}
-async function showDefi(d){await mapReady();makePins();leaveMountain();curCat=null;const E=defEntries(d.k);setPins(E.filter(e=>e.m).map(e=>e.m));
+async function showDefi(d){await mapReady();if(location.hash!=='#defi-'+d.k)return;makePins();leaveMountain();curCat=null;const E=defEntries(d.k);setPins(E.filter(e=>e.m).map(e=>e.m));
   for(const e of E)if(!e.m){const [x,z]=W2(e.lat,e.lon);e.L=addLabel(new THREE.Vector3(x,0,z),`<b>${esc(e.n)}</b><small>${fmt(e.a)} m</small>`,'lb pin dpin'+(CK.p[e.key]?' done':''),()=>{const b=document.querySelector(`[data-dk="${CSS.escape(e.key)}"]`);if(b){b.scrollIntoView({block:'center',behavior:a11ySm()});b.classList.add('on');setTimeout(()=>b.classList.remove('on'),1500)}},{dc:true,pri:50+e.a/100,ll:1})}
   frameList(E,40);const n=E.filter(e=>CK.p[e.key]).length;
   $('#ph').innerHTML=`<button class="back" data-go="">← Toute la carte</button><h1 class="t">${esc(d.n)}</h1><p class="sub">${esc(d.d)}</p><div class="prog"><i style="width:${n/E.length*100}%"></i></div><p class="sub"><b>${n} / ${E.length}</b> sommets gravis</p>`;
@@ -3141,7 +3150,7 @@ async function showClimbs(){await mapReady();makePins();const S=await climbData(
     $('#pb').innerHTML=(h||'<p class="sub">Aucun site ne correspond.</p>')+`<p class="note">Source : OpenBeta (openbeta.io), domaine public (CC0), et pages nommées à côté des classiques de glace. Les positions sont celles des secteurs. Vérifiez l'accès (terrain privé, fermetures saisonnières, Fédération québécoise de la montagne et de l'escalade) avant de grimper.</p>`};
   draw();$('#cq').oninput=e=>{climbQ=norm(e.target.value.trim());draw()};
   $('#cseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{climbF=b.dataset.cf;$('#cseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()})}
-async function showClimbSite(i){await mapReady();makePins();const S=await climbData(),s=S[i];if(!s){location.replace('#esc');return}leaveMountain();curCat=null;setPins([]);climbPins(S,s);
+async function showClimbSite(i){await mapReady();makePins();const S=await climbData(),s=S[i];if(location.hash!=='#esc-'+i)return;if(!s){location.replace('#esc');return}leaveMountain();curCat=null;setPins([]);climbPins(S,s);
   const [x,z]=W2(s.la,s.lo),v=viewAt(x-panelOffset(9),z,9,0.85);home=v;fly(v[0],v[1],1600);
   if(s.c.length>1)for(const c of s.c){const [cx,cz]=W2(c.la,c.lo);addLabel(new THREE.Vector3(cx,0,cz),`<b>${esc(short(c.n))}</b><small>${c.r.length}</small>`,'lb',()=>{const d=document.querySelector(`[data-cu="${c.u}"]`);if(d){d.open=true;d.scrollIntoView({block:'start',behavior:a11ySm()})}},{dc:true,pri:150,ll:1})}
   const near=M.map(m=>[m,Math.hypot((m.lat-s.la)*111,(m.lon-s.lo)*111*Math.cos(s.la*D2R))]).filter(a=>a[1]<9).sort((a,b)=>a[1]-b[1])[0];
@@ -3171,7 +3180,7 @@ function locate(){meErr='';if(!navigator.geolocation){meErr="Ce navigateur ne do
   meWatch=navigator.geolocation.watchPosition(p=>{got=true;setMe(p.coords.latitude,p.coords.longitude,'gps',p.coords.accuracy);const s=$('#nstat');if(s)s.textContent=`Position en direct · précision ≈ ${fmt(Math.round(p.coords.accuracy))} m`},
     e=>{if(got&&e.code!==1)return;meErr=e.code===1?"La localisation est refusée. Vous pouvez l'autoriser dans les réglages de votre navigateur, choisir votre ville ou cliquer sur la carte.":"Position introuvable pour l'instant. Choisissez votre ville ou cliquez sur la carte.";if(meWatch!=null){navigator.geolocation.clearWatch(meWatch);meWatch=null}renderNear()},
     {enableHighAccuracy:false,maximumAge:60000,timeout:20000})}
-async function showNear(){await mapReady();makePins();leaveMountain();curCat=null;setPins(null);if(!ME&&meWatch==null)locate();else if(meSrc==='gps'&&meWatch==null)locate();renderNear(true)}
+async function showNear(){await mapReady();if(location.hash!=='#pres')return;makePins();leaveMountain();curCat=null;setPins(null);if(!ME&&meWatch==null)locate();else if(meSrc==='gps'&&meWatch==null)locate();renderNear(true)}
 async function renderNear(frame){if(location.hash!=='#pres')return;let T0;try{T0=await trailsIdx()}catch(e){if(location.hash==='#pres'){$('#ph').innerHTML=`<button class="back" data-go="">← Toute la carte</button><h1 class="t">Près de moi</h1>`;$('#pb').innerHTML=`<div class="empty"><p>Cette page n'a pas pu se charger</p><p>Vérifiez votre connexion, puis réessayez.</p><div class="acts"><button id="nrre" class="pri">Réessayer</button></div></div>`;$('#nrre').onclick=()=>renderNear(true)}return}const T=hikes(T0);if(location.hash!=='#pres')return;
   const opt=CITIES.slice().sort((a,b)=>a[0].localeCompare(b[0],'fr')).map(([n,la,lo])=>`<option value="${la},${lo}">${esc(n)}</option>`).join('');
   $('#ph').innerHTML=`<button class="back" data-go="">← Toute la carte</button><h1 class="t">Près de moi</h1>
@@ -3895,9 +3904,9 @@ async function planOuting(m,k,t){const ok=await fbLoad();if(!ok||!FB.user){if(co
     $('#os').disabled=true;try{await FB.db.collection('outings').add(o);box.innerHTML='';toast(inv.length?`Sortie créée : ${inv.length} ami${inv.length>1?'s':''} invité${inv.length>1?'s':''}.`:'Sortie créée.');location.hash='amis';amisTab='out';}catch(x){$('#oe').textContent='Création impossible : '+authMsg(x);$('#os').disabled=false}}}
 // --- page « Amis » ---
 let amisTab='feed';
-PG.amis=async()=>{const ok=await fbLoad();
+PG.amis=async()=>{const ok=await fbLoad();if(location.hash!=='#amis')return;
   if(!ok||!FB.user){page(`<h1>Amis</h1><div class="empty" style="max-width:640px"><p>Ajoutez vos amis pour voir leurs sorties, comparer vos défis et organiser des randonnées ensemble.</p><div class="qa"><button data-go="compte">Se connecter ou créer un compte</button></div></div>`);return}
-  if(!FB.code)await ensureProfile().catch(e=>console.warn(e));await loadFriends().catch(()=>{});
+  if(!FB.code)await ensureProfile().catch(e=>console.warn(e));await loadFriends().catch(()=>{});if(location.hash!=='#amis')return;
   const pend=FR.list.filter(f=>f.status==='pending'),acc=FR.list.filter(f=>f.status==='accepted'),sent=FR.list.filter(f=>f.status==='sent');
   const link=`https://sommets-quebec.github.io/#ami-${FB.code||''}`;
   page(`<h1>Amis</h1><div class="seg" id="amt" style="max-width:640px">${[['feed','Fil'],['list','Mes amis'+(pend.length?' ('+pend.length+')':'')],['out','Sorties'],['defis','Défis']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${amisTab===k}">${n}</button>`).join('')}</div><div id="amb" style="max-width:860px;margin-top:14px"><p class="sub">Chargement…</p></div>`);
@@ -3986,7 +3995,7 @@ PG.contact=async()=>{page(`<div class="acc"><h1>Nous joindre</h1><p class="sub">
     try{await sendContact({type:f.t.value,email:em.slice(0,200),text:msg.slice(0,1900),uid:FB.user?FB.user.uid:'',status:'nouveau',at:TS()});f.innerHTML='<p class="tripr">Merci ! Votre message a été envoyé. Vous recevrez une réponse par courriel.</p>'}catch(x){err.textContent='Envoi impossible : '+authMsg(x);bt.disabled=false;bt.textContent='Envoyer'}}};
 
 // --- page « Mon compte » ---
-PG.compte=async()=>{const ok=await fbLoad();
+PG.compte=async()=>{const ok=await fbLoad();if(location.hash!=='#compte')return;
   if(!ok){page(`<h1>Mon compte</h1><div class="empty" style="max-width:640px">${FB.cfg&&FB.cfg.apiKey?`<p>Les comptes ne sont pas disponibles ici (connexion à Firebase impossible). Ils fonctionnent sur le site public : <a href="https://sommets-quebec.github.io/#compte">sommets-quebec.github.io</a>.</p>`:`<p>Les comptes ne sont pas encore activés sur ce site.</p><p class="sub">Administrateur : remplissez le fichier <code>firebase-config.js</code> (voir FIREBASE.md).</p>`}<p>Vous pouvez utiliser tout le site sans compte : votre carnet reste dans ce navigateur.</p></div>`);return}
   const u=FB.user;
   if(!u){page(`<div class="acc"><h1>Mon compte</h1><p class="sub">Un compte garde votre carnet (sommets, randonnées, voies, notes, itinéraires et traces) en ligne et le synchronise entre votre téléphone et votre ordinateur. Le site reste utilisable sans compte.</p>
@@ -4008,7 +4017,7 @@ PG.compte=async()=>{const ok=await fbLoad();
    ${FB.blocked?`<p class="tripr bad">Ce compte a été suspendu par l'administrateur. Votre carnet reste dans ce navigateur mais n'est plus synchronisé.</p>`:''}
    <div class="acard"><div class="aav">${esc(((p.name||u.email||'?').trim().charAt(0)||'?').toUpperCase())}</div><div><b id="apn">${esc(p.name||u.displayName||'')}</b><br><span class="sub">${esc(u.email||'')}${u.emailVerified?' · vérifié':' · courriel non vérifié'}</span></div></div>
    <p class="sub">${esc(FB.sync||'')}</p>
-   <div class="facts" style="max-width:640px"><div><b>${S.np}</b><span>sommets gravis</span></div><div><b>${S.nt}</b><span>randonnées faites</span></div><div><b>${S.ntr}</b><span>traces</span></div></div>
+   <div class="facts" style="max-width:640px"><div><b>${S.np}</b><span>${S.np===1?'sommet gravi':'sommets gravis'}</span></div><div><b>${S.nt}</b><span>${S.nt===1?'randonnée faite':'randonnées faites'}</span></div><div><b>${S.ntr}</b><span>traces</span></div></div>
    <div class="acts"><button data-go="carnet">Mon carnet</button><button data-go="amis">Amis</button><button id="aren">Changer mon nom</button>${u.emailVerified||!u.email?'':'<button id="aver">Renvoyer le courriel de vérification</button>'}<button id="aout">Se déconnecter</button></div>
    ${FB.admin?`<div class="aadm"><b>Vous êtes administrateur.</b><button data-go="admin">Ouvrir l'espace administrateur</button></div>`:''}
    <label class="sub" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="ashare"${shareOn()?' checked':''}> Partager mes sorties (sommets, randonnées, voies, avis) avec mes amis</label>
@@ -4054,7 +4063,7 @@ async function eraseMember(id){const db=FB.db,r=uref(id),U=(await r.get()).data(
   await step('statistiques',()=>db.collection('stats').doc(id).delete());await step('profil',async()=>{const q=await db.collection('profiles').doc(id).get();if(q.exists){if(q.data().code)await cref(q.data().code).delete();await q.ref.delete()}});
   if(!left.includes('traces')&&!left.includes('sorties'))await step('fiche du membre',()=>r.delete());return left}
 let admTab='users';
-PG.admin=async()=>{const ok=await fbLoad();if(!ok||!FB.user||!FB.admin){page(`<h1>Administration</h1><p class="sub">${!ok?'Les comptes ne sont pas activés ici.':!FB.user?'Connectez-vous avec le compte administrateur.':'Ce compte n\'est pas administrateur.'}</p><div class="qa"><button data-go="compte">Mon compte</button></div>`);return}
+PG.admin=async()=>{const ok=await fbLoad();if(location.hash!=='#admin')return;if(!ok||!FB.user||!FB.admin){page(`<h1>Administration</h1><p class="sub">${!ok?'Les comptes ne sont pas activés ici.':!FB.user?'Connectez-vous avec le compte administrateur.':'Ce compte n\'est pas administrateur.'}</p><div class="qa"><button data-go="compte">Mon compte</button></div>`);return}
   page(`<h1>Administration</h1><div class="seg" id="admt" style="max-width:640px">${[['users','Utilisateurs'],['msg','Messages'],['rev','Avis'],['ann','Annonce'],['rep','Signalements'],['stats','Stats']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${admTab===k}">${n}</button>`).join('')}</div><div id="admb"><p class="sub">Chargement…</p></div>`);
   $('#admt').querySelectorAll('button').forEach(b=>b.onclick=()=>{admTab=b.dataset.t;PG.admin()});
   const B=$('#admb');try{
@@ -4205,10 +4214,10 @@ PG.carnet=async()=>{
   const J=[...g.map(m=>({d:CK.p[m.id],h:journalEntry('p',m.id,m.n,`Sommet · ${fmt(m.alt||m.dem)} m`,'m-'+m.id)})),
     ...extra.map(k=>{const [,dk,n]=k.split(':');const D=DEFIS.find(x=>x.k===dk);return {d:CK.p[k],h:journalEntry('p',k,n,`Sommet · défi ${D?D.n:''}`,'defi-'+dk)}}),
     ...td.map(([k,t])=>({d:CK.t[k],h:journalEntry('t',k,t.n,`Randonnée · ${esc(t.m.n)} · ${t.km.toLocaleString('fr-CA')} km · +${fmt(t.up)} m`,`m-${t.id}/t-${t.i}`)}))].sort((a,b)=>b.d.localeCompare(a.d));
-  const R=Object.entries(CK.r);const V=Object.keys(CK.v);if(V.length){const S=await climbData().catch(()=>[]);const idx={};for(const s of S)for(const c of s.c)for(const r of c.r)idx[r[4]]=[r,c,s];
+  const R=Object.entries(CK.r);const V=Object.keys(CK.v);if(V.length){const S=await climbData().catch(()=>[]);if(location.hash!=='#carnet')return;const idx={};for(const s of S)for(const c of s.c)for(const r of c.r)idx[r[4]]=[r,c,s];
     for(const u of V){const x=idx[u];if(x)J.push({d:CK.v[u],h:journalEntry('v',u,x[0][0],`Voie d'escalade · ${x[0][1]?esc(x[0][1])+' · ':''}${esc(x[1].n)}, ${esc(x[2].n)}`,'esc-'+x[2].i)});else if(!S.length)J.push({d:CK.v[u],h:journalEntry('v',u,"Voie d'escalade",'Détails indisponibles sans connexion','voies')})}J.sort((a,b)=>b.d.localeCompare(a.d))}
   page(`<h1>Mon carnet</h1><p class="sub">${SUID?'Vos sommets, randonnées, itinéraires et traces, gardés dans ce navigateur et synchronisés avec votre compte en ligne.':'Vos sommets, randonnées, itinéraires et traces, enregistrés dans ce navigateur seulement (rien n\'est envoyé).'}</p>
-   <div class="facts" style="max-width:900px;grid-template-columns:repeat(6,minmax(0,1fr))"><div><b>${g.length+extra.length}</b><span>sommets gravis</span></div><div><b>${td.length}</b><span>randonnées faites</span></div><div><b>${V.length}</b><span>voies grimpées</span></div><div><b>${TRACKS.length}</b><span>traces GPX</span></div><div><b>${km.toLocaleString('fr-CA',{maximumFractionDigits:1})} km</b><span>parcourus</span></div><div><b>+${fmt(up)} m</b><span>dénivelé cumulé</span></div></div>
+   <div class="facts" style="max-width:900px;grid-template-columns:repeat(6,minmax(0,1fr))"><div><b>${g.length+extra.length}</b><span>${g.length+extra.length===1?'sommet gravi':'sommets gravis'}</span></div><div><b>${td.length}</b><span>${td.length===1?'randonnée faite':'randonnées faites'}</span></div><div><b>${V.length}</b><span>${V.length===1?'voie grimpée':'voies grimpées'}</span></div><div><b>${TRACKS.length}</b><span>${TRACKS.length===1?'trace GPX':'traces GPX'}</span></div><div><b>${km.toLocaleString('fr-CA',{maximumFractionDigits:1})} km</b><span>parcourus</span></div><div><b>+${fmt(up)} m</b><span>dénivelé cumulé</span></div></div>
    <p class="sub">${FB.user?`Connecté : ${esc((FB.prof&&FB.prof.name)||FB.user.email||'')} · <span>${esc(FB.sync||'')}</span> <button class="lglink" data-go="compte">Mon compte</button>`:`<button class="lglink" data-go="compte">Créez un compte</button> pour retrouver votre carnet sur tous vos appareils.`}</p>
    <div class="qa"><button data-go="annee">${I('photo')}Mon année en montagne</button><button class="o" data-go="cat-carnet">${I('map')}Mes sommets</button><button class="o" data-go="sac">${I('list')}Préparer mon sac</button><button class="o" data-go="amis">${I('group')}Amis et sorties</button><label class="o impbtn">${I('up')}Importer un GPX<input type="file" accept=".gpx,application/gpx+xml" multiple hidden class="gpxin"></label></div>
    ${plCarnet()}
@@ -4774,7 +4783,7 @@ function pgErr(h,e){if(!netErr(e))console.error(e);if(location.hash!=='#'+h)retu
 function route(){a11yRoute();
   if(location.hash!=='#accueil')homeFxStop();else setTimeout(()=>{$('#home').scrollTop=0},0);
   if(!route.done){route.done=1;if(!location.hash||location.hash==='#'){history.replaceState(null,'','#accueil')}}
-  const h=location.hash.slice(1);route.av=route.h;route.h=h;tw=null;stopFly();mobRoute(h);
+  const h=location.hash.slice(1);const err=errOf(h);route.av=route.h;route.h=h;$('#load').style.display='none';tw=null;stopFly();mobRoute(h);
   if(PG[h]){document.body.classList.remove('map');crumbs([[({liste:'Tableau des sommets',rando:'Randonnées',voies:'Escalade',glace:'État de la glace',carnet:'Mon carnet',legal:'Mentions légales',compte:'Mon compte',admin:'Administration',amis:'Amis',contact:'Nous joindre',fds:'Fin de semaine',annee:'Mon année',sac:'Mon sac'})[h]]]);rebuild=null;try{const q=PG[h]();if(q&&q.catch)q.catch(e=>pgErr(h,e))}catch(e){pgErr(h,e)}return}
   if(/^comparer(-|$)/.test(h)){document.body.classList.remove('map');crumbs([['Sommets','liste'],['Comparer']]);rebuild=null;showCmp(h).catch(e=>pgErr(h,e));return}
   {const q=PLH.exec(h),m=q&&M.find(x=>x.id===q[1]);if(m){document.body.classList.remove('map');crumbs([[m.n,'m-'+m.id],['Planifier ma sortie']]);rebuild=null;showPlan(m,q[2]==null?null:+q[2],okDate(q[3])?q[3]:'',q[4]?q[4]+':'+q[5]:'').catch(e=>pgErr(h,e));return}}
@@ -4800,7 +4809,8 @@ function route(){a11yRoute();
   if(h){location.replace('#');return}
   enterMap();crumbs([]);showExplore().catch(err);
 }
-function err(e){$('#load').style.display='block';$('#load').textContent='Erreur de chargement : '+e.message;const c=$('#phc');if(c)c.textContent='Ce sommet ne s\'est pas chargé. Vérifiez votre connexion, puis rouvrez-le.'}
+const errOf=h=>e=>{const f=x=>x.split('/')[0];if(!netErr(e))console.error(e);if(f(location.hash.slice(1))!==f(h))return;
+  $('#ph').innerHTML=`<button class="back" data-go="">← Toute la carte</button><h1 class="t">Cette page n'a pas pu se charger</h1>`;$('#pb').innerHTML=`<div class="empty"><p>Vérifiez votre connexion, puis réessayez.</p><div class="acts"><button id="rtre" class="pri">Réessayer</button></div></div>`;$('#rtre').onclick=()=>route()};
 function enterMap(){if(!document.body.classList.contains('map')){document.body.classList.add('map');resize()}}
 function crumbs(a){$('#crumbs').innerHTML=a.map(([n,go],i)=>(i?'<span>›</span>':'')+(go?`<button data-go="${go}">${esc(n)}</button>`:`<span>${esc(n)}</span>`)).join('')}
 addEventListener('hashchange',route);
