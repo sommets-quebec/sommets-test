@@ -8,7 +8,7 @@ Voir la page « Mentions légales » du site pour les conditions d'utilisation, 
 
 ## Données et licences
 - Sentiers, repères, pistes d'hiver, sommets : © contributeurs OpenStreetMap, ODbL 1.0, via Overture Maps.
-- Voies d'escalade : OpenBeta, CC0 (domaine public) ; ni photos ni descriptions.
+- Voies d'escalade : OpenBeta, CC0 (domaine public) ; ni photos ni descriptions. `data/climb-s.json` est l'index léger des sites pour la recherche : il se refait en même temps que `data/climb.json`.
 - three.js r128 (`vendor/three/`) : © les auteurs de three.js, licence MIT (voir `vendor/three/LICENSE`), hébergé sur le site pour ne dépendre d'aucun serveur externe.
 - Limites des régions (`data/regions.json`) : régions administratives du Québec d'OpenStreetMap (© contributeurs OpenStreetMap, ODbL), provinces et États de Natural Earth (domaine public), simplifiées.
 - Relief : AWS Terrain Tiles (Mapzen). 3DEP, SRTM et GMTED2010 : U.S. Geological Survey. Canada : contient de l'information visée par la Licence du gouvernement ouvert – Canada. ETOPO1 : NOAA. ArcticDEM : images de DigitalGlobe, Inc., financé par la National Science Foundation (1043681, 1559691, 1542736).
