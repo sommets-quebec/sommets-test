@@ -2,7 +2,7 @@
 <html lang="fr">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-nrDFK6mNfWvGgsOLzUJ8R3T8EFPN8kf2WrbsgZeh/9Q=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LWsa4EaGnRHrAZU7jtoKbn+y9H0xJP9oJlBEGpdSxKU=' 'sha256-DxgSbQPqrnIuUCnaa+KvxOWRS4+2shVxO4CLjDw7j5Y=' 'sha256-c0KUFTHe9Wokv4DWPirgFE6hKffFShXlrqmF/qUuP20=' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.maps.eox.at; media-src 'self' data: blob:; connect-src 'self' data: blob: https://*.googleapis.com https://api.open-meteo.com https://tiles.maps.eox.at; frame-src https://projet-montagne-quebec.firebaseapp.com; child-src blob: https://projet-montagne-quebec.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -2005,11 +2005,12 @@ addEventListener('resize',()=>{LBLD=1;ATR=null});
 function placeLabels(){const w=innerWidth,h=innerHeight-56,boxes=[],now=performance.now();LBLD=0;LBLT=now;
   if(!ATR||now-ATRT>1000){const at=document.getElementById('attr'),r=at&&at.getBoundingClientRect();ATR=r&&r.width>0?[r.left-4,r.top-56-4,r.right+4,r.bottom-56+4]:[];ATRT=now}   // pas d'étiquette sous les crédits
   if(ATR.length)boxes.push(ATR);
-  for(const L of labels)if(L.dc&&!L.w&&L.shown!==false){L.w=L.el.offsetWidth;L.h=L.el.offsetHeight;if(L.mt==null)L.mt=parseFloat(getComputedStyle(L.el).marginTop)||0}
   for(const L of labels){if(L.off){L.vis=false;continue}tv.copy(L.p).applyMatrix4((L.par||world).matrixWorld);tv.project(cam);L.sx=(tv.x+1)/2*w;L.sy=(1-tv.y)/2*h;L.vis=tv.z<1&&tv.x>-1.05&&tv.x<1.05&&tv.y>-1.05&&tv.y<1.05}
+  // tailles manquantes : tout afficher, puis tout mesurer d'un coup (sinon la page est recalculée à chaque étiquette)
+  const nw=labels.filter(L=>L.dc&&!L.w&&L.vis);for(const L of nw)if(L.shown===false){L.el.style.display='';L.shown=true}for(const L of nw){L.w=L.el.offsetWidth||90;L.h=L.el.offsetHeight||20;if(L.mt==null)L.mt=parseFloat(getComputedStyle(L.el).marginTop)||0}
   const arr=labels.slice().sort((a,b)=>(b.pri||0)-(a.pri||0));
   for(const L of arr){let show=L.vis;
-    if(show&&L.dc){const W=L.w||(L.w=L.el.offsetWidth)||90,H=L.h||(L.h=L.el.offsetHeight)||20,mt=L.mt!=null?L.mt:(L.mt=parseFloat(getComputedStyle(L.el).marginTop)||0),r=[L.sx-W/2-2,L.sy-H-2+mt,L.sx+W/2+2,L.sy+2+mt];/* mt : décalage CSS des pastilles */if(boxes.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]))show=false;else boxes.push(r)}
+    if(show&&L.dc){const W=L.w,H=L.h,mt=L.mt,r=[L.sx-W/2-2,L.sy-H-2+mt,L.sx+W/2+2,L.sy+2+mt];/* mt : décalage CSS des pastilles */if(boxes.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]))show=false;else boxes.push(r)}
     if(show!==L.shown){L.el.style.display=show?'':'none';L.shown=show}
     if(show&&(Math.abs(L.sx-(L.px||-1e9))>.25||Math.abs(L.sy-(L.py||-1e9))>.25)){L.px=L.sx;L.py=L.sy;L.el.style.left=L.sx.toFixed(1)+'px';L.el.style.top=L.sy.toFixed(1)+'px'}}}
 
@@ -4674,7 +4675,7 @@ function attachSearch(inp,box,big){let res=[],on=0,annT=0;
   const lieu=m=>m._l=m._l||norm([(PARKS[PARKOF[m.id]]||{}).n||'',regOf(m),T(regOf(m)),m.d,...CATS.filter(c=>c.g==='s'&&c.f(m)).map(c=>c.n)].join(' ')),nom=M.filter(m=>norm(m.n+' '+m.st).includes(q)),max=big?5:6;
   const P=(nom.length>=max||q.length<4?nom:nom.concat(M.filter(m=>!nom.includes(m)&&lieu(m).includes(q)))).slice(0,max).map(m=>({go:'m-'+m.id,n:m.n,s:`Sommet · ${fmt(m.alt||m.dem)} m · ${m.st}`}));
   const Tr=hikes(TRS||[]).filter(t=>norm(t.n).includes(q)).sort((a,b)=>b.up-a.up).slice(0,big?7:10).map(t=>({go:`m-${t.id}/t-${t.i}`,n:t.n,s:`Randonnée · ${t.m.n} · ${t.km.toLocaleString('fr-CA')} km · +${fmt(t.up)} m`}));
-  const Cs=big&&CLS?CLS.filter(c=>norm(c.n+' '+c.g).includes(q)).slice(0,4).map(c=>({go:'esc-'+c.i,n:c.n,s:`Escalade · ${c.g} · ${c.nr} voie${c.nr>1?'s':''}`})):[];
+  const Cs=big&&CLS?CLS.filter(c=>norm(c.n+' '+c.g).includes(q)).sort((a,b)=>norm(b.n).includes(q)-norm(a.n).includes(q)||b.nr-a.nr).slice(0,4).map(c=>({go:'esc-'+c.i,n:c.n,s:`Escalade · ${c.g} · ${c.nr} voie${c.nr>1?'s':''}`})):[];
   res=P.concat(Tr,Cs);on=0;box.innerHTML=res.length?res.map((r,i)=>`<button role="option" tabindex="-1" id="${box.id}-o${i}" aria-selected="${i===on}" data-i="${i}"${i===on?' class="on"':''}><b>${esc(r.n)}</b><small>${esc(r.s)}</small></button>`).join(''):'<p class="sub" role="option" aria-disabled="true" aria-selected="false" style="padding:8px 12px;margin:0">Aucun résultat</p>';box.style.display='block';inp.setAttribute('aria-expanded','true');act();
   clearTimeout(annT);const n=res.length;annT=setTimeout(()=>{if(document.activeElement===inp&&box.style.display!=='none')a11yAnnounce(n?n+(n>1?' résultats':' résultat'):'Aucun résultat')},700)};
  const go=i=>{if(!res[i])return;location.hash=res[i].go;inp.value='';hide();inp.blur()};
