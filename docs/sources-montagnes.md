@@ -198,3 +198,17 @@ Tracés et stationnements : © contributeurs OpenStreetMap (ODbL), par Overture 
 - **Réserve naturelle Gault** : <https://gault.mcgill.ca/>
 - **Parc naturel du Mont-Bélair** : <https://www.ville.quebec.qc.ca/ladecouverte>
 - **Mont Grand Morne** : <https://www.ste-clotilde.com/pages/mont-grand-morne>
+
+## Accès l'hiver et descriptions, 25 décembre 2026
+
+- **Routes fermées l'hiver, forêt nationale White Mountain** : <https://www.fs.usda.gov/r09/whitemountain/alerts/forest-roads-status>
+- **Hurricane Mountain Road** : <https://dot.nh.gov/news-and-media/hurricane-mountain-road-seasonal-closing>
+- **Routes et stationnements des Adirondacks (NYSDEC)** : <https://dec.ny.gov/things-to-do/hiking/adirondack-backcountry/backcountry-information-for-adirondack-park>
+- **Route 108, Smugglers' Notch** : <https://legislature.vermont.gov/statutes/section/23/013/01006b>
+- **Mont Abraham, Vermont** : <https://greenmountainclub.org/hikes/mt-abraham-long-trail/>
+- **Kuwohi (Great Smoky Mountains)** : <https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm>
+- **Acadia l'hiver** : <https://www.nps.gov/acad/planyourvisit/winter.htm>
+- **Baxter State Park** : <https://baxterstatepark.org/2026/05/25/starting-tuesday-may-26th-the-hunt-and-abol-trails-on-katahdin-are-open-to-baxter-peak-and-traveler-ridge-trails-are-open-all-other-trail-on-katahdin-remain-closed-until-further-notice/> · <https://baxterstatepark.org/2026/10/12/as-of-october-13-all-katahdin-and-traveler-ridge-trails-are-closed-for-the-season/> · <https://baxterstatepark.org/wp-content/uploads/2025/10/BSP-43-Winter-Use-Information-Booklet-2025-REV.pdf>
+- **Catskills, sentiers et stationnements (NYSDEC)** : <https://dec.ny.gov/places/indian-head-wilderness> · <https://dec.ny.gov/places/hunter-west-kill-wilderness> · <https://dec.ny.gov/places/windham-blackhead-range-wilderness>
+- **Street et Nye (ADK)** : <https://adk.org/hiking-adirondack-46-high-peaks/>
+- **Parc des Montagnards, Shefford** : <https://www.pleinairalacarte.com/en/qc/eastern-townships/parc-des-montagnards>
