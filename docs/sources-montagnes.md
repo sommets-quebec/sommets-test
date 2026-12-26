@@ -230,3 +230,56 @@ Tracés et stationnements : © contributeurs OpenStreetMap (ODbL), par Overture 
 - **Vermont et Caroline du Nord : Philo, Haystack de Westmore, Black Balsam Knob** : <https://www.trailfinder.info/trails/trail/mount-philo-state-park> · <https://www.trailfinder.info/trails/trail/haystack-mountain-westmore> · <https://www.fs.usda.gov/r08/northcarolina/recreation/trails/art-loeb-trail-national-recreation-trail-section-3>
 - **Cantons-de-l'Est, Chaudière-Appalaches, Québec et Charlevoix : Orford, pic de l'Ours, Brome, Caribou, Grand Morne, Bélair, Lac des Cygnes** : <https://www.cantonsdelest.com/randonnee/30/les-cretes> · <https://www.cantonsdelest.com/randonnee/120/la-ceinture-de-randonnee-c1-reseau-de-la-montagne> · <https://chaudiereappalaches.com/en/travel-quebec/region-de-thetford/saint-joseph-de-coleraine/sentiers-pedestres-des-3-monts/hiking> · <https://chaudiereappalaches.com/en/travel-quebec/region-de-thetford/sainte-clotilde-de-beauce/le-mont-grand-morne/hiking> · <https://www.ville.quebec.qc.ca/citoyens/loisirs_sports/parcs/base_plein_air_decouverte/index.aspx> · <https://www.tourisme-charlevoix.com/en/blog/mont-du-lac-des-cygnes-trail-with-great-reputation>
 - **Est du Québec et Nunavut : Saint-Alban, Sainte-Anne de Percé, Xalibu, Ernest-Laforce, Vallières, Valcourt, Logan, Champlain, Asgard** : <https://parcs.canada.ca/pn-np/qc/forillon/activ/randonnee-hiking> · <https://www.tourisme-gaspesie.com/en/outdoor-activities/geoparc-mondial-unesco-de-perce-sentiers-de-randonnee/> · <https://www.tourisme-gaspesie.com/en/blog/5-highest-peaks-to-hike-in-gaspesie/> · <https://www.tourisme-gaspesie.com/en/outdoor-activities/mont-ernest-laforce-parc-national-de-la-gaspesie/> · <https://quebecmaritime.ca/en/blog/5-mountain-hikes-in-eastern-quebec-for-experienced-hikers> · <https://www.tourismematane.com/images/Upload/circuits/montagne_a_valcourt_2.pdf> · <https://www.sia-iat.com/reserve-faunique-de-matane?lang=en> · <https://www.bassaintlaurent.ca/en/blog/les-8-plus-belles-vues-du-bas-saint-laurent/> · <https://destinationnunavut.ca/discover/5-nunavut-hikes-you-need-know-about>
+
+## Deuxième lot : 41 montagnes ajoutées le 26 décembre 2026
+
+Mêmes règles : accès public vérifié sur ces pages, textes écrits dans nos mots. Les tracés, les stationnements, le relief et les images viennent des sources nommées en haut.
+
+- **Bald Mountain d'Oquossoc** (ME) : <https://www.mainetrailfinder.com/trails/trail/bald-mountain-trail-oquossoc>
+- **Big Moose Mountain** (ME) : <https://www.mainetrailfinder.com/trails/trail/big-moose-mountain>
+- **Goose Eye Mountain** (ME) : <https://www.mainetrailfinder.com/trails/trail/carlo-col-and-goose-eye-trails>
+- **Old Blue Mountain** (ME) : <https://www.mainetrailfinder.com/trails/trail/appalachian-trail-old-blue>
+- **White Cap Mountain** (ME) : <https://www.mainetrailfinder.com/trails/trail/appalachian-trail-whitecap-mountain>
+- **Mont Crescent** (NH) : <https://www.randolphmountainclub.org/wp-content/uploads/Recommended-Hikes-1.pdf>
+- **Mont Cube** (NH) : <https://vnews.com/2017/08/18/trail-trials-crosss-rivendell-trail-on-mount-cube-in-orford-11921269/> · <https://www.lakemoreyresort.com/activities/attraction/mtcube/>
+- **Mont Martha (Cherry Mountain)** (NH) : <https://www.fs.usda.gov/r09/whitemountain/recreation/owls-head-trailhead>
+- **Mont Success** (NH) : <https://www.trailfinder.info/trails/trail/mount-success>
+- **Sandwich Dome** (NH) : <https://www.trailfinder.info/trails/trail/sandwich-mountain>
+- **Stairs Mountain** (NH) : <http://conditions.outdoors.org/2014/08/stairs-mountain.html>
+- **Ashokan High Point** (NY) : <https://dec.ny.gov/things-to-do/hiking/catskill-hikes> · <https://catskillsvisitorcenter.org/event/first-day-hike-ashokan-high-point/> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Balsam Mountain des Catskills** (NY) : <https://dec.ny.gov/places/big-indian-wilderness> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Black Bear Mountain** (NY) : <https://www.oldforgeny.com/documents/OFHikingGuidefinalrev.pdf> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Cobble Hill** (NY) : <https://www.lakeplacid.com/hiking/cobble-hill>
+- **Mont Ampersand** (NY) : <https://www.saranaclake.com/hiking/ampersand-mountain> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Bearpen** (NY) : <https://dec.ny.gov/places/bearpen-mountain-state-forest> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Belleayre** (NY) : <https://extapps.dec.ny.gov/docs/lands_forests_pdf/bellhikebike.pdf> · <https://extapps.dec.ny.gov/docs/lands_forests_pdf/bigindianump.pdf> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Brace** (NY) : <https://www.scenichudson.org/experience/brace-mountain/> · <https://parks.ny.gov/sites/default/files/TaconicStateParkFinalMasterPlan.pdf>
+- **Mont Gore** (NY) : <https://goremountain.com/todo/hiking/> · <https://www.protectadks.org/hike-gore-mountain/>
+- **Mont Huntersfield** (NY) : <https://dec.ny.gov/places/huntersfield-state-forest> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Mont Van Hoevenberg** (NY) : <https://www.lakeplacid.com/do/hiking/mt-van-hoevenberg> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Rooster Comb** (NY) : <https://www.lakeplacid.com/do/hiking/rooster-comb-mountain> · <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Le Button** (QC) : <https://www.cantonsdelest.com/randonnee/68/le-button>
+- **Mont Chagnon** (QC) : <https://www.cantonsdelest.com/randonnee/84/mont-chagnon-zone-bolton>
+- **Burnt Rock Mountain** (VT) : <https://www.greenmountainclub.org/glacial-pothole-hidden-gem-burnt-rock-mountain/>
+- **Deer Leap Mountain** (VT) : <https://greenmountainclub.org/hikes/deer-leap-trail/>
+- **Mont Bromley** (VT) : <https://greenmountainclub.org/hikes/bromley-mountain-hike/>
+- **Mont Burke** (VT) : <https://www.trailfinder.info/trails/trail/burke-mountain-hiking-trails>
+- **Mont Glastenbury** (VT) : <https://www.fs.usda.gov/r09/gmfl/recreation/glastenbury-wilderness> · <https://www.fs.usda.gov/r09/gmfl/alerts/glastenbury-fire-tower-closed-public-use>
+- **Mont Haystack de Wilmington** (VT) : <https://www.trailfinder.info/trails/trail/haystack-mountain-wilmington>
+- **Mont Laraway** (VT) : <https://www.trailfinder.info/trails/trail/laraway-mountain>
+- **Mont Monadnock du Vermont** (VT) : <https://www.vnews.com/Marty-Basch-column-on-Quebec-s-Tomifobia-Nature-Trail-20676986> · <https://experiencethenortheastkingdom.com/hiking.php>
+- **Mont Okemo** (VT) : <https://www.trailfinder.info/trails/trail/okemo-state-forest>
+- **Mont Olga** (VT) : <https://www.trailfinder.info/trails/trail/molly-stark-state-park>
+- **Mont Stark** (VT) : <https://www.trailfinder.info/trails/trail/jerusalem-trail>
+- **Mont Stratton** (VT) : <https://greenmountainclub.org/hikes/stratton-mountain-stratton-pond-loop/> · <https://www.fs.usda.gov/r09/gmfl/recreation/trails/stratton-mountain-trail>
+- **Mont Worcester** (VT) : <https://www.trailfinder.info/trails/trail/worcester-mountain-trail>
+- **Pico Peak** (VT) : <https://greenmountainclub.org/hikes/pico-peak/>
+- **Shrewsbury Peak** (VT) : <https://greenmountainclub.org/hikes/shrewsbury-peak-trail/>
+- **Spruce Mountain (Vermont)** (VT) : <https://www.trailfinder.info/trails/trail/spruce-mountain>
+- **Forêts et parcs d'État du Vermont** (règles) : <https://fpr.vermont.gov/>
+- **Randolph Mountain Club (New Hampshire)** (règles) : <https://www.randolphmountainclub.org/>
+- **Gore Mountain (New York)** (règles) : <https://goremountain.com/todo/hiking/>
+- **Cobble Hill (Lake Placid)** (règles) : <https://www.lakeplacid.com/hiking/cobble-hill>
+- **Parc d'État Taconic (New York)** (règles) : <https://parks.ny.gov/parks/83/details.aspx>
+- **Forêts d'État de New York (NYSDEC)** (règles) : <https://dec.ny.gov/things-to-do/camping/state-land-rules>
+- **Sentier des Appalaches au Maine (MATC)** (règles) : <https://matc.org/>
